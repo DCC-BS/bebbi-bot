@@ -1,0 +1,19 @@
+{
+  "pods": [
+    {
+      "env": "example",
+      "cpu_limit": 2,
+      "mem_limit_mb": 8192,
+      "replicas": 2
+    }
+  ],
+  "users": 1000,
+  "active_share": 0.2,
+  "messages_per_active_user": 8,
+  "burst": 5,
+  "base_rss_mb": 1200,
+  "notes": [
+    "Example profile with placeholder figures. Copy it, put in your pod sizes and replicas, your user count and the highest working set of an idle pod (base_rss_mb), add what you measured as notes and the model server, embedding and Docling limits as shared_services, and pass it with --capacity-profile or RESOURCES_CAPACITY_PROFILE."
+  ],
+  "shared_services": []
+}

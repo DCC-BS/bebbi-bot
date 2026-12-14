@@ -5,7 +5,7 @@ labels found with the expected ones. Not part of the unit tests: it needs a runn
 one of the test stack or the KIS endpoint from inside the intranet:
 
     uv run python tests/e2e/pii_tool_approval/gliner_cases.py http://127.0.0.1:18150
-    GLINER_API_KEY=... uv run python tests/e2e/pii_tool_approval/gliner_cases.py https://api.kdkp.intranet.test.bs.ch/kis/gliner
+    GLINER_API_KEY=... uv run python tests/e2e/pii_tool_approval/gliner_cases.py https://<gliner-host>/kis/gliner
 
 ``--labels file.json`` checks another label set ({"label": "description"}), e.g. before changing DEFAULT_TYPES.
 Exits 1 when an expected label is missed or an unexpected one found.
