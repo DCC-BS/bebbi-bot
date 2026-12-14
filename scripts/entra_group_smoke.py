@@ -89,7 +89,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pem", required=True, help="PEM file with the private key and the certificate")
     parser.add_argument("--tenant", required=True, help="directory (tenant) id")
-    parser.add_argument("--client-id", required=True, help="application (client) id of the provisioning app registration")
+    parser.add_argument(
+        "--client-id", required=True, help="application (client) id of the provisioning app registration"
+    )
     parser.add_argument("--group", required=True, help="object id of the knowledge admin group")
     parser.add_argument("--user", required=True, help="object id of a test user")
     parser.add_argument("--other-group", help="object id of a group outside the administrative unit")
