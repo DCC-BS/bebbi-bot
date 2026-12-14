@@ -1,11 +1,11 @@
-# kdkp-open-web-ui
+# Bebbi Bot
 
 Docker layer around Open WebUI (https://github.com/open-webui/open-webui). CA certificates are not baked in: Kubernetes mounts the tenant trust bundle (ConfigMap `pki-ca-bundle`).
 
 The repo builds two images:
 
-* `ghcr.io/dcc-bs/open-webui:<version>-slim`. The patched Open WebUI image (this README), built on upstream's slim image. Built by `.github/workflows/build-and-push.yml` on manual dispatch with a plain Open WebUI release tag such as `v0.13.5`, which also builds the seeder. See [docs/image.md](docs/image.md#slim-base-image).
-* `ghcr.io/dcc-bs/open-webui-seeder`. The ArgoCD PostSync Job that pushes our functions, tools, skills, prompts, models, tool servers and admin config into Open WebUI. The same image runs the daily janitor CronJob, which deletes dangling files and expired chats, sends the governance manager's reminders and enforces the model policy. Built by `.github/workflows/build-seeder.yml` on every merge to `main` that touches `seeder/`, or on manual dispatch. See [seeder/README.md](seeder/README.md).
+- `ghcr.io/dcc-bs/open-webui:<version>-slim`. The patched Open WebUI image (this README), built on upstream's slim image. Built by `.github/workflows/build-and-push.yml` on manual dispatch with a plain Open WebUI release tag such as `v0.13.5`, which also builds the seeder. See [docs/image.md](docs/image.md#slim-base-image).
+- `ghcr.io/dcc-bs/open-webui-seeder`. The ArgoCD PostSync Job that pushes our functions, tools, skills, prompts, models, tool servers and admin config into Open WebUI. The same image runs the daily janitor CronJob, which deletes dangling files and expired chats, sends the governance manager's reminders and enforces the model policy. Built by `.github/workflows/build-seeder.yml` on every merge to `main` that touches `seeder/`, or on manual dispatch. See [seeder/README.md](seeder/README.md).
 
 ## Repository layout
 
@@ -29,23 +29,23 @@ benchmarks/  docs/
 
 ## Documentation
 
-| Page | Covers |
-|---|---|
-| [docs/image.md](docs/image.md) | Slim base image, Pyodide package overlay, base model picker patch |
-| [docs/office-documents.md](docs/office-documents.md) | Word, PowerPoint and PDF in the Basel-Stadt layout (`kdkp_office`) |
-| [docs/checklists.md](docs/checklists.md) | Checking uploaded drafts against a checklist (skills `checkliste-*`, prompt `/checkliste-pruefen`) |
-| [docs/file-downloads.md](docs/file-downloads.md) | Download buttons in file chips and the file preview (`image/static/loader.js`) |
-| [docs/feedback.md](docs/feedback.md) | Feedback button: form (`image/static/kdkp/feedback.js`) and route that creates GitHub issues |
-| [docs/tool-metrics.md](docs/tool-metrics.md) | Tool call metrics (`kdkp_metrics`) |
-| [docs/csp.md](docs/csp.md) | Content Security Policy: report endpoint and rollout |
-| [docs/entra-group-sync.md](docs/entra-group-sync.md) | Entra ID transitive group sync at login |
-| [docs/governance.md](docs/governance.md) | Governance manager: declarations, directory, role requests, janitor mails |
-| [docs/deep-research.md](docs/deep-research.md) | Bebbi Deep Research integration and delivery endpoint |
-| [docs/mcp.md](docs/mcp.md) | MCP citation badges, own instructions, retries |
-| [docs/pii-tool-approval.md](docs/pii-tool-approval.md) | Confirmation dialog before tool calls with personal data (GLiNER) |
-| [docs/rag-citations.md](docs/rag-citations.md) | Citations for knowledge, files, web search and sub-agents; retrieval evals |
-| [seeder/README.md](seeder/README.md) | Seeder, reindex and janitor (seeder image) |
-| internal repo | Open WebUI upgrade dossiers (`docs/upgrades/` in the internal `bebbibot-internal` repository) |
+| Page                                                   | Covers                                                                                             |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| [docs/image.md](docs/image.md)                         | Slim base image, Pyodide package overlay, base model picker patch                                  |
+| [docs/office-documents.md](docs/office-documents.md)   | Word, PowerPoint and PDF in the Basel-Stadt layout (`kdkp_office`)                                 |
+| [docs/checklists.md](docs/checklists.md)               | Checking uploaded drafts against a checklist (skills `checkliste-*`, prompt `/checkliste-pruefen`) |
+| [docs/file-downloads.md](docs/file-downloads.md)       | Download buttons in file chips and the file preview (`image/static/loader.js`)                     |
+| [docs/feedback.md](docs/feedback.md)                   | Feedback button: form (`image/static/kdkp/feedback.js`) and route that creates GitHub issues       |
+| [docs/tool-metrics.md](docs/tool-metrics.md)           | Tool call metrics (`kdkp_metrics`)                                                                 |
+| [docs/csp.md](docs/csp.md)                             | Content Security Policy: report endpoint and rollout                                               |
+| [docs/entra-group-sync.md](docs/entra-group-sync.md)   | Entra ID transitive group sync at login                                                            |
+| [docs/governance.md](docs/governance.md)               | Governance manager: declarations, directory, role requests, janitor mails                          |
+| [docs/deep-research.md](docs/deep-research.md)         | Bebbi Deep Research integration and delivery endpoint                                              |
+| [docs/mcp.md](docs/mcp.md)                             | MCP citation badges, own instructions, retries                                                     |
+| [docs/pii-tool-approval.md](docs/pii-tool-approval.md) | Confirmation dialog before tool calls with personal data (GLiNER)                                  |
+| [docs/rag-citations.md](docs/rag-citations.md)         | Citations for knowledge, files, web search and sub-agents; retrieval evals                         |
+| [seeder/README.md](seeder/README.md)                   | Seeder, reindex and janitor (seeder image)                                                         |
+| internal repo                                          | Open WebUI upgrade dossiers (`docs/upgrades/` in the internal `bebbibot-internal` repository)      |
 
 ## Development
 
