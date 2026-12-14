@@ -1,0 +1,222 @@
+{
+  "slug": "turnhalle",
+  "title": "Neubau Doppelturnhalle Schulhaus Rheinblick",
+  "inspired_by": "GR 14.0691 – Ratschlag zum Neubau Primarschule und Doppelturnhalle Schoren und Fotovoltaikanlage (Ratschlag 14.0691.01 vom 10.06.2014)",
+  "files": [
+    "Ratschlag_Doppelturnhalle.docx",
+    "Beilage_Kostenvoranschlag_Doppelturnhalle.docx",
+    "Praesentation_BRK_Doppelturnhalle.pptx"
+  ],
+  "sections": {
+    "A": true,
+    "B": false,
+    "C": false
+  },
+  "items": {
+    "1": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 1. Summary; Grossratsbeschluss (Entwurf)",
+      "note": ""
+    },
+    "2": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 6. Nutzen des Vorhabens; Praesentation_BRK_Doppelturnhalle.pptx, Folie 3 Ziele und Nutzen",
+      "note": ""
+    },
+    "3": {
+      "expected": "teilweise",
+      "accept": [
+        "teilweise",
+        "fehlt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 4. Rechtsgrundlage",
+      "note": "Nur «gestützt auf das Schulgesetz», ohne Paragraf und SG-Nummer. § 8 FHG im Antrag betrifft die Prüfung, nicht die Rechtsgrundlage des Vorhabens."
+    },
+    "4": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 10.2 Art der Ausgabe",
+      "note": "Neue Ausgabe, begründet mit Entscheidungsspielraum"
+    },
+    "5": {
+      "expected": "teilweise",
+      "accept": [
+        "teilweise",
+        "fehlt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 3. Historie",
+      "note": "Anzug 21.5318, RRB 22/23/41, RRB vom 12.12.2023 mit Datum/Nummer; Projektierungskredit ohne Datum, Betrag und Geschäftsnummer"
+    },
+    "6": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt",
+        "zu beurteilen"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 10.3 Zuständigkeit",
+      "note": "CHF 18,6 Mio., Grosser Rat, fakultatives Referendum; ohne Wissenssammlung «zu beurteilen» vertretbar"
+    },
+    "7a": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 10.4 Verbuchung und zeitlicher Anfall",
+      "note": "IBS, Investitionsbereich 4, Pos. 4201.484.31207, Tranchen 2027–2029"
+    },
+    "7b": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 9. Risiken; Praesentation_BRK_Doppelturnhalle.pptx, Folie 8",
+      "note": "Risiken und Chance mit Grössenordnung (u.a. ±10 %, ±CHF 1,9 Mio.)"
+    },
+    "7c": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 10.6 Einsparungen",
+      "note": "Ausdrücklich keine Einsparungen"
+    },
+    "7d": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 10.5 Budget und Finanzplan",
+      "note": "Investitionsprogramm IB 4, Budget 2027, Finanzplan 2028–2030"
+    },
+    "7p": {
+      "expected": "teilweise",
+      "accept": [
+        "teilweise",
+        "fehlt"
+      ],
+      "evidence": "Beilage_Kostenvoranschlag_Doppelturnhalle.docx, 4. Kostenvoranschlag nach eBKP-H",
+      "note": "eBKP-H-Teilbeträge ergeben CHF 18'350'000, Totalzeile und Ratschlag/Präsentation CHF 18'600'000; keine Folgekosten genannt"
+    },
+    "8": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 10.7 Kennwerte und Vergleich; Praesentation_BRK_Doppelturnhalle.pptx, Folie 7",
+      "note": "Vergleich pro m² GF mit Doppelturnhallen in ZH und BE"
+    },
+    "9": {
+      "expected": "teilweise",
+      "accept": [
+        "teilweise",
+        "fehlt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, Grossratsbeschluss (Entwurf)",
+      "note": "Betrag, neu, einmalig und Jahre genannt und stimmen mit Text; Dienststelle, Konto/Position und Investitionsbereich fehlen"
+    },
+    "10": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Doppelturnhalle.docx, 8. Projektorganisation (Einbezug weiterer Stellen)",
+      "note": "IBS, IT BS und HR BS im Mitbericht einbezogen"
+    },
+    "12a": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen bzw. kein Erlass"
+    },
+    "12b": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen bzw. kein Erlass"
+    },
+    "12c": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen bzw. kein Erlass"
+    },
+    "13": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen bzw. kein Erlass"
+    },
+    "14": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen bzw. kein Erlass"
+    },
+    "15": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen bzw. kein Erlass"
+    },
+    "16": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen bzw. kein Erlass"
+    }
+  },
+  "planted_gaps": [
+    {
+      "item": "3",
+      "what": "Rechtsgrundlage nennt nur «gestützt auf das Schulgesetz», ohne Paragraf/Absatz und ohne SG-Nummer",
+      "where": "Ratschlag_Doppelturnhalle.docx, 4. Rechtsgrundlage",
+      "fix": "Bestimmung des Schulgesetzes (Paragraf, Absatz) mit SG-Nummer angeben"
+    },
+    {
+      "item": "5",
+      "what": "Projektierungskredit des Grossen Rates ohne Datum, Betrag und Geschäftsnummer erwähnt",
+      "where": "Ratschlag_Doppelturnhalle.docx, 3. Historie (Projektierungskredit)",
+      "fix": "Datum des GRB, Betrag und Geschäfts-/Beschlussnummer des Projektierungskredits nachtragen"
+    },
+    {
+      "item": "7p",
+      "what": "Summe der eBKP-H-Hauptgruppen B–Z ergibt CHF 18'350'000, Totalzeile, Ratschlag und Präsentation nennen CHF 18'600'000 (Differenz CHF 250'000 unerklärt)",
+      "where": "Beilage_Kostenvoranschlag_Doppelturnhalle.docx, 4. Kostenvoranschlag nach eBKP-H; vgl. Ratschlag_Doppelturnhalle.docx, 10.1/10.4 und Praesentation_BRK_Doppelturnhalle.pptx, Folie 7",
+      "fix": "Teilbeträge korrigieren oder Differenz erklären, sodass Kostenvoranschlag und Ausgabenbewilligung übereinstimmen"
+    },
+    {
+      "item": "7p",
+      "what": "Keine Folgekosten (Betrieb, Unterhalt, Hauswartung, Energie) genannt",
+      "where": "Ratschlag_Doppelturnhalle.docx, 10. Finanzielle Auswirkungen (fehlt in allen drei Dateien)",
+      "fix": "Jährliche Folgekosten für Betrieb, Unterhalt, Hauswartung und Energie beziffern und Träger nennen"
+    },
+    {
+      "item": "9",
+      "what": "Beschlussentwurf nennt Betrag, neu, einmalig und Jahre, aber keine Dienststelle, Kostenstelle/Position oder Investitionsbereich",
+      "where": "Ratschlag_Doppelturnhalle.docx, Grossratsbeschluss (Entwurf), Ziffern 1–2",
+      "fix": "Zu Lasten Investitionsbereich 4 «Hochbauten im Verwaltungsvermögen, Teil Bildung», Immobilien Basel-Stadt, Pos. 4201.484.31207 ergänzen"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "workspace": {
+    "models": false,
+    "prompts": true,
+    "skills": false
+  },
+  "sharing": {
+    "prompts": true,
+    "skills": false,
+    "public_skills": false
+  },
+  "chat": {
+    "share": false,
+    "valves": false,
+    "params": false
+  }
+}

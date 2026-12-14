@@ -1,0 +1,117 @@
+{
+  "description": "Scenarios for the Statistikportal MCP server (mcp.statistik.bs.ch/mcp), covering all 6 tools; several need more than one call. `expect`: tools the answer needs (a nested list means one of them). Written 2026-10-19.",
+  "server": "statistik",
+  "cases": [
+    {
+      "id": "s-01",
+      "group": "Indikatoren",
+      "expect": [
+        "search_indicators",
+        "get_indicator_data"
+      ],
+      "question": "Wie hoch ist die Arbeitslosenquote in Basel-Stadt aktuell, und wie hoch war sie vor fünf Jahren?"
+    },
+    {
+      "id": "s-02",
+      "group": "Indikatoren",
+      "expect": [
+        "search_indicators",
+        "get_indicator"
+      ],
+      "question": "Wie ist die Leerwohnungsquote im Indikatorenportal definiert, und woher stammen die Daten?"
+    },
+    {
+      "id": "s-03",
+      "group": "Indikatoren",
+      "expect": [
+        "search_indicators",
+        "get_indicator_data"
+      ],
+      "question": "Wie hat sich die Wohnbevölkerung von Basel-Stadt in den letzten zehn Jahren entwickelt?"
+    },
+    {
+      "id": "s-04",
+      "group": "Indikatoren",
+      "expect": [
+        "search_indicators",
+        "get_indicator_data"
+      ],
+      "question": "Vergleiche die Entwicklung der Leerwohnungsquote mit der Entwicklung der Bevölkerungszahl seit 2015."
+    },
+    {
+      "id": "s-05",
+      "group": "Indikatoren",
+      "expect": [
+        "search_indicators",
+        "get_indicator",
+        "get_indicator_data"
+      ],
+      "question": "Wie hoch ist die Sozialhilfequote in Basel-Stadt, und wie ist sie definiert?"
+    },
+    {
+      "id": "s-06",
+      "group": "Indikatoren",
+      "expect": [
+        "search_indicators",
+        "get_indicator_data"
+      ],
+      "question": "Wie hoch ist der Anteil der ausländischen Bevölkerung in Basel-Stadt, und wie hat er sich verändert?"
+    },
+    {
+      "id": "s-07",
+      "group": "Katalog",
+      "expect": [
+        "get_facets"
+      ],
+      "question": "Welche Themen gibt es im Indikatorenportal des Statistischen Amts Basel-Stadt?"
+    },
+    {
+      "id": "s-08",
+      "group": "Katalog",
+      "expect": [
+        "get_facets"
+      ],
+      "question": "Welche Kennzahlensets gibt es im Indikatorenportal Basel-Stadt, und wie viele Indikatoren hat jedes?"
+    },
+    {
+      "id": "s-09",
+      "group": "Portal und Tabellen",
+      "expect": [
+        "search_portal"
+      ],
+      "question": "Welche Publikationen des Statistischen Amts Basel-Stadt gibt es zum Thema Mieten?"
+    },
+    {
+      "id": "s-10",
+      "group": "Portal und Tabellen",
+      "expect": [
+        "search_portal",
+        "get_table"
+      ],
+      "question": "Wie hoch war die durchschnittliche Nettomiete einer 3-Zimmer-Wohnung in Basel-Stadt laut der Tabelle des Statistischen Jahrbuchs?"
+    },
+    {
+      "id": "s-11",
+      "group": "Portal und Tabellen",
+      "expect": [
+        [
+          "search_portal",
+          "search_indicators"
+        ],
+        "get_table"
+      ],
+      "question": "Zeig mir die Jahrbuchtabelle zur Wohnbevölkerung nach Wohnviertel mit den neusten Werten."
+    },
+    {
+      "id": "s-12",
+      "group": "Portal und Tabellen",
+      "expect": [
+        [
+          "search_portal",
+          "search_indicators"
+        ]
+      ],
+      "question": "Welche Daten und Publikationen gibt es zum Stromverbrauch in Basel-Stadt?"
+    }
+  ]
+}

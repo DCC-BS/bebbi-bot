@@ -1,0 +1,55 @@
+# End-to-end check of mcp_citations: our image, the real MCP servers, Gemma from the local vLLM (compose project
+# dr-eval in ~/code/deep-research-evaluation). See tests/e2e/mcp_citations/e2e.py.
+#   docker compose -p owui-mcpcit -f tests/e2e/mcp_citations/compose.yml up -d
+# Open WebUI on 18360, the request log of the gateway on 18460 (GET /__log).
+x-image: &image ${OWUI_IMAGE:-open-webui:local}   # mise run docker:build
+
+services:
+  open-webui:
+    image: *image
+    ports:
+      - "${MCPCIT_PORT:-18360}:8080"
+    volumes:
+      - data:/app/backend/data
+    # Only the default network: other local stacks also call their gateway "gateway" on dr-eval, and a name that
+    # resolves to several containers sends some requests to the wrong one.
+    networks: [default]
+    environment:
+      WEBUI_SECRET_KEY: mcpcit-e2e-secret-not-used-anywhere-else
+      WEBUI_AUTH: "true"
+      ENABLE_SIGNUP: "true"
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_OPENAI_API: "true"
+      OPENAI_API_BASE_URL: http://mcpcit-gateway:18232/v1
+      OPENAI_API_KEY: sk-local
+      BYPASS_EMBEDDING_AND_RETRIEVAL: "true"
+      RAG_SYSTEM_CONTEXT: ${RAG_SYSTEM_CONTEXT:-True}   # production value; compare with False
+      ENABLE_TOOL_SEARCH: "false"
+      ENABLE_VERSION_UPDATE_CHECK: "false"
+      ANONYMIZED_TELEMETRY: "false"
+      DCC_MCP_CITATION_SERVERS: opencaselaw,data-bs,grossrat,statistik
+      DCC_ENABLE_MCP_INSTRUCTIONS: ${DCC_ENABLE_MCP_INSTRUCTIONS:-True}   # False: the servers' own instructions
+
+  # The logging gateway of benchmarks/skills: records what Open WebUI sends to the model, forwards it to vLLM.
+  mcpcit-gateway:
+    image: *image
+    working_dir: /bench
+    command: ["python", "-m", "benchmarks.skills.gateway"]
+    ports:
+      - "${MCPCIT_GATEWAY_PORT:-18460}:18232"
+    networks: [default, dr-eval]
+    volumes:
+      - ../../../benchmarks:/bench/benchmarks:ro
+    environment:
+      PYTHONPATH: /bench
+      GATEWAY_MODE: proxy
+      GATEWAY_MODEL: gemma-4-31b
+      GATEWAY_UPSTREAM: ${GATEWAY_UPSTREAM:-http://vllm-gemma:8000/v1}
+      GATEWAY_KEY: ${GATEWAY_KEY:-sk-local}
+
+volumes:
+  data:
+
+networks:
+  dr-eval:
+    external: true

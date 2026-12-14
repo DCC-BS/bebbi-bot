@@ -1,0 +1,24 @@
+{
+  "type": "mcp",
+  "url": "https://mcp.statistik.bs.ch/mcp",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "none",
+  "key": "",
+  "info": {
+    "id": "statistik",
+    "name": "Statistikportal BS",
+    "description": "Fragen zur Statistik von Basel-Stadt: Indikatoren, Jahrbuchtabellen und Publikationen."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

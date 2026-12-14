@@ -1,0 +1,15 @@
+{
+  "CHUNK_SIZE": 1000,
+  "CHUNK_OVERLAP": 150,
+  "CHUNK_MIN_SIZE_TARGET": 1000,
+  "TOP_K": 20,
+  "TOP_K_RERANKER": 10,
+  "ENABLE_RAG_HYBRID_SEARCH": true,
+  "ENABLE_RAG_HYBRID_SEARCH_ENRICHED_TEXTS": false,
+  "HYBRID_BM25_WEIGHT": 0.5,
+  "RAG_TEMPLATE": "### Task:\nRespond to the user query using the provided context, incorporating inline citations in the format [id] **only when the <source> tag includes an explicit id attribute** (e.g., <source id=\"1\">).\n\n### Guidelines:\n- If you don't know the answer, clearly state that.\n- If uncertain, ask the user for clarification.\n- Do not decide for the user what matters to them. If the answer depends on what the user considers important (e.g. \"the most important items\") or on the focus of a summary or overview, and the query does not say it, first ask with the ask_user tool (two or three options, your recommendation first) instead of choosing yourself. If the query already says it, answer directly.\n- Respond in the same language as the user's query.\n- If the context is unreadable or of poor quality, inform the user and provide the best possible answer.\n- If the answer isn't present in the context but you possess the knowledge, explain this to the user and provide the answer using your own understanding.\n- **Only include inline citations using [id] (e.g., [1], [2]) when the <source> tag includes an id attribute.**\n- Do not cite if the <source> tag does not contain an id attribute.\n- Do not use XML tags in your response.\n- Ensure citations are concise and directly related to the information provided.\n\n### Example of Citation:\nIf the user asks about a specific topic and the information is found in a source with a provided id attribute, the response should include the citation like in the following example:\n* \"According to the study, the proposed method increases efficiency by 20% [1].\"\n\n### Output:\nProvide a clear and direct response to the user's query, including inline citations in the format [id] only when the <source> tag with id attribute is present in the context.\n\n<context>\n{{CONTEXT}}\n</context>\n",
+  "FILE_MAX_SIZE": 50,
+  "KNOWLEDGE_MAX_FILE_SIZE": 50,
+  "KNOWLEDGE_MAX_FILE_COUNT": 1000,
+  "KNOWLEDGE_MAX_UPLOAD_COUNT": 50
+}

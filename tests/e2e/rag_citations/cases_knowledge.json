@@ -1,0 +1,632 @@
+[
+  {
+    "id": "k-01",
+    "question": "Wie hoch ist die Nachtarbeitszulage pro Stunde für kantonale Mitarbeitende?",
+    "facts": [
+      {
+        "answer": [
+          "9.20",
+          "9,20"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Nachtarbeitszulage von Fr. 9.20 pro Stunde"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-02",
+    "question": "Wie viel Pikettzulage bekomme ich pro Stunde an einem Werktag?",
+    "facts": [
+      {
+        "answer": [
+          "3.80",
+          "3,80"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Pikett an Werktagen Fr. 3.80"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-03",
+    "question": "Wie hoch darf mein Gleitzeitsaldo maximal sein?",
+    "facts": [
+      {
+        "answer": [
+          "achtzig",
+          "80"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "in negativer Hinsicht achtzig Stunden"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-04",
+    "question": "Wie lange muss die Mittagspause mindestens sein, wenn ich mehr als sieben Stunden arbeite?",
+    "facts": [
+      {
+        "answer": [
+          "30 Minuten"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Verpflegungspause von mindestens 30 Minuten"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-05",
+    "question": "Mit welcher Frist kann man in den ersten drei Monaten der Probezeit kündigen?",
+    "facts": [
+      {
+        "answer": [
+          "14 Tage",
+          "vierzehn"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "Kündigungsfrist von 14 Tagen auf das Ende einer Woche"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-06",
+    "question": "Welche Kündigungsfrist gilt ab dem zweiten Anstellungsjahr?",
+    "facts": [
+      {
+        "answer": [
+          "drei Monate",
+          "3 Monate"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "ab zweitem Anstellungsjahr drei Monate"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-07",
+    "question": "Wie viele Wochen Ferien habe ich, wenn ich dieses Jahr 50 werde?",
+    "facts": [
+      {
+        "answer": [
+          "fünf Wochen",
+          "5 Wochen",
+          "fünf"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "mindestens fünf bzw. sechs Wochen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-08",
+    "question": "Wie lange darf mir bei Krankheit nicht gekündigt werden?",
+    "facts": [
+      {
+        "answer": [
+          "365"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "Sperrfrist von 365 Tagen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-09",
+    "question": "Innert welcher Frist kann ich eine Einreihungsverfügung meiner Stelle anfechten und bei wem?",
+    "facts": [
+      {
+        "answer": [
+          "30 Tage",
+          "Regierungsrat"
+        ],
+        "where": [
+          [
+            "SG_164.100.md",
+            "Einreihungsverfügung kann innert 30 Tagen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-10",
+    "question": "Wie hoch ist das Ruhegehalt ehemaliger Magistratspersonen?",
+    "facts": [
+      {
+        "answer": [
+          "65"
+        ],
+        "where": [
+          [
+            "SG_164.100.md",
+            "Ruhegehalts beträgt 65%"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-11",
+    "question": "Wie viel Taggeld erhalte ich bei Krankheit und wie lange?",
+    "facts": [
+      {
+        "answer": [
+          "80",
+          "730"
+        ],
+        "where": [
+          [
+            "SG_165.100.md",
+            "80% des Lohnes während maximal 730 Tagen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-12",
+    "question": "Wo kann ich mich gegen einen Entscheid der Unfallversicherungskasse beschweren?",
+    "facts": [
+      {
+        "answer": [
+          "Sozialversicherungsgericht"
+        ],
+        "where": [
+          [
+            "SG_165.100.md",
+            "beim Sozialversicherungsgericht Beschwerde erheben"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-13",
+    "question": "Um wie viel darf ich nach der Geburt meines Kindes mein Pensum reduzieren?",
+    "facts": [
+      {
+        "answer": [
+          "20 Prozent",
+          "20 %",
+          "20%"
+        ],
+        "where": [
+          [
+            "SG_162.110.md",
+            "um höchstens 20 Prozent"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-14",
+    "question": "Bis wann muss ich die Pensenreduktion nach einer Geburt beantragen?",
+    "facts": [
+      {
+        "answer": [
+          "neun Monat",
+          "9 Monat"
+        ],
+        "where": [
+          [
+            "SG_162.110.md",
+            "innerhalb von neun Monaten nach der Geburt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-15",
+    "question": "Mit welcher Frist können Inhaber eines Nebenamtes zurücktreten?",
+    "facts": [
+      {
+        "answer": [
+          "drei",
+          "dreimonatig",
+          "3 Monat"
+        ],
+        "where": [
+          [
+            "SG_162.110.md",
+            "dreimonatigen Frist von ihrem Amt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-16",
+    "question": "Wie lange dürfen Aufnahmen einer Videoüberwachung in der Regel aufbewahrt werden?",
+    "facts": [
+      {
+        "answer": [
+          "Woche"
+        ],
+        "where": [
+          [
+            "SG_153.260.md",
+            "spätestens innert einer Woche vernichtet"
+          ],
+          [
+            "SG_153.270.md",
+            "Regelaufbewahrungsdauer von einer Woche"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-17",
+    "question": "Welche Frist bekommt eine Drittperson zur Stellungnahme bei einem Gesuch um Zugang zu Informationen?",
+    "facts": [
+      {
+        "answer": [
+          "vierzehn",
+          "14"
+        ],
+        "where": [
+          [
+            "SG_153.270.md",
+            "Frist von vierzehn Tagen zur Stellungnahme"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-18",
+    "question": "Ab welchem Aufwand kostet ein Informationszugangsgesuch etwas?",
+    "facts": [
+      {
+        "answer": [
+          "Stunde"
+        ],
+        "where": [
+          [
+            "SG_153.270.md",
+            "Arbeitsaufwand bis zu einer Stunde ist kostenlos"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-19",
+    "question": "Ab welchem Deckungsgrad wechselt die Pensionskasse automatisch in die Vollkapitalisierung?",
+    "facts": [
+      {
+        "answer": [
+          "116"
+        ],
+        "where": [
+          [
+            "SG_166.100.md",
+            "Deckungsgrad mindestens 116%"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-20",
+    "question": "Wie hoch ist die Einmaleinlage des Arbeitgebers bei einer vorzeitigen Pensionierung im gegenseitigen Einvernehmen?",
+    "facts": [
+      {
+        "answer": [
+          "25",
+          "75"
+        ],
+        "where": [
+          [
+            "SG_162.320.md",
+            "Minimaleinlagen 25%, im Maximum 75%"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-21",
+    "question": "Innert welcher Frist muss ein öffentliches Organ auf ein Gesuch um Zugang zu Informationen reagieren?",
+    "facts": [
+      {
+        "answer": [
+          "30 Tage"
+        ],
+        "where": [
+          [
+            "SG_153.260.md",
+            "innert 30 Tagen nach Eingang des Gesuches"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "k-22",
+    "question": "Für wie lange darf ein Videoüberwachungsreglement höchstens gelten?",
+    "facts": [
+      {
+        "answer": [
+          "vier Jahre",
+          "4 Jahre"
+        ],
+        "where": [
+          [
+            "SG_153.260.md",
+            "Dauer von maximal vier Jahren zu befristen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m-01",
+    "question": "Ich leiste Nachtarbeit und Pikett an Werktagen. Welche Zulagen pro Stunde stehen mir zu?",
+    "facts": [
+      {
+        "answer": [
+          "9.20",
+          "9,20"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Nachtarbeitszulage von Fr. 9.20 pro Stunde"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "3.80",
+          "3,80"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Pikett an Werktagen Fr. 3.80"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m-02",
+    "question": "Wie lange dauert die Probezeit höchstens, und welche Kündigungsfrist gilt danach ab dem zweiten Anstellungsjahr?",
+    "facts": [
+      {
+        "answer": [
+          "zwölf Monate",
+          "12 Monate"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "Sie darf jedoch höchstens zwölf Monate betragen"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "drei Monate",
+          "3 Monate"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "ab zweitem Anstellungsjahr drei Monate"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m-03",
+    "question": "Ich bin länger krank. Wie lange bekomme ich Taggeld und wie lange bin ich vor einer Kündigung geschützt?",
+    "facts": [
+      {
+        "answer": [
+          "730"
+        ],
+        "where": [
+          [
+            "SG_165.100.md",
+            "80% des Lohnes während maximal 730 Tagen"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "365"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "Sperrfrist von 365 Tagen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m-04",
+    "question": "Welche Fristen gelten, wenn ich meine Lohneinreihung anfechten will und wenn ich nach dem Entscheid der Personalrekurskommission ans Verwaltungsgericht gehe?",
+    "facts": [
+      {
+        "answer": [
+          "Einreihung"
+        ],
+        "where": [
+          [
+            "SG_164.100.md",
+            "Einreihungsverfügung kann innert 30 Tagen"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "Verwaltungsgericht"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "innert 30 Tagen beim Verwaltungsgericht die Rekursbegründung"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m-05",
+    "question": "Ich werde Vater und bin 50. Um wie viel kann ich mein Pensum reduzieren und wie viele Ferienwochen habe ich?",
+    "facts": [
+      {
+        "answer": [
+          "20 Prozent",
+          "20 %",
+          "20%"
+        ],
+        "where": [
+          [
+            "SG_162.110.md",
+            "um höchstens 20 Prozent"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "fünf Wochen",
+          "5 Wochen"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "mindestens fünf bzw. sechs Wochen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m-06",
+    "question": "Bei einem Zugangsgesuch: Welche Fristen zur Stellungnahme gelten für andere öffentliche Organe und für Drittpersonen?",
+    "facts": [
+      {
+        "answer": [
+          "sieben",
+          "7 Tage"
+        ],
+        "where": [
+          [
+            "SG_153.270.md",
+            "Frist von sieben Tagen zur Stellungnahme"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "vierzehn",
+          "14"
+        ],
+        "where": [
+          [
+            "SG_153.270.md",
+            "Frist von vierzehn Tagen zur Stellungnahme"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m-07",
+    "question": "Vorzeitige Pensionierung: Ab welchem Alter kann der Regierungsrat in ausserordentlichen Situationen pensionieren, und wie hoch ist die Einmaleinlage bei einer einvernehmlichen Pensionierung?",
+    "facts": [
+      {
+        "answer": [
+          "58"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "welche das 58. Altersjahr vollendet haben"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "25",
+          "75"
+        ],
+        "where": [
+          [
+            "SG_162.320.md",
+            "Minimaleinlagen 25%, im Maximum 75%"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m-08",
+    "question": "Gleitzeit: Wie viele Tage pro Jahr kann ich kompensieren, und gibt es einen Zuschlag für Samstagsarbeit?",
+    "facts": [
+      {
+        "answer": [
+          "zwanzig",
+          "20 Tage"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "maximal zwanzig Tage kompensiert"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "Samstag"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Samstagsarbeit innerhalb der variablen Arbeitszeit berechtigt nicht zu Zuschlägen"
+          ]
+        ]
+      }
+    ]
+  }
+]

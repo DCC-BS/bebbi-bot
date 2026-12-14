@@ -1,0 +1,79 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"queries\": [\n    {\n      \"query\": \"Stadtklima\",\n      \"match_expression\": \"\\\"Stadtklima\\\"*\",\n      \"geschaefte\": 334\n    },\n    {\n      \"query\": \"Hitzeminderung\",\n      \"match_expression\": \"\\\"Hitzeminderung\\\"*\",\n      \"geschaefte\": 40\n    }\n  ],\n  \"total\": 339,\n  \"returned\": 5,\n  \"offset\": 0,\n  \"next_offset\": 5,\n  \"items\": [\n    {\n      \"signatur_ges\": \"26.5308\",\n      \"titel_ges\": \"Schriftliche Anfrage Silvia Schweizer betreffend Ergänzung der Basler Sprühnebler durch kostengünstige Sprühduschen nach Churer Vorbild\",\n      \"geschaeftsart\": \"Schriftliche Anfrage\",\n      \"status_ges\": \"In Bearbeitung\",\n      \"beginn_ges\": \"2026-09-09\",\n      \"urheber\": \"Schweizer, Silvia\",\n      \"partei\": \"FDP\"\n    },\n    {\n      \"signatur_ges\": \"23.5544\",\n      \"titel_ges\": \"Motion Tobias Christ und Konsorten betreffend ein gesundes Stadtklima\",\n      \"geschaeftsart\": \"Motion\",\n      \"status_ges\": \"In Bearbeitung\",\n      \"beginn_ges\": \"2023-11-08\",\n      \"urheber\": \"Christ, Tobias\",\n      \"partei\": \"GLP\"\n    },\n    {\n      \"signatur_ges\": \"21.5018\",\n      \"titel_ges\": \"Anzug Thomas Grossenbacher und Konsorten betreffend Basel wächst grün\",\n      \"geschaeftsart\": \"Anzug\",\n      \"status_ges\": \"In Bearbeitung\",\n      \"beginn_ges\": \"2021-02-03\",\n      \"urheber\": \"Grossenbacher, Thomas\",\n      \"partei\": \"\"\n    },\n    {\n      \"signatur_ges\": \"26.5365\",\n      \"titel_ges\": \"Interpellation Nr. 94 Jérôme Thiriet betreffend Stadtklimakonzept - wie bringt Basel mehr Tempo in die Umsetzung?\",\n      \"geschaeftsart\": \"Interpellation\",\n      \"status_ges\": \"In Bearbeitung\",\n      \"beginn_ges\": \"2026-09-09\",\n      \"urheber\": \"Thiriet, Jérôme\",\n      \"partei\": \"Grüne\"\n    },\n    {\n      \"signatur_ges\": \"22.5253\",\n      \"titel_ges\": \"Schriftliche Anfrage Salome Bessenich betreffend gesunde, grosse, alte Bäume am Erasmusplatz\",\n      \"geschaeftsart\": \"Schriftliche Anfrage\",\n      \"status_ges\": \"Abgeschlossen\",\n      \"beginn_ges\": \"2022-05-11\",\n      \"urheber\": \"Bessenich, Salome\",\n      \"partei\": \"SP\"\n    }\n  ],\n  \"groups\": []\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "queries": [
+        {
+          "query": "Stadtklima",
+          "match_expression": "\"Stadtklima\"*",
+          "geschaefte": 334
+        },
+        {
+          "query": "Hitzeminderung",
+          "match_expression": "\"Hitzeminderung\"*",
+          "geschaefte": 40
+        }
+      ],
+      "total": 339,
+      "returned": 5,
+      "offset": 0,
+      "next_offset": 5,
+      "items": [
+        {
+          "signatur_ges": "26.5308",
+          "titel_ges": "Schriftliche Anfrage Silvia Schweizer betreffend Ergänzung der Basler Sprühnebler durch kostengünstige Sprühduschen nach Churer Vorbild",
+          "geschaeftsart": "Schriftliche Anfrage",
+          "status_ges": "In Bearbeitung",
+          "beginn_ges": "2026-09-09",
+          "urheber": "Schweizer, Silvia",
+          "partei": "FDP"
+        },
+        {
+          "signatur_ges": "23.5544",
+          "titel_ges": "Motion Tobias Christ und Konsorten betreffend ein gesundes Stadtklima",
+          "geschaeftsart": "Motion",
+          "status_ges": "In Bearbeitung",
+          "beginn_ges": "2023-11-08",
+          "urheber": "Christ, Tobias",
+          "partei": "GLP"
+        },
+        {
+          "signatur_ges": "21.5018",
+          "titel_ges": "Anzug Thomas Grossenbacher und Konsorten betreffend Basel wächst grün",
+          "geschaeftsart": "Anzug",
+          "status_ges": "In Bearbeitung",
+          "beginn_ges": "2021-02-03",
+          "urheber": "Grossenbacher, Thomas",
+          "partei": ""
+        },
+        {
+          "signatur_ges": "26.5365",
+          "titel_ges": "Interpellation Nr. 94 Jérôme Thiriet betreffend Stadtklimakonzept - wie bringt Basel mehr Tempo in die Umsetzung?",
+          "geschaeftsart": "Interpellation",
+          "status_ges": "In Bearbeitung",
+          "beginn_ges": "2026-09-09",
+          "urheber": "Thiriet, Jérôme",
+          "partei": "Grüne"
+        },
+        {
+          "signatur_ges": "22.5253",
+          "titel_ges": "Schriftliche Anfrage Salome Bessenich betreffend gesunde, grosse, alte Bäume am Erasmusplatz",
+          "geschaeftsart": "Schriftliche Anfrage",
+          "status_ges": "Abgeschlossen",
+          "beginn_ges": "2022-05-11",
+          "urheber": "Bessenich, Salome",
+          "partei": "SP"
+        }
+      ],
+      "groups": []
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "mcp",
+  "url": "https://eur-lex.caseyjhand.com/mcp",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "none",
+  "key": "",
+  "info": {
+    "id": "eur-lex",
+    "name": "EUR-Lex",
+    "description": "Fragen zum EU-Recht: EU-Rechtsakte, Verträge, EuGH-Rechtsprechung und EuroVoc-Begriffe."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

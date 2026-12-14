@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Called by build-and-push.yml and build-seeder.yml before they build images.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # mise run ci: lockfile, ruff format/lint, ty, pytest. Same tasks as locally.
+  # mise is installed with its official installer instead of jdx/mise-action:
+  # the enterprise policy blocks third-party and cross-org actions and workflows.
+  ci:
+    runs-on: ubuntu-latest
+    # Throwaway Postgres for the janitor's SQL tests (tests/seeder/janitor/test_*_pg.py; skipped without it).
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16@sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f
+        env:
+          POSTGRES_PASSWORD: x
+        ports: ["127.0.0.1:55451:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      MISE_VERSION: v2026.9.18
+      JANITOR_TEST_DATABASE_URL: postgresql://postgres:x@127.0.0.1:55451/postgres
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install mise
+        run: |
+          curl -fsSL https://mise.run | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install tools
+        # postinstall runs the install task: uv sync + pre-commit install.
+        run: |
+          mise trust
+          mise install
+
+      - name: Check and test
+        run: mise run ci
+
+      # The default selection (-m 'not slow') leaves these out, among them the janitor's large-value regressions of
+      # the Nov 2026 incident (a 300M-character value, metas larger than a real piece): about a minute.
+      - name: Slow tests
+        run: mise exec -- uv run pytest -m slow
+
+      # seeder/content/functions/bebbi_deep_research*.py are pipe/ of DCC-BS/bebbi-deep-research at the commit in
+      # their `# source:` line, plus the seeder's frontmatter lines. Fetches that commit from GitHub.
+      - name: Deep Research copies match their pinned source
+        run: mise exec -- uv run python scripts/sync_deep_research.py check
+
+      # Open WebUI runs plugins on Python 3.12 (.python-version); bebbi-deep-research lints pipe/ for 3.13.
+      # image-e2e.yml also imports them inside the built image.
+      - name: Deep Research functions compile on Python 3.12
+        run: |
+          mise exec -- uv run python scripts/check_dr_functions.py --compile-only \
+            seeder/content/functions/bebbi_deep_research.py seeder/content/functions/bebbi_deep_research_download.py
+
+  # Governance page (governance_ui/, Nuxt): Biome, vue-tsc and the static build, through the
+  # tasks in governance_ui/mise.toml. The image builds the page again in its own stage.
+  governance-ui:
+    runs-on: ubuntu-latest
+    env:
+      MISE_VERSION: v2026.9.18
+      # Only governance_ui/mise.toml: the root config would install uv and run its own install hook.
+      MISE_CEILING_PATHS: ${{ github.workspace }}
+    defaults:
+      run:
+        working-directory: governance_ui
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install mise
+        run: |
+          curl -fsSL https://mise.run | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install tools and dependencies
+        run: |
+          mise trust
+          mise install
+          mise run deps
+
+      # External links of the page (defaults in governance_ui/nuxt.config.ts): the repository variables
+      # (Settings → Secrets and variables → Actions → Variables) override them. An empty NUXT_PUBLIC_*
+      # would override a default with "", so only the set ones go into GITHUB_ENV for the build.
+      - name: External link variables
+        env:
+          NUXT_PUBLIC_USER_DOCS_URL: ${{ vars.NUXT_PUBLIC_USER_DOCS_URL }}
+          NUXT_PUBLIC_DSB_DSFA_URL: ${{ vars.NUXT_PUBLIC_DSB_DSFA_URL }}
+          NUXT_PUBLIC_DSB_MAIL: ${{ vars.NUXT_PUBLIC_DSB_MAIL }}
+          NUXT_PUBLIC_IDG_URL: ${{ vars.NUXT_PUBLIC_IDG_URL }}
+          NUXT_PUBLIC_DATENKATALOG_URL: ${{ vars.NUXT_PUBLIC_DATENKATALOG_URL }}
+        run: |
+          for v in NUXT_PUBLIC_USER_DOCS_URL NUXT_PUBLIC_DSB_DSFA_URL NUXT_PUBLIC_DSB_MAIL \
+                   NUXT_PUBLIC_IDG_URL NUXT_PUBLIC_DATENKATALOG_URL; do
+            if [ -n "${!v}" ]; then
+              echo "$v=${!v}" >> "$GITHUB_ENV"
+            else
+              echo "::notice::$v is not a repository variable; the build uses the nuxt.config.ts default"
+            fi
+          done
+
+      - name: Check
+        run: mise run check
+
+      # External links: the repository variables exported above, else the nuxt.config.ts defaults.
+      - name: Build
+        run: mise run build

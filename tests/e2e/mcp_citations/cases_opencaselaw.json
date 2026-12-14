@@ -1,0 +1,235 @@
+{
+  "description": "Scenarios for the opencaselaw MCP server (mcp.opencaselaw.ch, external) with the 10 tools Bebbi Bot offers (function_name_filter_list in seeder/content/tool-servers/opencaselaw.json); several need more than one call. `expect`: tools the answer needs (a nested list means one of them). Written 2026-10-20; the sweep of 2026-10-19 used 33 scenarios over all 42 tools.",
+  "server": "opencaselaw",
+  "cases": [
+    {
+      "id": "o-01",
+      "group": "Rechtsprechung suchen",
+      "expect": [
+        "search_decisions",
+        "get_decision"
+      ],
+      "question": "Finde Bundesgerichtsentscheide zur Kündigung einer Wohnung wegen Eigenbedarf und fasse den wichtigsten zusammen."
+    },
+    {
+      "id": "o-02",
+      "group": "Rechtsprechung suchen",
+      "expect": [
+        "find_leading_cases"
+      ],
+      "question": "Was sind die Leitentscheide zu Art. 41 OR?"
+    },
+    {
+      "id": "o-03",
+      "group": "Rechtsprechung suchen",
+      "expect": [
+        "search_decisions",
+        "get_decision"
+      ],
+      "question": "Suche Entscheide zur Mietzinserhöhung nach einer Sanierung und lies den wichtigsten davon genauer."
+    },
+    {
+      "id": "o-04",
+      "group": "Rechtsprechung suchen",
+      "expect": [
+        "search_decisions"
+      ],
+      "question": "Gibt es Entscheide des Appellationsgerichts Basel-Stadt zur Anfechtung des Anfangsmietzinses?"
+    },
+    {
+      "id": "o-05",
+      "group": "Rechtsprechung suchen",
+      "expect": [
+        "find_leading_cases",
+        "get_regeste"
+      ],
+      "question": "Welche Leitentscheide gibt es zur Tierhalterhaftung nach Art. 56 OR, und was sagen ihre Regesten?"
+    },
+    {
+      "id": "o-06",
+      "group": "Entscheid lesen",
+      "expect": [
+        "get_decision"
+      ],
+      "question": "Fasse den Entscheid BGE 142 III 442 zusammen."
+    },
+    {
+      "id": "o-07",
+      "group": "Entscheid lesen",
+      "expect": [
+        "get_decision"
+      ],
+      "question": "Vergleiche die Bundesgerichtsentscheide 4A_183/2020 und 4A_121/2023 miteinander."
+    },
+    {
+      "id": "o-08",
+      "group": "Entscheid lesen",
+      "expect": [
+        "get_regeste"
+      ],
+      "question": "Wie lautet die Regeste von BGE 140 III 86?"
+    },
+    {
+      "id": "o-09",
+      "group": "Entscheid lesen",
+      "expect": [
+        "get_erwaegung"
+      ],
+      "question": "Was steht wörtlich in Erwägung 2.1 von BGE 142 III 442?"
+    },
+    {
+      "id": "o-10",
+      "group": "Entscheid lesen",
+      "expect": [
+        [
+          "get_decision",
+          "get_erwaegung"
+        ]
+      ],
+      "question": "In welcher Erwägung von BGE 142 III 442 steht, dass der Anfangsmietzins auch ohne Wohnungsnot angefochten werden kann?"
+    },
+    {
+      "id": "o-11",
+      "group": "Entscheid lesen",
+      "expect": [
+        [
+          "get_decision",
+          "get_regeste"
+        ]
+      ],
+      "question": "Worum ging es im Entscheid 4A_183/2020, und wie hat das Bundesgericht entschieden?"
+    },
+    {
+      "id": "o-12",
+      "group": "Entscheid lesen",
+      "expect": [
+        "cite"
+      ],
+      "question": "Wie zitiere ich den Entscheid 4A_747/2012 korrekt?"
+    },
+    {
+      "id": "o-13",
+      "group": "Entscheid lesen",
+      "expect": [
+        "cite",
+        "get_regeste"
+      ],
+      "question": "Gib mir die korrekte Zitierweise und den Leitsatz von BGE 133 III 121."
+    },
+    {
+      "id": "o-14",
+      "group": "Gesetze",
+      "expect": [
+        "get_law"
+      ],
+      "question": "Was steht in Art. 271 OR?"
+    },
+    {
+      "id": "o-15",
+      "group": "Gesetze",
+      "expect": [
+        "get_law"
+      ],
+      "question": "Was regelt Art. 8 BV?"
+    },
+    {
+      "id": "o-16",
+      "group": "Gesetze",
+      "expect": [
+        "search_laws",
+        "get_law"
+      ],
+      "question": "Welche Gesetzesartikel regeln den Vaterschaftsurlaub, und was steht darin?"
+    },
+    {
+      "id": "o-17",
+      "group": "Gesetze",
+      "expect": [
+        "search_laws",
+        "get_law"
+      ],
+      "question": "Welche Fristen gelten für die Anfechtung einer Kündigung im Mietrecht?"
+    },
+    {
+      "id": "o-18",
+      "group": "Gesetze",
+      "expect": [
+        "search_legislation",
+        "get_legislation"
+      ],
+      "question": "Welches Gesetz regelt in Basel-Stadt die Wohnraumförderung, und welche Artikel enthält es?"
+    },
+    {
+      "id": "o-19",
+      "group": "Gesetze",
+      "expect": [
+        "search_legislation",
+        "get_legislation"
+      ],
+      "question": "Gibt es in Basel-Stadt ein Gesetz über den Wohnschutz, und was regelt es?"
+    },
+    {
+      "id": "o-20",
+      "group": "Gesetze",
+      "expect": [
+        [
+          "get_law",
+          "get_legislation"
+        ]
+      ],
+      "question": "Was steht in § 1 des Wohnraumfördergesetzes Basel-Stadt (SG 861.500)?"
+    },
+    {
+      "id": "o-21",
+      "group": "Gesetz und Rechtsprechung",
+      "expect": [
+        "get_law",
+        "find_leading_cases"
+      ],
+      "question": "Was regelt Art. 270 OR, und welche Leitentscheide gibt es dazu?"
+    },
+    {
+      "id": "o-22",
+      "group": "Gesetz und Rechtsprechung",
+      "expect": [
+        [
+          "get_law",
+          "search_laws"
+        ],
+        [
+          "search_decisions",
+          "find_leading_cases"
+        ]
+      ],
+      "question": "Kann ein Mieter in Basel-Stadt den Anfangsmietzins anfechten? Nenne die Gesetzesartikel und Gerichtsentscheide."
+    },
+    {
+      "id": "o-23",
+      "group": "Gesetz und Rechtsprechung",
+      "expect": [
+        [
+          "get_law",
+          "search_laws"
+        ],
+        [
+          "search_decisions",
+          "find_leading_cases"
+        ]
+      ],
+      "question": "Welche Rechte haben Arbeitnehmende bei einer Kündigung während einer Krankheit? Nenne Gesetz und Rechtsprechung."
+    },
+    {
+      "id": "o-24",
+      "group": "Gesetz und Rechtsprechung",
+      "expect": [
+        "get_law",
+        [
+          "find_leading_cases",
+          "search_decisions"
+        ],
+        "get_regeste"
+      ],
+      "question": "Was sagt Art. 41 OR, und wie lautet die Regeste des wichtigsten Leitentscheids dazu?"
+    }
+  ]
+}

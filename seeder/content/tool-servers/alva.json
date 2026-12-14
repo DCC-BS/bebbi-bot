@@ -1,0 +1,24 @@
+{
+  "type": "mcp",
+  "url": "https://baselcitygpt.api.prod.genai.liip.ch/mcp",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "none",
+  "key": "",
+  "info": {
+    "id": "alva",
+    "name": "Alva",
+    "description": "Fragen zu Themen, Dienstleistungen und Formularen auf bs.ch sowie zu Abfuhrzonen nach Strasse."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

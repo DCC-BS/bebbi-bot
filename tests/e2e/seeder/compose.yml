@@ -1,0 +1,60 @@
+name: owui-seeder  # docker compose -p owui-seeder -f tests/e2e/seeder/compose.yml up -d
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_USER: owui, POSTGRES_PASSWORD: owui, POSTGRES_DB: owui}
+    ports: ["127.0.0.1:18141:5432"]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U owui"], interval: 3s, retries: 20}
+  minio:  # S3 API; SeaweedFS because the MinIO images are not pullable any more
+    image: chrislusf/seaweedfs:latest
+    entrypoint: ["weed","server","-dir=/data","-s3","-s3.config=/etc/s3.json","-s3.port=9000","-master.volumeSizeLimitMB=64","-volume.max=20"]
+    volumes: ["./s3.json:/etc/s3.json:ro"]
+    ports: ["127.0.0.1:18142:9000"]
+  mail:  # SMTP sink for the janitor's retention notices; read back through Mailpit's API
+    image: axllent/mailpit:v1.27.0
+    ports: ["127.0.0.1:18144:1025", "127.0.0.1:18143:8025"]
+  llm:  # gateway stub: only lists models, so Open WebUI shows the seeded base models
+    image: ${OWUI_IMAGE:-ghcr.io/open-webui/open-webui:v0.13.5-slim}
+    entrypoint: ["python3","/llm_stub.py"]
+    volumes: ["./llm_stub.py:/llm_stub.py:ro"]
+  owui:
+    image: ${OWUI_IMAGE:-ghcr.io/open-webui/open-webui:v0.13.5-slim}
+    depends_on:
+      db: {condition: service_healthy}
+      minio: {condition: service_started}
+      llm: {condition: service_started}
+    ports: ["127.0.0.1:18131:8080"]
+    # Governance manager hook (docs/governance.md) on top of upstream's image; the page is served if
+    # governance_ui was built (bun run generate), otherwise only the API.
+    volumes:
+      - ../../../image/site-packages/bebbi_bot_governance:${OWUI_PYSITE:-/usr/local/lib/python3.12/site-packages}/bebbi_bot_governance:ro
+      - ../../../image/site-packages/post_import_hooks.py:${OWUI_PYSITE:-/usr/local/lib/python3.12/site-packages}/post_import_hooks.py:ro
+      - ../../../image/site-packages/dcc_hooks.py:${OWUI_PYSITE:-/usr/local/lib/python3.12/site-packages}/dcc_hooks.py:ro
+      - ./governance_sitecustomize.py:${OWUI_PYSITE:-/usr/local/lib/python3.12/site-packages}/sitecustomize.py:ro
+      - ../../../governance_ui/.output/public:/governance-ui:ro
+    environment:
+      BEBBI_BOT_GOVERNANCE_UI_DIR: /governance-ui
+      WEBUI_SECRET_KEY: test-secret
+      DATABASE_URL: postgresql://owui:owui@db:5432/owui
+      VECTOR_DB: pgvector
+      PGVECTOR_DB_URL: postgresql://owui:owui@db:5432/owui
+      STORAGE_PROVIDER: s3
+      S3_BUCKET_NAME: owui
+      S3_ENDPOINT_URL: http://minio:9000
+      S3_ACCESS_KEY_ID: minioadmin
+      S3_SECRET_ACCESS_KEY: minioadmin
+      S3_REGION_NAME: us-east-1
+      S3_ADDRESSING_STYLE: path
+      ENABLE_API_KEYS: "True"
+      ENABLE_SIGNUP: "True"
+      ENABLE_PERSISTENT_CONFIG: "True"
+      ENABLE_OLLAMA_API: "False"
+      OPENAI_API_BASE_URLS: http://llm:8000/v1
+      OPENAI_API_KEYS: dummy
+      USER_PERMISSIONS_FEATURES_API_KEYS: "False"
+      RAG_EMBEDDING_ENGINE: openai
+      RAG_OPENAI_API_BASE_URL: http://127.0.0.1:9/v1
+      RAG_OPENAI_API_KEY: dummy
+      ENABLE_VERSION_UPDATE_CHECK: "False"
+      ENABLE_RAG_LOCAL_WEB_FETCH: "True"  # the citations check fetches pages from the llm stub
+      BYPASS_ADMIN_ACCESS_CONTROL: ${BYPASS_ADMIN_ACCESS_CONTROL:-True}  # uat.yaml sets False

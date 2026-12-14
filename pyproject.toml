@@ -1,0 +1,192 @@
+[project]
+name = "kdkp-open-web-ui"
+version = "0.1.0"
+description = "Entra ID Transitive Group Sync, slim S3 storage, Pyodide overlay, office document rendering, plus the workspace seeder, for Open WebUI"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.10.0",
+    "requests>=2.32.0",
+]
+
+[dependency-groups]
+dev = [
+    "aiosqlite==0.22.1",
+    "boto3>=1.35",
+    # The image ships 0.136.3; tests/image/test_tether_block.py builds real APIWebSocketRoutes.
+    "fastapi==0.136.3",
+    # RE2 for grep_files (kdkp_office/file_text.py); the image ships 1.1.20251105.
+    "google-re2==1.1.20251105",
+    "httpx>=0.28.1",
+    # The image runs httpx2 2.16.0; 2.14.0 is the newest release inside the exclude-newer window. Relock after it.
+    "httpx2>=2.14.0",
+    "latex2mathml==3.81.1",
+    "markdown-it-py==4.2.0",
+    "mathml2omml==0.0.2",
+    "mdit-py-plugins==0.6.1",
+    "openpyxl==3.1.5",
+    "opentelemetry-sdk==1.45.2",
+    "pdfplumber==0.11.10",
+    "pre-commit>=4.0.0",
+    "psycopg[binary]>=3.2",
+    "pypdfium2==5.13.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "python-docx==1.2.0",
+    # Starlette's form parser for the feedback route (user_feedback.py); the image ships 0.0.32.
+    "python-multipart==0.0.32",
+    "python-pptx==1.0.2",
+    "ruff>=0.16.0,<1",
+    "sqlalchemy==2.0.50",
+    "starlette>=1.7.0",
+    "ty>=0.0.70,<1",
+    "weasyprint==70.0",
+]
+e2e = ["playwright>=1.63.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "image/site-packages", "seeder"]
+asyncio_mode = "auto"
+markers = [
+    "slow: timing tests on megabyte inputs (run with -m slow)",
+    "resources: resource budgets of our Open WebUI additions (measures them, takes minutes; run with -m resources)",
+]
+addopts = "-m 'not slow and not resources'"
+
+[tool.ruff]
+# Open WebUI's image runs Python 3.12, and the hooks are copied into its site-packages.
+target-version = "py312"
+line-length = 120
+# First-party code: the hooks import each other by their site-packages names (image/site-packages).
+src = [".", "image/site-packages"]
+# Copies of pipe/ in DCC-BS/bebbi-deep-research, kept byte-identical (AGENTS.md).
+extend-exclude = ["seeder/content/functions/bebbi_deep_research*.py"]
+
+[tool.ruff.lint]
+select = [
+    # flake8-2020
+    "YTT",
+    # flake8-bandit
+    "S",
+    # flake8-bugbear
+    "B",
+    # flake8-builtins
+    "A",
+    # flake8-comprehensions
+    "C4",
+    # flake8-debugger
+    "T10",
+    # flake8-simplify
+    "SIM",
+    # isort
+    "I",
+    # mccabe
+    "C90",
+    # pycodestyle
+    "E", "W",
+    # pyflakes
+    "F",
+    # pygrep-hooks
+    "PGH",
+    # pyupgrade
+    "UP",
+    # ruff
+    "RUF",
+    # tryceratops
+    "TRY",
+]
+ignore = [
+    # LineTooLong
+    "E501",
+    # DoNotAssignLambda
+    "E731",
+    "TRY003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603", "RUF001"]
+# Local e2e scripts: localhost stub servers, test credentials of a throwaway stack.
+"tests/e2e/image/*" = ["S104", "S106", "S310", "S607", "SIM115", "S603", "S608"]
+# The LaTeX symbol table maps to Unicode characters on purpose.
+"image/site-packages/kdkp_office/md.py" = ["RUF001"]
+# Build-time scripts: urlopen only fetches pinned https URLs, and main() is one linear build step.
+"image/build/pyodide/*" = ["S310", "C901"]
+# urlopen targets OWUI_BASE_URL. ValueError on a bad content file is the documented contract.
+"seeder/kdkp_seeder/seeding.py" = ["S310", "TRY004", "TRY301"]
+"seeder/kdkp_seeder/owui_api.py" = ["S310"]
+# urlopen targets OWUI_BASE_URL; main() is one linear run over the files.
+"seeder/kdkp_seeder/reindex.py" = ["S310", "C901"]
+# The hook installer is one guarded block per patched method; errors are logged without traceback on purpose.
+"image/site-packages/entra_group_sync.py" = ["C901", "TRY400"]
+"image/site-packages/sitecustomize.py" = ["C901", "TRY400"]
+# Open WebUI plugins. German user-facing text and the tools' Unicode folding tables use typographic
+# characters on purpose; a tool method is one linear flow the model calls, split only where code is shared.
+"seeder/content/**" = ["RUF001", "RUF002", "C901"]
+# The files tool's logic, moved out of the plugin (seeder/content/tools/files_tool.py): same rules as the plugin.
+"image/site-packages/kdkp_office/{docx_edit,pptx_edit,xlsx_edit,xlsx_table}.py" = ["RUF001", "RUF002", "C901"]
+
+[tool.ruff.format]
+preview = true
+indent-style = "space"
+quote-style = "double"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-wrap-aliases = true
+
+[tool.ty.environment]
+extra-paths = ["image/site-packages", "seeder"]
+
+[tool.ty.src]
+# Type-check the shipped code. Tests stub Open WebUI modules at runtime. The plugins under
+# seeder/content import open_webui and pydantic, which only the Open WebUI runtime provides.
+include = [
+    "image/site-packages/kdkp_office",
+    "image/site-packages/kdkp_metrics.py",
+    "image/site-packages/kdkp_web_utils.py",
+    "image/site-packages/dcc_hooks.py",
+    "image/site-packages/sitecustomize.py",
+    "image/site-packages/entra_group_sync.py",
+    "image/site-packages/dr_delivery.py",
+    "image/site-packages/docling_limits.py",
+    "image/site-packages/mcp_citations.py",
+    "image/site-packages/mcp_http_retry.py",
+    "image/site-packages/mcp_instructions.py",
+    "image/site-packages/rag_citations.py",
+    "image/site-packages/rag_retrieval.py",
+    "image/site-packages/rag_subagents.py",
+    "image/site-packages/post_import_hooks.py",
+    "image/build/pyodide",
+    "seeder/seed.py",
+    "seeder/janitor.py",
+    "seeder/kdkp_seeder/content.py",
+    "seeder/kdkp_seeder/owui_api.py",
+    "seeder/kdkp_seeder/pg.py",
+    "seeder/kdkp_seeder/reindex.py",
+    "seeder/kdkp_seeder/seed_pure.py",
+    "seeder/kdkp_seeder/seeding.py",
+    "seeder/kdkp_seeder/janitor",
+    "seeder/content/tools",
+    "seeder/content/functions",
+]
+# Copies of pipe/ in DCC-BS/bebbi-deep-research, kept byte-identical (AGENTS.md).
+exclude = ["seeder/content/functions/bebbi_deep_research*.py"]
+
+[tool.ty.analysis]
+# Provided by the Open WebUI image at runtime, not installed here; playwright only in the optional e2e group
+# (uv sync --group e2e), which CI does not install.
+allowed-unresolved-imports = [
+    "lxml.**",
+    "open_webui.**",
+    "langchain_core.**",
+    "kdkp_pyodide_prompt",
+    "playwright.**",
+    "pydantic",
+]
+
+[tool.uv]
+exclude-newer = "P7D"

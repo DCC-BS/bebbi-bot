@@ -1,0 +1,23 @@
+# Standard exclusions (DCC Docker standards): nothing outside the COPY sources is needed,
+# and secrets or local build output must not reach the build context.
+.git
+.github
+.vscode
+.devcontainer
+.editorconfig
+.env
+.env.*
+.venv
+**/__pycache__
+**/.pytest_cache
+.ruff_cache
+docker-compose*.yml
+tests
+benchmarks
+docs
+
+# Local builds of the governance page; the image builds it itself (stage governance-ui).
+**/node_modules
+governance_ui/.nuxt
+governance_ui/.output
+governance_ui/dist

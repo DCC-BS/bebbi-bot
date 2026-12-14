@@ -1,0 +1,148 @@
+name: Image e2e
+
+# Starts the built Open WebUI image with Postgres, S3 and a model-list stub, every hook in strict mode
+# (DCC_HOOKS_STRICT: a hook that fails to install stops the server), then runs the seeder and the janitor
+# against it. Unit tests run against stub open_webui modules; this is the check against the real upstream.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'image/**'
+      - 'seeder/**'
+      - 'governance_ui/**'
+      - 'tests/e2e/seeder/**'
+      - 'scripts/check_dr_functions.py'
+      - '.github/workflows/image-e2e.yml'
+  # Called by build-and-push.yml before it pushes.
+  workflow_call:
+    inputs:
+      openwebui_version:
+        description: 'Open WebUI release tag to build on, without -slim (default: the Dockerfile ARG)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MISE_VERSION: v2026.9.18
+      COMPOSE: docker compose -p owui-seeder -f tests/e2e/seeder/compose.yml -f tests/e2e/seeder/compose.image.yml
+      OWUI_IMAGE_UNDER_TEST: open-webui:ci
+      DR_SERVICE_TOKEN: e2e-token  # seeds the Deep Research functions and model too (requires_env)
+      DR_SERVICE_URL: http://bebbi-deep-research:8088  # the SERVICE_URL valve of the Deep Research functions
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install mise
+        run: |
+          curl -fsSL https://mise.run | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          # uv and python are called directly below, not through `mise run`.
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
+
+      - name: Install tools
+        run: |
+          mise trust
+          mise install
+          uv --version
+
+      - name: Build the image
+        env:
+          VERSION: ${{ inputs.openwebui_version }}
+        run: docker build ${VERSION:+--build-arg OPEN_WEBUI_VERSION=$VERSION} -f image/Dockerfile -t open-webui:ci .
+
+      - name: Start Postgres and S3
+        run: |
+          $COMPOSE up -d --wait db minio
+          for i in $(seq 30); do uv run python tests/e2e/seeder/e2e.py bucket && exit 0; sleep 2; done
+          echo "::error::S3 bucket not created"; exit 1
+
+      - name: Start Open WebUI
+        run: |
+          $COMPOSE up -d llm owui
+          for i in $(seq 120); do
+            if curl -fsS http://127.0.0.1:18131/health > /dev/null 2>&1; then echo "healthy after ${i}x5 s"; exit 0; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' owui-seeder-owui-1)" != "true" ]; then
+              echo "::error::Open WebUI stopped (a hook failed in strict mode?)"; exit 1
+            fi
+            sleep 5
+          done
+          echo "::error::Open WebUI not healthy after 10 minutes"; exit 1
+
+      - name: Every hook installed
+        run: |
+          $COMPOSE logs owui > owui.log 2>&1
+          grep "\[PostImport\] hook " owui.log || true
+          if grep -q "\[PostImport\] hook .* FAILED" owui.log; then echo "::error::a hook failed"; exit 1; fi
+          # Hooks on modules Open WebUI imports at startup. The text limit (rag_char_limit) and sub-agent sources
+          # install on first use (retrieval.loaders.main and utils.subagents are imported lazily).
+          for hook in _install_pyodide_prompt _install_governance_org_capture _install_tool_candidates \
+                      _install_mcp_http_retry _install_mcp_citations _install_mcp_instructions _install_rag_citations \
+                      _install_dr_delivery _install_user_feedback _install_tether_block _install_governance; do
+            grep -q "\[PostImport\] hook $hook .* installed" owui.log || { echo "::error::$hook did not install"; exit 1; }
+          done
+
+      - name: Hooks on lazily imported modules installed
+        run: |
+          # The text limit and sub-agent sources install when retrieval.loaders.main and utils.subagents
+          # are first imported; import them in the running container so a failing installer (strict mode) shows here.
+          out=$($COMPOSE exec -T -e PYTHONPATH=/app/backend -w /app/backend owui python3 -c \
+            "import open_webui.retrieval.loaders.main, open_webui.utils.subagents" 2>&1) || { echo "$out"; echo "::error::import failed"; exit 1; }
+          echo "$out" | grep "\[PostImport\] hook " || true
+          for hook in _install_docling_limits _install_rag_char_limit _install_subagent_sources; do
+            echo "$out" | grep -q "\[PostImport\] hook $hook .* installed" || { echo "$out"; echo "::error::$hook did not install"; exit 1; }
+          done
+
+      - name: Deep Research delivery route is in place
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:18131/api/v1/dcc/deep-research/deliver)
+          test "$code" = 401 || { echo "::error::delivery route answered $code, expected 401"; exit 1; }
+
+      # Without the route the single-page app answers this path with its HTML page (200).
+      - name: Feedback route is in place
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18131/api/v1/dcc/feedback)
+          test "$code" = 401 || { echo "::error::feedback route answered $code, expected 401"; exit 1; }
+
+      # Tether (any user attaching their own computer as a terminal) is blocked by the tether_block hook.
+      - name: Tether is refused
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
+            -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==' \
+            http://127.0.0.1:18131/api/v1/tether/connect)
+          test "$code" = 403 || { echo "::error::Tether websocket answered $code, expected 403"; exit 1; }
+
+      # The citation hooks are tested against a copy of upstream's tool_result_with_citations; an upgrade that changes it fails here.
+      - name: Pinned upstream function unchanged
+        run: python3 tests/e2e/image/pinned_source.py owui-seeder-owui-1
+
+      - name: Seeder (twice, then compare with content/)
+        run: uv run python tests/e2e/seeder/e2e.py seed
+
+      # The pipe imports about ten Open WebUI internals lazily, when a user runs it. Load both functions in the
+      # running container's Python and resolve every import, so an upstream rename fails here and not in chat.
+      - name: Deep Research functions load in Open WebUI
+        run: |
+          docker exec owui-seeder-owui-1 mkdir -p /tmp/dr-check
+          for f in seeder/content/functions/bebbi_deep_research.py seeder/content/functions/bebbi_deep_research_download.py; do
+            docker cp "$f" owui-seeder-owui-1:/tmp/dr-check/
+          done
+          docker exec -i -w /app/backend owui-seeder-owui-1 python3 - \
+            /tmp/dr-check/bebbi_deep_research.py /tmp/dr-check/bebbi_deep_research_download.py \
+            < scripts/check_dr_functions.py
+
+      - name: Janitor (dry run, then for real)
+        run: uv run python tests/e2e/seeder/e2e.py janitor
+
+      - name: Open WebUI log
+        if: failure()
+        run: $COMPOSE logs owui | tail -300
+
+      - name: Stop the stack
+        if: always()
+        run: $COMPOSE down -v

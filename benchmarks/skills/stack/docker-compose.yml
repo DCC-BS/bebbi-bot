@@ -1,0 +1,89 @@
+# Open WebUI under test for benchmarks/skills. Project name owui-skills, host port 18132 (both overridable).
+#   OWUI_SKILLS_DATA=<scratch>/data docker compose -p owui-skills -f docker-compose.yml up -d
+# The model gateway (benchmarks/skills/gateway.py) runs as a second service from the same image,
+# because containers cannot reach a process on the host under rootless Docker. The runner reads its
+# request log on host port 18232. It also stands in for the Jupyter server of the code interpreter
+# (port 8888), running code with pandas, pypdf and openpyxl from ./pylibs (stack.ensure_pylibs).
+# Overrides: OWUI_SKILLS_PORT, OWUI_SKILLS_GATEWAY_PORT, and the project name (-p / OWUI_SKILLS_PROJECT).
+x-image: &image ${OWUI_IMAGE:-open-webui:v0.13.5-kdkp-local}
+
+services:
+  open-webui:
+    image: *image
+    ports:
+      - "${OWUI_SKILLS_PORT:-18132}:8080"
+    volumes:
+      - ${OWUI_SKILLS_DATA:-./data}:/app/backend/data
+    depends_on:
+      - gateway
+      - pgvector
+    environment:
+      WEBUI_SECRET_KEY: bench-secret-not-used-anywhere-else
+      WEBUI_AUTH: "true"
+      ENABLE_SIGNUP: "true"
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_OPENAI_API: "true"
+      OPENAI_API_BASE_URL: http://skills-gateway:18232/v1
+      OPENAI_API_KEY: sk-bench-gateway
+      # BENCH_BYPASS=false (the display group) is production-shaped: pgvector and real embeddings instead of whole files
+      BYPASS_EMBEDDING_AND_RETRIEVAL: ${BENCH_BYPASS:-true}
+      VECTOR_DB: pgvector
+      PGVECTOR_DB_URL: postgresql://bench:bench@skills-pgvector:5432/bench
+      RAG_OPENAI_API_BASE_URL: ${BENCH_EMBED_URL:-http://skills-gateway:18232/v1}
+      RAG_OPENAI_API_KEY: none
+      RAG_EMBEDDING_MODEL: ${BENCH_EMBED_MODEL:-qwen3-embedding}
+      # Open WebUI 0.12.4 slim rejects embedding config updates (seeder configs/embedding.json) without an external engine.
+      RAG_EMBEDDING_ENGINE: openai
+      CONTENT_EXTRACTION_ENGINE: external
+      EXTERNAL_DOCUMENT_LOADER_URL: http://skills-gateway:18232
+      EXTERNAL_DOCUMENT_LOADER_API_KEY: none
+      NO_PROXY: skills-gateway,localhost,127.0.0.1,skills-pgvector,vllm-embed
+      no_proxy: skills-gateway,localhost,127.0.0.1,skills-pgvector,vllm-embed
+      ENABLE_TOOL_SEARCH: "false"
+      # production sets this (apps/ki-app-openweb-ui/values.yaml); it changes which knowledge tools are offered (v0.12.5 utils/tools.py)
+      ENABLE_KB_EXEC: ${BENCH_KB_EXEC:-false}
+      # sub-agents (delegate_task): production enables these (apps/ki-app-openweb-ui/values.yaml)
+      ENABLE_SUBAGENTS: ${BENCH_SUBAGENTS:-false}
+      SUBAGENTS_MAX_ASYNC: "20"
+      SUBAGENTS_MAX_CONCURRENT: "20"
+      SUBAGENTS_MAX_ITERATIONS: "30"
+      SUBAGENTS_MAX_OUTPUT: "30000"
+      # longchat.py loop-end scenarios run on a stack with BENCH_MAX_TOOL_ITER=3; empty = upstream default (1024)
+      CHAT_RESPONSE_MAX_TOOL_CALL_ITERATIONS: ${BENCH_MAX_TOOL_ITER:-}
+      ENABLE_VERSION_UPDATE_CHECK: "false"
+      OFFLINE_MODE: "true"
+      ANONYMIZED_TELEMETRY: "false"
+
+  pgvector:
+    image: pgvector/pgvector:pg16
+    networks:
+      default:
+        aliases: [skills-pgvector]
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  gateway:
+    # unique alias: the live run also joins the shared dr-eval network, where other stacks have a `gateway`
+    networks:
+      default:
+        aliases: [skills-gateway]
+    image: *image
+    working_dir: /bench
+    command: ["python", "-m", "benchmarks.skills.gateway"]
+    ports:
+      - "${OWUI_SKILLS_GATEWAY_PORT:-18232}:18232"
+    volumes:
+      - ${BENCH_DIR:-../..}:/bench/benchmarks:ro
+      - ${BENCH_PYLIBS:-./pylibs}:/pylibs:ro
+    tmpfs:
+      - /mnt/uploads:mode=1777
+    environment:
+      PYTHONPATH: /bench
+      GATEWAY_MODE: ${GATEWAY_MODE:-lazy}
+      GATEWAY_MODEL: ${GATEWAY_MODEL:-Gemma/Gemma-4-31B}
+      GATEWAY_UPSTREAM: ${GATEWAY_UPSTREAM:-}
+      GATEWAY_KEY: ${GATEWAY_KEY:-}

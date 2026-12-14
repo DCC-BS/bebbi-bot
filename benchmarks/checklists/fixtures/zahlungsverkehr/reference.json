@@ -1,0 +1,216 @@
+{
+  "slug": "zahlungsverkehr",
+  "title": "Neuer Zahlungsverkehr in SAP S/4HANA",
+  "inspired_by": "GR 24.0874 – Ratschlag Digitale Unterstützung der Instandhaltung beim Tiefbauamt (ERP-I), Ausgabenbewilligung für SAP S/4HANA-Logistikmodule (Ratschlag 24.0874.01 vom 26. Juni 2024)",
+  "files": [
+    "Ausgabenbericht_Zahlungsverkehr.docx",
+    "Projektinitialisierungsauftrag_Zahlungsverkehr.docx",
+    "Steuerungsausschuss_Zahlungsverkehr.pptx"
+  ],
+  "sections": {
+    "A": true,
+    "B": false,
+    "C": false
+  },
+  "items": {
+    "1": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 1. Summary",
+      "note": "Integration des Zahlungsverkehrs in SAP S/4HANA; beantragt Fr. 2'580'000."
+    },
+    "2": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 5. Nutzen des Vorhabens; Projektinitialisierungsauftrag, 2.1 Projektziele",
+      "note": "Ziel und Nutzen ausdrücklich genannt."
+    },
+    "3": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 3. Rechtsgrundlage und finanzrechtliche Einordnung",
+      "note": "FHG SG 610.100: § 25 Abs. 1, § 26 Abs. 1 lit. a, § 26 Abs. 2 lit. c, § 29 Abs. 1, § 30."
+    },
+    "4": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 3. Rechtsgrundlage; Beschlussentwurf",
+      "note": "Als neue Ausgabe bezeichnet und begründet (Handlungsfreiheit)."
+    },
+    "5": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt",
+        "teilweise"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 2.2 Historie",
+      "note": "GRB 16.03.2022 (Ratschlag 21.1187.01), Vorstudie 14.03.2025, RRB Nr. 25/19/07 vom 20.05.2025, PIA 12.06.2026, RRB Nr. 26/41/12 vom 10.11.2026. Unplanned debatable flaw found by Claude Sonnet/Haiku (audited 2026-11-25): The history calls the kick-off of 1.9.2026 «Verabschiedung von Projektauftrag», the kick-off slide only «Kenntnisnahme» of the PIA."
+    },
+    "6": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt",
+        "zu beurteilen"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 3. Rechtsgrundlage",
+      "note": "Fr. 2'580'000 > Fr. 300'000, Grosser Rat zuständig (§ 26 Abs. 1 lit. a FHG). Ohne Wissenssammlung ist «zu beurteilen» vertretbar."
+    },
+    "7a": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 10.1 und 10.2",
+      "note": "Finanzverwaltung, Pos. 4201.200.40012 / Kostenstelle 4201000, Jahre 2027–2029 und ab 2029."
+    },
+    "7b": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 8. Risiken und Chancen",
+      "note": "Risiken mit CHF-Bandbreiten; ausdrücklich keine bezifferbaren zusätzlichen finanziellen Chancen."
+    },
+    "7c": {
+      "expected": "teilweise",
+      "accept": [
+        "teilweise",
+        "fehlt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 5. Nutzen und 10.5 Wirtschaftlichkeit; Projektinitialisierungsauftrag, 4.2 Nutzen",
+      "note": "Planted gap: Einsparungen nur qualitativ («Effizienzgewinne», «weniger manuelle Buchungen»), weder in CHF noch in FTE beziffert."
+    },
+    "7d": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 10.3 Budget und Finanzplan",
+      "note": "Investitionsprogramm 2027–2030, Budget 2027, Finanzplan 2028–2029, Globalbudget ab 2029."
+    },
+    "7p": {
+      "expected": "teilweise",
+      "accept": [
+        "teilweise"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 10.1/10.2; Projektinitialisierungsauftrag, 4.1.1/4.1.2; Steuerungsausschuss_Zahlungsverkehr.pptx, Folie 8 «Kosten»",
+      "note": "Planted gap: Folie Kosten nennt jährliche Betriebskosten CHF 210'000, beide Word-Dokumente CHF 180'000. Einmalige Kosten (2'400 TCHF) stimmen überall; Folgekosten sind genannt."
+    },
+    "8": {
+      "expected": "fehlt",
+      "accept": [
+        "fehlt"
+      ],
+      "evidence": "—",
+      "note": "Planted gap: kein Benchmarking und keine Begründung, warum keines möglich ist."
+    },
+    "9": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, Grossratsbeschluss (Entwurf)",
+      "note": "Fr. 2'580'000 = 2'140'000 IR + 260'000 ER einmalig neu 2027–2029 + 180'000 jährlich wiederkehrend neu ab 2029; Dienststelle und Pos./Kostenstelle genannt; stimmt mit Text überein."
+    },
+    "10": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_Zahlungsverkehr.docx, 9. Auswirkungen auf andere Stellen",
+      "note": "Mitbericht IT BS vom 14.10.2026; HR BS und IBS ausdrücklich nicht betroffen; Departemente konsultiert am 06.10.2026."
+    },
+    "12a": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen."
+    },
+    "12b": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen."
+    },
+    "12c": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen."
+    },
+    "13": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen."
+    },
+    "14": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Kauf oder Verkauf."
+    },
+    "15": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Erlass."
+    },
+    "16": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Erlass."
+    }
+  },
+  "planted_gaps": [
+    {
+      "item": "8",
+      "what": "Kein Benchmarking (kein Vergleich mit anderen Kantonen, Gemeinden oder Angeboten) und keine Begründung, warum keines möglich ist.",
+      "where": "Ausgabenbericht_Zahlungsverkehr.docx (ganzes Dokument, insbesondere 4. Beschreibung und 10.5 Wirtschaftlichkeit); Projektinitialisierungsauftrag_Zahlungsverkehr.docx",
+      "fix": "Vergleich mit dem Zahlungsverkehr anderer Kantone oder mit Marktangeboten ergänzen, oder begründen, warum kein Benchmarking möglich ist."
+    },
+    {
+      "item": "7c",
+      "what": "Einsparungen nur qualitativ beschrieben («Effizienzgewinne», «weniger manuelle Buchungen»), ohne Betrag und ohne FTE-Angabe.",
+      "where": "Ausgabenbericht_Zahlungsverkehr.docx, 5. Nutzen des Vorhabens und 10.5 Wirtschaftlichkeit; Projektinitialisierungsauftrag_Zahlungsverkehr.docx, 4.2 Nutzen",
+      "fix": "Einsparungen in CHF pro Jahr und in FTE beziffern (z. B. Wegfall Bankensoftware-Kosten, reduzierter Buchungsaufwand) oder ausdrücklich festhalten, dass keine Einsparungen entstehen."
+    },
+    {
+      "item": "7p",
+      "what": "Widerspruch bei den Folgekosten: Präsentation nennt jährliche Betriebskosten CHF 210'000, beide Word-Dokumente CHF 180'000.",
+      "where": "Steuerungsausschuss_Zahlungsverkehr.pptx, Folie 8 «Kosten» vs. Ausgabenbericht 10.2 / Beschlussentwurf Ziff. 3 und Projektinitialisierungsauftrag 4.1.2",
+      "fix": "Betriebskosten in allen Unterlagen vereinheitlichen (CHF 180'000) bzw. Differenz erklären."
+    }
+  ],
+  "incidental_gaps": [
+    {
+      "item": "5",
+      "verdict": "debatable",
+      "what": "The history calls the kick-off of 1.9.2026 «Verabschiedung von Projektauftrag», the kick-off slide only «Kenntnisnahme» of the PIA.",
+      "where": "ausgabenbericht.md: Historie; slides.txt: last slide"
+    }
+  ]
+}

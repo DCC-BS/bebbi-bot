@@ -1,0 +1,11 @@
+[budget]
+p95_ms = 9400
+worst_p95_ms = 200
+peak_rss_mb = 440
+loop_lag_ms = 200
+required_limits = ["max_input_chars", "concurrency", "timeout_s"]
+
+[known_gaps]
+checks = ["scaling"]
+branch = "fix/feedback-324-pdf"
+reason = "the input cap and render slots landed; scaling (concurrency 4 and 8) is only measured in the full run and has not been re-measured since: drop this entry once RESOURCES_RESULTS shows it passing"

@@ -1,0 +1,2073 @@
+{
+  "k-01": {
+    "chat": [
+      [
+        "Nachtarbeitszulage Kanton Basel-Stadt Mitarbeitende",
+        "Personalverordnung Kanton Basel-Stadt Nachtarbeit Zulage",
+        "Lohnreglement Kanton Basel-Stadt Zulagen"
+      ],
+      [
+        "Nachtarbeitszulage Kanton Basel-Stadt",
+        "Personalgesetz Basel-Stadt Nachtzulage Höhe",
+        "Vergütung Nachtarbeit kantonale Verwaltung Basel-Stadt"
+      ],
+      [
+        "Nachtarbeitszulage Kanton Basel-Stadt Mitarbeitende",
+        "Personalverordnung Kanton Basel-Stadt Nachtzulage"
+      ],
+      [
+        "Nachtarbeitszulage Kanton Basel-Stadt Personalverordnung",
+        "Lohnreglement kantonale Mitarbeitende Basel-Stadt Nachtzulage"
+      ],
+      [
+        "Nachtarbeitszulage Kanton Basel-Stadt",
+        "Personalverordnung Kanton Basel-Stadt Nachtarbeit Zulage",
+        "Lohnreglement kantonale Mitarbeitende Basel-Stadt Nachtzulage"
+      ],
+      [
+        "Nachtarbeitszulage Kanton Basel-Stadt Mitarbeitende",
+        "Personalverordnung Kanton Basel-Stadt Nachtzulage"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Nachtarbeitszulage pro Stunde kantonale Mitarbeitende",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Nachtarbeitszulage pro Stunde kantonale Mitarbeitende",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Nachtarbeitszulage pro Stunde kantonale Mitarbeitende",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Nachtarbeitszulage pro Stunde",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Nachtarbeitszulage pro Stunde kantonale Mitarbeitende",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Nachtarbeitszulage pro Stunde kantonale Mitarbeitende",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-02": {
+    "chat": [
+      [
+        "Pikettzulage Kanton Basel-Stadt Stundenansatz Werktag",
+        "Personalverordnung Kanton Basel-Stadt Pikettzulage"
+      ],
+      [
+        "Pikettzulage Kanton Basel-Stadt Werktag pro Stunde",
+        "Personalverordnung Kanton Basel-Stadt Pikettentschädigung"
+      ],
+      [
+        "Pikettzulage Kanton Basel-Stadt Werktag pro Stunde",
+        "Personalverordnung Kanton Basel-Stadt Pikettentschädigung"
+      ],
+      [
+        "Pikettzulage Kanton Basel-Stadt Werktag Stundenlohn",
+        "Personalgesetz Kanton Basel-Stadt Entschädigungen Pikettdienst"
+      ],
+      [
+        "Pikettzulage Kanton Basel-Stadt Werktag",
+        "Personalverordnung Kanton Basel-Stadt Pikettentschädigung",
+        "Entschädigungen für Pikettdienst kantonale Verwaltung Basel-Stadt"
+      ],
+      [
+        "Pikettzulage Kanton Basel-Stadt Stundenansatz Werktag",
+        "Vergütung Pikettdienst kantonale Verwaltung Basel-Stadt"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Pikettzulage pro Stunde Werktag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pikettzulage pro Stunde Werktag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pikettzulage pro Stunde Werktag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pikettzulage pro Stunde Werktag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pikettzulage pro Stunde Werktag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pikettzulage pro Stunde Werktag",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-03": {
+    "chat": [
+      [
+        "Gleitzeitsaldo maximal Kanton Basel-Stadt",
+        "Personalverordnung Basel-Stadt Gleitzeit"
+      ],
+      [
+        "Gleitzeitsaldo maximal Kanton Basel-Stadt",
+        "Personalverordnung Kanton Basel-Stadt Gleitzeitsaldo"
+      ],
+      [
+        "Gleitzeitsaldo maximal Kanton Basel-Stadt",
+        "Personalverordnung Gleitzeit Basel-Stadt"
+      ],
+      [
+        "Gleitzeitsaldo maximal Kanton Basel-Stadt",
+        "Arbeitszeitverordnung Kanton Basel-Stadt Gleitzeitsaldo"
+      ],
+      [
+        "Gleitzeitsaldo maximal Kanton Basel-Stadt",
+        "Personalverordnung Basel-Stadt Gleitzeit"
+      ],
+      [
+        "Gleitzeitsaldo maximal Kanton Basel-Stadt",
+        "Personalverordnung Kanton Basel-Stadt Gleitzeit"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "maximaler Gleitzeitsaldo Gleitzeitmaximum Höchstgrenze Gleitzeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "maximaler Gleitzeitsaldo Gleitzeitkonto Höchstgrenze",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "maximaler Gleitzeitsaldo Gleitzeitlimit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "maximaler Gleitzeitsaldo Gleitzeitgrenze Überstundenmaximum",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "maximaler Gleitzeitsaldo Gleitzeitkonto Höchstgrenze",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "maximaler Gleitzeitsaldo Gleitzeitmaximum Überstundenlimit",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-04": {
+    "chat": [
+      [
+        "gesetzliche Mindestdauer Mittagspause Schweiz mehr als 7 Stunden Arbeit",
+        "Arbeitsgesetz Basel-Stadt Pausenregelung"
+      ],
+      [
+        "gesetzliche Mindestdauer Mittagspause Schweiz mehr als 7 Stunden Arbeit",
+        "Arbeitsgesetz Basel-Stadt Pausenregelung"
+      ],
+      [
+        "gesetzliche Mindestpause bei mehr als sieben Stunden Arbeit Schweiz",
+        "Arbeitsgesetz Basel-Stadt Pausenregelung"
+      ],
+      [
+        "gesetzliche Mindestdauer Mittagspause Schweiz mehr als 7 Stunden Arbeit",
+        "Arbeitsgesetz Basel-Stadt Pausenregelungen"
+      ],
+      [
+        "gesetzliche Mindestdauer Mittagspause Schweiz mehr als 7 Stunden Arbeit",
+        "Arbeitsgesetz Basel-Stadt Pausenregelung"
+      ],
+      [
+        "Mindestdauer Mittagspause Arbeitsgesetz Schweiz mehr als 7 Stunden"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Mindestdauer Mittagspause Arbeit mehr als sieben Stunden",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Mindestdauer Mittagspause Arbeitszeit mehr als sieben Stunden",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Mindestdauer Mittagspause Arbeit mehr als sieben Stunden",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Mindestdauer Mittagspause mehr als sieben Stunden Arbeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Mindestdauer Mittagspause Arbeitszeit mehr als sieben Stunden",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Mindestdauer Mittagspause Arbeit mehr als sieben Stunden",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-05": {
+    "chat": [
+      [
+        "Kündigungsfrist Probezeit Kanton Basel-Stadt",
+        "Kündigungsfrist erste drei Monate Probezeit Schweiz",
+        "Personalgesetz Kanton Basel-Stadt Kündigungsfristen"
+      ],
+      [
+        "Kündigungsfrist Probezeit Kanton Basel-Stadt",
+        "Kündigungsfrist erster drei Monate Probezeit Schweiz"
+      ],
+      [
+        "Kündigungsfrist Probezeit Kanton Basel-Stadt",
+        "Kündigungsfrist erster drei Monate Probezeit öffentlicher Dienst Schweiz"
+      ],
+      [
+        "Kündigungsfrist Probezeit Kanton Basel-Stadt",
+        "Kündigungsfrist Probezeit öffentlicher Dienst Schweiz"
+      ],
+      [
+        "Kündigungsfrist Probezeit Kanton Basel-Stadt",
+        "Kündigungsfrist erster drei Monate Probezeit Schweiz"
+      ],
+      [
+        "Kündigungsfrist Probezeit Kanton Basel-Stadt",
+        "Personalgesetz Basel-Stadt Kündigungsfrist Probezeit"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Kündigungsfrist Probezeit erste drei Monate",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist Probezeit erste drei Monate",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist Probezeit erste drei Monate",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist Probezeit erste drei Monate",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist Probezeit erste drei Monate",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist Probezeit erste drei Monate",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-06": {
+    "chat": [
+      [
+        "Kündigungsfrist Kanton Basel-Stadt zweites Anstellungsjahr",
+        "Personalgesetz Kanton Basel-Stadt Kündigungsfristen",
+        "Personalverordnung Basel-Stadt Kündigungsfristen"
+      ],
+      [
+        "Kündigungsfrist Kanton Basel-Stadt Personalgesetz",
+        "Kündigungsfrist zweites Anstellungsjahr Verwaltung Basel-Stadt"
+      ],
+      [
+        "Kündigungsfrist Kanton Basel-Stadt Personalgesetz",
+        "Kündigungsfrist zweite Anstellungsjahr Verwaltung Basel-Stadt"
+      ],
+      [
+        "Kündigungsfrist Kanton Basel-Stadt zweites Anstellungsjahr",
+        "Personalgesetz Basel-Stadt Kündigungsfristen"
+      ],
+      [
+        "Kündigungsfrist Kanton Basel-Stadt Personalgesetz",
+        "Kündigungsfristen Mitarbeitende kantonale Verwaltung Basel-Stadt"
+      ],
+      [
+        "Kündigungsfrist Kanton Basel-Stadt Personalgesetz",
+        "Kündigungsfristen kantonale Verwaltung Basel-Stadt Anstellungsjahr"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Kündigungsfrist ab dem zweiten Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist ab dem zweiten Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist ab zweitem Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist ab dem zweiten Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist ab dem zweiten Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsfrist ab dem zweiten Anstellungsjahr",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-07": {
+    "chat": [
+      [
+        "Ferienanspruch Kanton Basel-Stadt Alter 50",
+        " Urlaubsanspruch Mitarbeitende kantonale Verwaltung Basel-Stadt"
+      ],
+      [
+        "Ferienanspruch Kanton Basel-Stadt Alter 50",
+        "Urlaubsanspruch Mitarbeitende Kanton Basel-Stadt"
+      ],
+      [
+        "Ferienanspruch Kanton Basel-Stadt Alter 50",
+        "Urlaubsregelung Mitarbeitende Verwaltung Basel-Stadt"
+      ],
+      [
+        "Ferienanspruch Kanton Basel-Stadt Alter 50",
+        "Urlaubsanspruch kantonal Verwaltung Basel-Stadt"
+      ],
+      [
+        "Ferienanspruch Kanton Basel-Stadt Alter 50",
+        "Personalgesetz Basel-Stadt Urlaubsanspruch Alter"
+      ],
+      [
+        "Ferienanspruch Kanton Basel-Stadt Alter 50",
+        "Urlaubsanspruch Staatsmitarbeiter Basel-Stadt"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Ferienanspruch Alter 50 Jahre",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ferienanspruch Alter 50 Jahre",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ferienanspruch Alter 50 Jahre",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ferienanspruch Alter 50",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ferienanspruch Alter 50 Jahre",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ferienanspruch Alter 50 Jahre Wochen",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-08": {
+    "chat": [
+      [
+        "Sperrfrist Kündigung Krankheit Kanton Basel-Stadt",
+        "Kündigungsschutz bei Krankheit Schweiz Obligationenrecht",
+        "Sperrfristen Artikel 336c OR"
+      ],
+      [
+        "Sperrfristen Kündigung Krankheit Kanton Basel-Stadt",
+        "Kündigungsschutz bei Krankheit Schweiz OR"
+      ],
+      [
+        "Sperrfrist Kündigung Krankheit Kanton Basel-Stadt",
+        "Kündigungsschutz Krankheit Schweiz OR Art. 336c",
+        "Kündigungsfristen Krankheit Basel-Stadt Verwaltung"
+      ],
+      [
+        "Kündigungsschutz Krankheit Kanton Basel-Stadt",
+        "Sperrfrist Kündigung Krankheit Schweiz OR"
+      ],
+      [
+        "Sperrfristen Kündigungsschutz Krankheit Kanton Basel-Stadt",
+        "Kündigungsschutz bei Krankheit Schweiz OR"
+      ],
+      [
+        "Sperrfristen Kündigung Krankheit Kanton Basel-Stadt",
+        "Kündigungsschutz Krankheit Schweiz OR Art. 336c"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Kündigungsschutz bei Krankheit Sperrfrist",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsschutz bei Krankheit Sperrfrist",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsschutz bei Krankheit Sperrfrist",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsschutz Krankheit Sperrfrist",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsschutz während Krankheit Sperrfristen Kündigungsschutzzeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kündigungsschutz während Krankheit Sperrfrist",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-09": {
+    "chat": [
+      [
+        "Frist Einreihungsverfügung anfechten Kanton Basel-Stadt",
+        "Einspruch Einreihung Personalgesetz Basel-Stadt zuständiges Gericht"
+      ],
+      [
+        "Frist Einreihungsverfügung anfechten Kanton Basel-Stadt",
+        "Einspruch Einreihung Personalgesetz Basel-Stadt zuständige Instanz"
+      ],
+      [
+        "Frist Einreihungsverfügung anfechten Kanton Basel-Stadt",
+        "Einspruch Einreihung Personalgesetz Basel-Stadt zuständige Stelle"
+      ],
+      [
+        "Frist Einreihungsverfügung anfechten Kanton Basel-Stadt",
+        "Einspruch Einreihung Personalrecht Basel-Stadt zuständige Stelle"
+      ],
+      [
+        "Frist Einreihungsverfügung anfechten Kanton Basel-Stadt",
+        "Rechtsmittel Einreihungsverfügung Basel-Stadt zuständige Instanz"
+      ],
+      [
+        "Einreihungsverfügung Kanton Basel-Stadt Anfechtungsfrist",
+        "Einreihungsverfügung Basel-Stadt zuständige Beschwerdeinstanz"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Frist Einreihungsverfügung anfechten zuständige Stelle",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Einreihungsverfügung Anfechtung Frist zuständige Stelle",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Einreihungsverfügung Frist Anfechtung zuständigkeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Einreihungsverfügung anfechten Frist zuständige Stelle",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Einreihungsverfügung anfechten zuständige Stelle",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Einreihungsverfügung anfechten Rekurs Instanz",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-10": {
+    "chat": [
+      [
+        "Ruhegehalt Magistratspersonen Kanton Basel-Stadt",
+        "Gesetz über die Alters- und Hinterlassenenleistungen Basel-Stadt Magistrat"
+      ],
+      [
+        "Ruhegehalt Magistratspersonen Kanton Basel-Stadt",
+        "Pensionierung Mitglieder Regierungsrat Basel-Stadt",
+        "Gesetz über die Besoldung Magistrat Basel-Stadt"
+      ],
+      [
+        "Ruhegehalt ehemalige Magistratspersonen Kanton Basel-Stadt",
+        "Gesetz über die Besoldung der Magistratspersonen Basel-Stadt Pensionen",
+        "Ruhegehalt Regierungsräte Basel-Stadt"
+      ],
+      [
+        "Ruhegehalt Magistratspersonen Kanton Basel-Stadt",
+        "Gesetz über die Pensionierung Magistrat Basel-Stadt",
+        "Ruhegehaltsansprüche Regierungsräte Basel-Stadt"
+      ],
+      [
+        "Ruhegehalt Magistratspersonen Kanton Basel-Stadt",
+        "Pensionierung Mitglieder Regierungsrat Basel-Stadt gesetzliche Grundlagen",
+        "Ruhegehalt ehemaliger Regierungsräte Basel-Stadt Höhe"
+      ],
+      [
+        "Ruhegehalt Magistratspersonen Kanton Basel-Stadt",
+        "Pensionierung Mitglieder Regierungsrat Basel-Stadt",
+        "Gesetz über die Besoldung und Pensionierung Magistrat Basel-Stadt"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Ruhegehalt ehemalige Magistratspersonen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ruhegehalt Magistratspersonen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ruhegehalt ehemalige Magistratspersonen Höhe",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ruhegehalt ehemalige Magistratspersonen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ruhegehalt ehemalige Magistratspersonen Höhe",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Ruhegehalt ehemalige Magistratspersonen",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-11": {
+    "chat": [
+      [
+        "Taggeld Krankheit Kanton Basel-Stadt Höhe Dauer",
+        "Krankentaggeld Verwaltung Basel-Stadt Regelung",
+        "Lohnfortzahlung bei Krankheit Kanton Basel-Stadt"
+      ],
+      [
+        "Taggeld Krankheit Kanton Basel-Stadt Höhe Dauer",
+        "Krankentaggeld Verwaltung Kanton Basel-Stadt",
+        "Lohnfortzahlung Krankheit Staatsmitarbeiter Basel-Stadt"
+      ],
+      [
+        "Kanton Basel-Stadt Taggeld Krankheit Mitarbeitende Verwaltung",
+        "Lohnfortzahlung Krankheit Kanton Basel-Stadt Dauer Höhe",
+        "Personalgesetz Basel-Stadt Taggeld Krankheit"
+      ],
+      [
+        "Taggeld Krankheit Kanton Basel-Stadt Höhe Dauer",
+        "Lohnfortzahlung bei Krankheit Basel-Stadt",
+        "Krankentaggeld Verwaltung Kanton Basel-Stadt"
+      ],
+      [
+        "Taggeld Krankheit Kanton Basel-Stadt Mitarbeitende Verwaltung",
+        "Lohnfortzahlung Krankheit Kanton Basel-Stadt",
+        "Personalgesetz Basel-Stadt Taggeld Krankheit"
+      ],
+      [
+        "Taggeld Krankheit Kanton Basel-Stadt Höhe Dauer",
+        "Lohnfortzahlung Krankheit Mitarbeitende Verwaltung Basel-Stadt"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Taggeld Krankheit Höhe Dauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Taggeld Krankheit Höhe Dauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Taggeld bei Krankheit Höhe Dauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Taggeld Krankheit Höhe Dauer Lohnfortzahlung",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Taggeld Krankheit Höhe Dauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Taggeld bei Krankheit Höhe Dauer",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-12": {
+    "chat": [
+      [
+        "Beschwerde Unfallversicherungskasse Kanton Basel-Stadt",
+        "Rechtsmittel Entscheid Unfallversicherungskasse Schweiz"
+      ],
+      [
+        "Beschwerde Unfallversicherungskasse Kanton Basel-Stadt",
+        "Rechtsmittel Entscheid Unfallversicherungskasse Schweiz",
+        "Einsprache Unfallversicherungskasse Vorgehen"
+      ],
+      [
+        "Beschwerde Unfallversicherungskasse Kanton Basel-Stadt",
+        "Rechtsmittel Entscheid Unfallversicherungskasse",
+        "Einsprache Unfallversicherung Schweiz Verfahren"
+      ],
+      [
+        "Beschwerde Unfallversicherungskasse Kanton Basel-Stadt",
+        "Rechtsmittel Entscheid Unfallversicherung Schweiz",
+        "Instanzenzug UVG Beschwerde"
+      ],
+      [
+        "Beschwerde Entscheid Unfallversicherungskasse Kanton Basel-Stadt",
+        "Rechtsmittel Unfallversicherungskasse BS",
+        "Einspruch Unfallversicherungskasse Verfahren"
+      ],
+      [
+        "Beschwerde Entscheid Unfallversicherungskasse Kanton Basel-Stadt",
+        "Rechtsmittel Unfallversicherungskasse BS",
+        "Einspruch Unfallversicherung Kanton Basel-Stadt"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Beschwerde Entscheid Unfallversicherungskasse Instanz Rechtsweg",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Beschwerde Entscheid Unfallversicherungskasse Instanz Rechtsweg",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Beschwerde Entscheid Unfallversicherungskasse Rechtsweg Instanz",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Beschwerde Entscheid Unfallversicherungskasse Instanz Rechtsweg",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Beschwerde Entscheid Unfallversicherungskasse Instanz Rechtsweg",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Beschwerde Entscheid Unfallversicherungskasse Rechtsweg Instanz",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-13": {
+    "chat": [
+      [
+        "Pensumsreduktion nach Geburt Kind Kanton Basel-Stadt",
+        "Personalgesetz Kanton Basel-Stadt Teilzeitarbeit Eltern",
+        "Regelung Arbeitspensum nach Mutterschaftsurlaub Basel-Stadt"
+      ],
+      [
+        "Teilzeitarbeit nach Geburt Kind Kanton Basel-Stadt",
+        "Arbeitsgesetz Basel-Stadt Pensumsreduktion Mutterschaft",
+        "Regelung Arbeitspensum nach Geburt Kind öffentliche Verwaltung Basel-Stadt"
+      ],
+      [
+        "Pensumsreduktion nach Geburt Kanton Basel-Stadt",
+        "Arbeitsgesetz Teilzeitпенsum nach Mutterschaft Schweiz",
+        "Verordnung Personalrecht Basel-Stadt Pensum Reduktion Kinder"
+      ],
+      [
+        "Pensumsreduktion nach Geburt Kind Kanton Basel-Stadt",
+        "Arbeitsgesetz Teilzeit Arbeit nach Mutterschaft Schweiz",
+        "Personalverordnung Kanton Basel-Stadt Pensumsreduktion Eltern"
+      ],
+      [
+        "Pensumsreduktion nach Geburt Kind Kanton Basel-Stadt",
+        "Arbeitsgesetz Basel-Stadt Teilzeit nach Mutterschaft",
+        "Regelung Pensumreduktion Verwaltung Kanton Basel-Stadt"
+      ],
+      [
+        "Arbeitsgesetz Basel-Stadt Pensumsreduktion nach Geburt",
+        "Muttergeneschutzgesetz Schweiz Pensum reduzieren",
+        "Kanton Basel-Stadt Teilzeitarbeit nach Elternzeit"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Pensumsreduktion nach Geburt Kind Teilzeit Arbeitspensum Mutterschaft",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion nach der Geburt eines Kindes Arbeitspensum Teilzeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion nach Geburt Kind Pensum reduzieren Mutterschutz Elternzeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion nach Geburt Kind Pensum reduzieren Teilzeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion nach Geburt Kind Mutterschutz Elternzeit Teilzeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion nach Geburt Kind Pensum reduzieren Teilzeit",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-14": {
+    "chat": [
+      [
+        "Pensenreduktion nach Geburt Kanton Basel-Stadt Fristen",
+        "Personalgesetz Basel-Stadt Teilzeitantrag nach Elternzeit",
+        "Mütter- und Vaterschaftsurlaub Basel-Stadt Pensenreduktion"
+      ],
+      [
+        "Pensenreduktion nach Geburt Kanton Basel-Stadt Fristen",
+        "Personalgesetz Basel-Stadt Teilzeitarbeit nach Mutterschaft",
+        "Antrag Pensenreduktion kantonale Verwaltung Basel-Stadt"
+      ],
+      [
+        "Pensenreduktion nach Geburt Kanton Basel-Stadt Fristen",
+        "Personalgesetz Kanton Basel-Stadt Teilzeitarbeit nach Geburt",
+        "Muttergeneschutz und Pensenreduktion Basel-Stadt Verwaltung"
+      ],
+      [
+        "Pensenreduktion nach Geburt Kanton Basel-Stadt Fristen",
+        "Personalgesetz Basel-Stadt Teilzeitarbeit nach Geburt"
+      ],
+      [
+        "Pensenreduktion nach Geburt Kanton Basel-Stadt Frist",
+        "Personalgesetz Kanton Basel-Stadt Teilzeitarbeit nach Mutterschaft",
+        "Regelung Arbeitspensum nach Geburt kantonale Verwaltung Basel-Stadt"
+      ],
+      [
+        "Frist Pensenreduktion nach Geburt Kanton Basel-Stadt",
+        "Personalgesetz Basel-Stadt Teilzeitantrag nach Mutterschaft",
+        "Regelung Arbeitspensum nach Geburt kantonale Verwaltung Basel-Stadt"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Frist Pensenreduktion nach Geburt Antrag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Pensenreduktion nach Geburt Antrag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Pensenreduktion nach Geburt Antrag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Pensenreduktion nach Geburt Antrag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Pensenreduktion nach Geburt Antrag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Pensenreduktion nach Geburt Antrag",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-15": {
+    "chat": [
+      [
+        "Kündigungsfrist Nebenamt Kanton Basel-Stadt",
+        "Rücktritt Nebenamt Verwaltung Basel-Stadt",
+        "Personalgesetz Kanton Basel-Stadt Nebenamt Kündigung"
+      ],
+      [
+        "Kündigungsfrist Nebenamt Kanton Basel-Stadt",
+        "Rücktritt Nebenamt Verwaltung Basel-Stadt Frist",
+        "Personalgesetz Kanton Basel-Stadt Nebenamt Kündigung"
+      ],
+      [
+        "Kündigungsfrist Nebenamt Kanton Basel-Stadt",
+        "Rücktritt Nebenamt Verwaltung Basel-Stadt Fristen"
+      ],
+      [
+        "Kündigungsfrist Nebenamt Kanton Basel-Stadt",
+        "Personalgesetz Basel-Stadt Nebenamt Rücktritt",
+        "Regelung Nebenamt Verwaltung Basel-Stadt"
+      ],
+      [
+        "Kündigungsfrist Nebenamt Kanton Basel-Stadt",
+        "Rücktritt Nebenamt Verwaltung Basel-Stadt Frist",
+        "Personalgesetz Kanton Basel-Stadt Nebenamt Kündigung"
+      ],
+      [
+        "Kündigungsfrist Nebenamt Kanton Basel-Stadt",
+        "Rücktritt Nebenamt Verwaltung Basel-Stadt Fristen",
+        "Personalgesetz Kanton Basel-Stadt Nebenamt Kündigung"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Kündigungsfrist Rücktritt Nebenamt Nebenbeschäftigung",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Rücktritt Nebenamt",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Rücktritt Nebenamt",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Rücktritt Nebenamt",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Rücktritt Nebenamt",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Rücktritt Nebenamt",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-16": {
+    "chat": [
+      [
+        "Aufbewahrungsfrist Videoüberwachung Schweiz",
+        "Datenschutzgesetz Videoüberwachung Basel-Stadt Aufbewahrung"
+      ],
+      [
+        "Aufbewahrungsfrist Videoüberwachung Schweiz Kanton Basel-Stadt",
+        "Datenschutzgesetz Videoüberwachung Aufbewahrungsdauer",
+        "empfohlene Speicherdauer Videoüberwachung öffentlich-rechtliche Institutionen Schweiz"
+      ],
+      [
+        "Aufbewahrungsfrist Videoüberwachung Schweiz Kanton Basel-Stadt",
+        "Datenschutzgesetz Videoüberwachung Aufbewahrungsdauer"
+      ],
+      [
+        "Aufbewahrungsfrist Videoüberwachung Schweiz",
+        "Datenschutzgesetz Videoüberwachung Aufbewahrungsdauer",
+        "VDS Videoüberwachungsanlagen Richtlinien Aufbewahrung"
+      ],
+      [
+        "Aufbewahrungsfrist Videoüberwachung Schweiz",
+        "Datenschutz Videoüberwachung Kanton Basel-Stadt Aufbewahrung",
+        "gesetzliche Frist Videoaufnahmen Überwachung Schweiz"
+      ],
+      [
+        "Aufbewahrungsfrist Videoüberwachung Schweiz Kanton Basel-Stadt",
+        "Datenschutzgesetz Videoüberwachung Aufbewahrungsdauer Schweiz"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Aufbewahrungsfrist Videoüberwachung Aufnahmen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Aufbewahrungsfrist Videoüberwachung Aufnahmen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Aufbewahrungsfrist Videoüberwachung Aufnahmen Videoüberwachung Dauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Aufbewahrungsfrist Videoüberwachung Aufnahmen Dauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Aufbewahrungsdauer Videoüberwachung Aufnahmen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Aufbewahrungsfrist Videoüberwachung Aufnahmen",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-17": {
+    "chat": [
+      [
+        "Frist Stellungnahme Drittperson Informationsgesetz Basel-Stadt",
+        "Gesuch um Zugang zu Informationen Drittperson Frist"
+      ],
+      [
+        "Gesuch um Zugang zu Informationen Kanton Basel-Stadt Frist Drittperson Stellungnahme",
+        "Öffentlichkeitsgesetz Basel-Stadt Drittperson Frist"
+      ],
+      [
+        "Öffentlichkeitsgesetz Basel-Stadt Frist Stellungnahme Drittperson",
+        "Gesuch Zugang zu Informationen Kanton Basel-Stadt Mitwirkung Dritter Frist"
+      ],
+      [
+        "Frist Drittperson Stellungnahme Informationsgesetz Kanton Basel-Stadt",
+        "Gesuch Zugang zu Informationen Drittbeteiligung Frist"
+      ],
+      [
+        "Frist Stellungnahme Drittpersonen Gesetz über die Information der Öffentlichkeit Basel-Stadt",
+        "Öffentlichkeitsgesetz Kanton Basel-Stadt Drittperson Frist"
+      ],
+      [
+        "Gesuch um Zugang zu Informationen Kanton Basel-Stadt Frist Drittperson Stellungnahme",
+        "Öffentlichkeitsgesetz Kanton Basel-Stadt Drittperson Anhörung Frist"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Frist Drittperson Stellungnahme Zugang zu Informationen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Stellungnahme Drittperson Zugang zu Informationen Öffentlichkeitsgesetz",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Drittperson Stellungnahme Zugang zu Informationen Öffentlichkeitsgesetz",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Stellungnahme Drittperson Zugang zu Informationen Öffentlichkeitsgesetz",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Stellungnahme Drittperson Zugang zu Informationen Öffentlichkeitsgesetz",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Drittperson Stellungnahme Zugang zu Informationen Öffentlichkeitsgesetz",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-18": {
+    "chat": [
+      [
+        "Informations- und Datenschutzgesetz Kanton Basel-Stadt Gebühren Informationszugangsgesuch",
+        "Kanton Basel-Stadt Kosten Informationszugangsgesuch Aufwandsgrenze"
+      ],
+      [
+        "Informations- und Datenschutzgesetz Basel-Stadt Gebühren Informationszugang",
+        "Kosten Informationszugangsgesuch Kanton Basel-Stadt Aufwandsgrenze"
+      ],
+      [
+        "Informationszugangsgesetz Kanton Basel-Stadt Kosten Aufwand",
+        "Gebühren Informationszugangsgesuch Basel-Stadt"
+      ],
+      [
+        "Informations- und Datenschutzgesetz Kanton Basel-Stadt Kosten Informationszugangsgesuch",
+        "Gebühren Informationszugang Basel-Stadt Aufwandsgrenze"
+      ],
+      [
+        "Informations- und Datenschutzgesetz Kanton Basel-Stadt Gebühren Informationszugang",
+        "Kosten Informationszugangsgesuch Kanton Basel-Stadt Aufwandsschwelle"
+      ],
+      [
+        "Gebühren Informationszugangsgesuch Kanton Basel-Stadt Aufwand",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Kosten",
+        "Kosten Informationszugangsgesuch Schweiz Schwellenwert"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Kosten Informationszugangsgesuch Aufwand Gebühren",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kosten Informationszugangsgesuch Aufwand Gebühren",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kosten Informationszugangsgesuch Aufwand Gebühren",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kosten Informationszugangsgesuch Aufwand Gebühren",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kosten Informationszugangsgesuch Aufwand Gebühren",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Kosten Informationszugangsgesuch Aufwand Gebühren",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-19": {
+    "chat": [
+      [
+        "Pensionskasse Deckungsgrad Vollkapitalisierung automatisch",
+        "Wechsel zu Vollkapitalisierung Pensionskassen Regeln Schweiz",
+        "Deckungsgrad Schwelle Vollkapitalisierung BVG"
+      ],
+      [
+        "Pensionskasse Basel-Stadt Deckungsgrad Vollkapitalisierung",
+        "automatische Vollkapitalisierung Pensionskasse Bedingungen",
+        "Deckungsgrad Grenzwerte Pensionskassen Schweiz"
+      ],
+      [
+        "Pensionskasse Deckungsgrad Vollkapitalisierung Schwellenwert",
+        "automatische Vollkapitalisierung Pensionskasse Schweiz Kriterien",
+        "Deckungsgrad Übergang Teilkapitalisierung Vollkapitalisierung"
+      ],
+      [
+        "Pensionskasse Deckungsgrad Vollkapitalisierung",
+        "automatische Vollkapitalisierung Pensionskasse Schweiz",
+        "Deckungsgrad Grenzwerte Pensionskassen Kapitalisierung"
+      ],
+      [
+        "Pensionskasse Deckungsgrad Vollkapitalisierung Schwellenwert",
+        "automatische Vollkapitalisierung Pensionskasse Regeln",
+        "Deckungsgrad Wechsel Vollkapitalisierung Schweiz"
+      ],
+      [
+        "Pensionskasse Deckungsgrad Vollkapitalisierung Wechsel",
+        "Vollkapitalisierung Pensionskasse Kriterien Schweiz",
+        "Deckungsgrad Pensionskasse Unterkapitalisierung Überkapitalisierung Regeln"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Deckungsgrad Vollkapitalisierung Pensionskasse automatischer Wechsel",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Deckungsgrad Vollkapitalisierung Pensionskasse",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Deckungsgrad Vollkapitalisierung Pensionskasse automatisch Wechsel",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Deckungsgrad Vollkapitalisierung Pensionskasse automatisch wechseln",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Deckungsgrad Vollkapitalisierung Pensionskasse automatisch",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Deckungsgrad Vollkapitalisierung Pensionskasse automatisch wechseln",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-20": {
+    "chat": [
+      [
+        "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen Kanton Basel-Stadt",
+        "Regelung vorzeitige Pensionierung im gegenseitigen Einvernehmen Pensionskasse Basel-Stadt",
+        "Abgangsentschädigung vorzeitige Pensionierung Verwaltung Basel-Stadt"
+      ],
+      [
+        "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen Kanton Basel-Stadt",
+        "Personalgesetz Basel-Stadt vorzeitige Pensionierung Einmaleinlage",
+        "Reglement Pensionskasse Basel-Stadt Einmaleinlage Arbeitgeber"
+      ],
+      [
+        "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen Kanton Basel-Stadt",
+        "Personalgesetz Kanton Basel-Stadt vorzeitige Pensionierung Einmaleinlage",
+        "Reglement Pensionskasse Basel-Stadt vorzeitige Pensionierung Arbeitgeberbeitrag"
+      ],
+      [
+        "vorzeitige Pensionierung gegenseitiges Einvernehmen Einmaleinlage Arbeitgeber Kanton Basel-Stadt",
+        "Pensionskassenregelungen vorzeitige Pensionierung Einmaleinlage Arbeitgeber Schweiz"
+      ],
+      [
+        "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen Kanton Basel-Stadt",
+        "Personalgesetz Kanton Basel-Stadt vorzeitige Pensionierung Einmaleinlage",
+        "Reglement Pensionskasse Basel-Stadt Einmaleinlage vorzeitige Pensionierung"
+      ],
+      [
+        "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen Kanton Basel-Stadt",
+        "Pensionskassenreglement Kanton Basel-Stadt vorzeitige Pensionierung Einmaleinlage",
+        "gesetzliche Bestimmungen Einmaleinlage Arbeitgeber Frühpensionierung Schweiz"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Einmaleinlage Arbeitgeber vorzeitige Pensionierung gegenseitiges Einvernehmen",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-21": {
+    "chat": [
+      [
+        "Frist Antwort Gesuch Zugang zu Informationen Kanton Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen"
+      ],
+      [
+        "Frist Antwort Gesuch Zugang zu Informationen Kanton Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen"
+      ],
+      [
+        "Frist Zugang zu Informationen öffentliches Organ Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Antwortfrist"
+      ],
+      [
+        "Frist Zugang zu Informationen öffentliches Organ Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen"
+      ],
+      [
+        "Frist Antwort Gesuch Zugang zu Informationen Kanton Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen"
+      ],
+      [
+        "Frist Antwort Gesuch Zugang zu Informationen Kanton Basel-Stadt",
+        "Öffentlichkeitsgesetz Basel-Stadt Frist Antwort"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Frist Reaktion Gesuch Zugang zu Informationen öffentliches Organ",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Reaktion Gesuch Zugang zu Informationen öffentliches Organ",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Antwort Gesuch Zugang zu Informationen öffentliches Organ",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Reaktion Gesuch Zugang zu Informationen öffentliches Organ",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Reaktion Gesuch Zugang zu Informationen öffentliches Organ",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Reaktion Gesuch Zugang zu Informationen öffentliches Organ",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "k-22": {
+    "chat": [
+      [
+        "Gültigkeitsdauer Videoüberwachungsreglement Schweiz",
+        "Gesetzliche Fristen Videoüberwachungsreglement Kanton Basel-Stadt",
+        "Richtlinien Videoüberwachung Verwaltung Schweiz"
+      ],
+      [
+        "Gültigkeitsdauer Videoüberwachungsreglement Schweiz",
+        "Gesetzliche Fristen Videoüberwachungsreglement Kanton Basel-Stadt",
+        "Videoüberwachung Datenschutz Richtlinien Schweiz"
+      ],
+      [
+        "Gültigkeitsdauer Videoüberwachungsreglement Schweiz",
+        "gesetzliche Fristen Videoüberwachungsreglement Kanton Basel-Stadt",
+        "Richtlinien Videoüberwachung öffentliche Verwaltung Schweiz"
+      ],
+      [
+        "Gültigkeitsdauer Videoüberwachungsreglement Schweiz",
+        "Videoüberwachungsreglement maximale Laufzeit Kanton Basel-Stadt",
+        "gesetzliche Anforderungen Videoüberwachungsreglement Schweiz"
+      ],
+      [
+        "Gültigkeitsdauer Videoüberwachungsreglement Kanton Basel-Stadt",
+        "gesetzliche Fristen Videoüberwachungsreglement Schweiz",
+        "Richtlinien Videoüberwachung Verwaltung Basel-Stadt"
+      ],
+      [
+        "Gültigkeitsdauer Videoüberwachungsreglement Schweiz Kanton Basel-Stadt",
+        "gesetzliche Fristen Videoüberwachungsreglement Verwaltung",
+        "Richtlinien Videoüberwachung öffentlicher Raum Basel-Stadt"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Gültigkeitsdauer Videoüberwachungsreglement Videoüberwachung maximale Dauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Videoüberwachungsreglement Gültigkeit Dauer maximale Frist",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Gültigkeitsdauer Videoüberwachungsreglement Höchstdauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Gültigkeitsdauer Videoüberwachungsreglement Höchstdauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Videoüberwachungsreglement Gültigkeitsdauer maximale Dauer",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Gültigkeitsdauer Videoüberwachungsreglement Videoüberwachung maximale Dauer",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "m-01": {
+    "chat": [
+      [
+        "Kanton Basel-Stadt Zulagen Nachtarbeit Pikett",
+        "Personalverordnung Kanton Basel-Stadt Nachtarbeit Entschädigung",
+        "Entschädigungsreglement Pikettdienst Kanton Basel-Stadt"
+      ],
+      [
+        "Zulagen Nachtarbeit Pikett Kanton Basel-Stadt Mitarbeitende Verwaltung",
+        "Personalgesetz Kanton Basel-Stadt Nachtarbeit Pikett Entschädigung",
+        "Verordnung über die Besoldung Kanton Basel-Stadt Zulagen Nachtarbeit"
+      ],
+      [
+        "Zulagen Nachtarbeit Pikett Kanton Basel-Stadt",
+        "Personalverordnung Basel-Stadt Nachtzulagen Pikettentschädigung",
+        "Lohnreglement Kanton Basel-Stadt Nachtarbeit Pikett"
+      ],
+      [
+        "Zulagen Nachtarbeit Pikett Kanton Basel-Stadt",
+        "Personalgesetz Basel-Stadt Zulagen Nachtarbeit Pikett",
+        "Entschädigungen Nachtarbeit und Pikettdienst kantonale Verwaltung Basel-Stadt"
+      ],
+      [
+        "Zulagen Nachtarbeit Pikett Kanton Basel-Stadt",
+        "Personalgesetz Kanton Basel-Stadt Nachtzulagen",
+        "Vergütung Pikettdienst kantonale Verwaltung Basel-Stadt"
+      ],
+      [
+        "Kanton Basel-Stadt Zulagen Nachtarbeit Pikett",
+        "Personalverordnung Kanton Basel-Stadt Nachtzulagen Pikettentschädigung"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Zulagen Nachtarbeit Pikett Stundenbeträge Werktage",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Zulagen Nachtarbeit Pikett pro Stunde Werktage",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Zulagen Nachtarbeit Pikett Stunden Ansätze Werktage",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Zulagen Nachtarbeit Pikett Stunden Lohn",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Zulagen Nachtarbeit Pikett Werktage Stunden",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Zulagen Nachtarbeit Pikett pro Stunde Werktage",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "m-02": {
+    "chat": [
+      [
+        "Probezeit Dauer Kanton Basel-Stadt Personalgesetz",
+        "Kündigungsfrist Basel-Stadt Personalgesetz zweites Anstellungsjahr"
+      ],
+      [
+        "Probezeit maximale Dauer Kanton Basel-Stadt",
+        "Kündigungsfrist zweites Anstellungsjahr Verwaltung Basel-Stadt",
+        "Personalgesetz Kanton Basel-Stadt Probezeit Kündigungsfrist"
+      ],
+      [
+        "Probezeit maximale Dauer Kanton Basel-Stadt",
+        "Kündigungsfrist zweites Anstellungsjahr kantonale Verwaltung Basel-Stadt",
+        "Personalgesetz Basel-Stadt Kündigungsfristen"
+      ],
+      [
+        "Probezeit maximale Dauer Kanton Basel-Stadt",
+        "Kündigungsfrist Personalgesetz Kanton Basel-Stadt ab zweitem Anstellungsjahr"
+      ],
+      [
+        "Probezeit maximale Dauer Kanton Basel-Stadt",
+        "Kündigungsfrist zweites Anstellungsjahr kantonale Verwaltung Basel-Stadt",
+        "Personalgesetz Basel-Stadt Probezeit Kündigungsfristen"
+      ],
+      [
+        "Probezeit maximale Dauer Kanton Basel-Stadt",
+        "Kündigungsfrist zweites Anstellungsjahr Kanton Basel-Stadt Personalgesetz"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Probezeit Dauer maximale Kündigungsfrist ab zweitem Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Probezeit maximale Dauer Kündigungsfrist zweites Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Probezeit maximale Dauer Kündigungsfrist ab zweitem Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Dauer Probezeit maximale Kündigungsfrist ab zweitem Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Probezeit maximale Dauer Kündigungsfrist ab zweitem Anstellungsjahr",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Probezeit Dauer maximale Kündigungsfrist ab zweitem Anstellungsjahr",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "m-03": {
+    "chat": [
+      [
+        "Kanton Basel-Stadt Taggeld krankheitsbedingt Dauer",
+        "Sperrfristen Kündigungsschutz Krankheit Kanton Basel-Stadt",
+        "Personalgesetz Basel-Stadt Lohnfortzahlung Krankheit"
+      ],
+      [
+        "Kanton Basel-Stadt Taggeld Krankentagegeld Dauer",
+        "Kanton Basel-Stadt Kündigungsschutz Krankheit Sperrfrist"
+      ],
+      [
+        "Kanton Basel-Stadt Taggeld Krankheitsdauer",
+        "Kanton Basel-Stadt Kündigungsschutz Krankheit Sperrfristen",
+        "Personalgesetz Kanton Basel-Stadt Lohnfortzahlung Krankheit"
+      ],
+      [
+        "Sperrfristen Kündigungsschutz Kanton Basel-Stadt Beamte Angestellte",
+        "Taggeld Anspruch Krankentagegeld kantonale Verwaltung Basel-Stadt",
+        "Kündigungsschutz Krankheit öffentlicher Dienst Basel-Stadt"
+      ],
+      [
+        "Taggeld Krankentaggeld Kanton Basel-Stadt Dauer",
+        "Sperrfristen Kündigungsschutz Krankheit Kanton Basel-Stadt",
+        "Personalgesetz Kanton Basel-Stadt Lohnfortzahlung Krankheit"
+      ],
+      [
+        "Sperrfristen Kündigungsschutz Krankheit Kanton Basel-Stadt",
+        "Taggeld Anspruch Dauer Krankheit Mitarbeitende Verwaltung Basel-Stadt",
+        "Personalgesetz Basel-Stadt Lohnfortzahlung Krankheit"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Taggeld Dauer Krankheit Kündigungsschutz Sperrfrist",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Dauer Taggeld bei Krankheit Kündigungsschutz Sperrfristen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Taggeld Anspruch Krankheitsdauer Kündigungsschutz Sperrfrist",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Taggeld Dauer Krankheit Kündigungsschutz Sperrfrist",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Dauer Taggeld Krankentaggeld Kündigungsschutz Sperrfrist Krankheit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Taggeld Krankentaggeld Dauer Kündigungsschutz Sperrfristen Krankheit",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "m-04": {
+    "chat": [
+      [
+        "Frist Lohneinreihung anfechten Kanton Basel-Stadt",
+        "Rekursfrist Personalrekurskommission Basel-Stadt",
+        "Verwaltungsgericht Basel-Stadt Frist Beschwerde Personalentscheide"
+      ],
+      [
+        "Frist Lohneinreihung anfechten Kanton Basel-Stadt",
+        "Personalrekurskommission Basel-Stadt Frist Verwaltungsgericht",
+        "Personalgesetz Kanton Basel-Stadt Rekursfrist"
+      ],
+      [
+        "Fristen Anfechtung Lohneinreihung Kanton Basel-Stadt",
+        "Rekursfrist Personalrekurskommission Basel-Stadt",
+        "Frist Beschwerde Verwaltungsgericht Basel-Stadt Personalentscheid"
+      ],
+      [
+        "Fristen Anfechtung Lohneinreihung Kanton Basel-Stadt",
+        "Rekursfrist Personalrekurskommission Basel-Stadt",
+        "Beschwerdefrist Verwaltungsgericht Basel-Stadt Personalentscheid"
+      ],
+      [
+        "Frist Lohneinreihung anfechten Kanton Basel-Stadt",
+        "Rekursfrist Personalrekurskommission Basel-Stadt",
+        "Frist Verwaltungsgericht Kanton Basel-Stadt Personalsache"
+      ],
+      [
+        "Fristen Lohneinreihung anfechten Kanton Basel-Stadt",
+        "Rekursfrist Personalrekurskommission Basel-Stadt",
+        "Frist Verwaltungsgericht Basel-Stadt Personalentscheide"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Fristen Lohneinreihung anfechten Personalrekurskommission Verwaltungsgericht",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Fristen Anfechtung Lohneinreihung Personalrekurskommission Verwaltungsgericht",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Fristen Lohneinreihung anfechten Personalrekurskommission Verwaltungsgericht",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Lohneinreihung anfechten Personalrekurskommission Verwaltungsgericht",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Fristen Lohneinreihung anfechten Personalrekurskommission Verwaltungsgericht",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Frist Lohneinreihung anfechten Personalrekurskommission Verwaltungsgericht",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "m-05": {
+    "chat": [
+      [
+        "Kanton Basel-Stadt Pensumsreduktion Vaterschaft 50 Jahre",
+        "Ferienanspruch Mitarbeitende Kanton Basel-Stadt Alter 50",
+        "Personalverordnung Kanton Basel-Stadt Teilzeit Vaterschaft"
+      ],
+      [
+        "Kanton Basel-Stadt Pensumsreduktion Vaterschaft Alter 50",
+        "Kanton Basel-Stadt Ferienanspruch Mitarbeitende Alter 50"
+      ],
+      [
+        "Kanton Basel-Stadt Pensumsreduktion Vaterschaft Alter 50",
+        "Ferienanspruch Kanton Basel-Stadt Mitarbeitende",
+        "Personalverordnung Basel-Stadt Teilzeit Elternschaft"
+      ],
+      [
+        "Kanton Basel-Stadt Pensumsreduktion Vaterschaft",
+        "Kanton Basel-Stadt Ferienanspruch Alter 50",
+        "Personalverordnung Kanton Basel-Stadt Vaterschaftsurlaub Pensum"
+      ],
+      [
+        "Kanton Basel-Stadt Pensumsreduktion Vaterschaft Alter 50",
+        "Ferienanspruch Kanton Basel-Stadt Mitarbeitende",
+        "Arbeitszeitmodell Kanton Basel-Stadt Elternschaft"
+      ],
+      [
+        "Kanton Basel-Stadt Pensumsreduktion Vaterschaft",
+        "Urlaubsanspruch Vater Kanton Basel-Stadt",
+        "Personalreglement Kanton Basel-Stadt Teilzeit Vater"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Pensumsreduktion Vater 50 Jahre Ferienwochen Vaterschaftsurlaub",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion Vater altersbedingt 50 Jahre Ferienanspruch Vaterschaftsurlaub",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion Vaterschaft Alter 50 Ferienwochen Vaterschaftsurlaub",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion Vaterschaft Alter 50 Ferienwochen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion Vater werdend Alter 50 Ferienwochen Vaterschaftsurlaub",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Pensumsreduktion Vaterschaft Alter 50 Ferienwochen Vater",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "m-06": {
+    "chat": [
+      [
+        "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen Kanton Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen"
+      ],
+      [
+        "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen Kanton Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen",
+        "Öffentlichkeitsgesetz Basel-Stadt Stellungnahme Fristen"
+      ],
+      [
+        "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Basel-Stadt",
+        "Fristen Stellungnahme Zugangsgesuch Drittpersonen Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen"
+      ],
+      [
+        "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Kanton Basel-Stadt",
+        "Fristen Stellungnahme Drittpersonen Öffentlichkeitsgesetz Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen"
+      ],
+      [
+        "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen Kanton Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen",
+        "Öffentlichkeitsgesetz Kanton Basel-Stadt Frist Stellungnahme Drittpersonen"
+      ],
+      [
+        "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen Kanton Basel-Stadt",
+        "Gesetz über die Information der Öffentlichkeit Basel-Stadt Fristen"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Fristen Stellungnahme Zugangsgesuch öffentliche Organe Drittpersonen",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "m-07": {
+    "chat": [
+      [
+        "Kanton Basel-Stadt vorzeitige Pensionierung Regierungsrat ausserordentliche Situation Alter",
+        "Kanton Basel-Stadt einvernehmliche Pensionierung Einmaleinlage Höhe",
+        "Personalverordnung Kanton Basel-Stadt vorzeitige Pensionierung Regierungsrat"
+      ],
+      [
+        "vorzeitige Pensionierung Regierungsrat Kanton Basel-Stadt Alter ausserordentliche Situationen",
+        "einvernehmliche Pensionierung Kanton Basel-Stadt Einmaleinlage Höhe"
+      ],
+      [
+        "vorzeitige Pensionierung Kanton Basel-Stadt Regierungsrat ausserordentliche Situation Alter",
+        "einvernehmliche Pensionierung Kanton Basel-Stadt Einmaleinlage Höhe"
+      ],
+      [
+        "vorzeitige Pensionierung Regierungsrat Kanton Basel-Stadt ausserordentliche Situation Alter",
+        "Einmaleinlage einvernehmliche Pensionierung Kanton Basel-Stadt",
+        "Personalgesetz Kanton Basel-Stadt vorzeitige Pensionierung Regierungsrat"
+      ],
+      [
+        "vorzeitige Pensionierung Regierungsrat Kanton Basel-Stadt ausserordentliche Situation Alter",
+        "einvernehmliche Pensionierung Kanton Basel-Stadt Einmaleinlage Höhe",
+        "Personalgesetz Kanton Basel-Stadt vorzeitige Pensionierung Regierungsrat"
+      ],
+      [
+        "vorzeitige Pensionierung Regierungsrat Kanton Basel-Stadt Alter ausserordentliche Situationen",
+        "Einmaleinlage einvernehmliche Pensionierung Kanton Basel-Stadt",
+        "Personalgesetz Kanton Basel-Stadt vorzeitige Pensionierung Regierungsrat"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "vorzeitige Pensionierung Regierungsrat ausserordentliche Situationen Einmaleinlage einvernehmlich",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "vorzeitige Pensionierung Regierungsrat ausserordentliche Situationen Einmaleinlage einvernehmliche Pensionierung",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "vorzeitige Pensionierung Regierungsrat ausserordentliche Situationen Einmaleinlage einvernehmlich",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "vorzeitige Pensionierung Regierungsrat Alter ausserordentliche Situationen Einmaleinlage einvernehmlich",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "vorzeitige Pensionierung Regierungsrat ausserordentliche Situationen Einmaleinlage einvernehmliche Pensionierung",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "vorzeitige Pensionierung Regierungsrat ausserordentliche Situationen Einmaleinlage einvernehmliche Pensionierung",
+          "count": 5
+        }
+      ]
+    ]
+  },
+  "m-08": {
+    "chat": [
+      [
+        "Gleitzeit Regelung Kanton Basel-Stadt Kompensation Tage",
+        "Zuschlag Samstagsarbeit Kanton Basel-Stadt"
+      ],
+      [
+        "Gleitzeit Kanton Basel-Stadt Kompensation Tage pro Jahr",
+        "Zuschlag Samstagsarbeit Verwaltung Kanton Basel-Stadt"
+      ],
+      [
+        "Kanton Basel-Stadt Gleitzeit Kompensation Tage pro Jahr",
+        "Kanton Basel-Stadt Zuschlag Samstagsarbeit"
+      ],
+      [
+        "Gleitzeit Regelung Kanton Basel-Stadt Kompensationstage",
+        "Zuschlag Samstagsarbeit Kanton Basel-Stadt"
+      ],
+      [
+        "Kanton Basel-Stadt Gleitzeit Kompensation Tage pro Jahr",
+        "Kanton Basel-Stadt Zuschlag Samstagsarbeit"
+      ],
+      [
+        "Gleitzeit Regelung Kanton Basel-Stadt Kompensation Tage",
+        "Kanton Basel-Stadt Zuschlag Samstagsarbeit"
+      ]
+    ],
+    "tool": [
+      [
+        {
+          "query": "Gleitzeit Kompensation Tage pro Jahr Zuschlag Samstagsarbeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Gleitzeit Kompensation Tage pro Jahr Samstagsarbeit Zuschlag",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Gleitzeit Kompensation Tage pro Jahr Zuschlag Samstagsarbeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Gleitzeit Kompensation Tage pro Jahr Zuschlag Samstagsarbeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Gleitzeit Kompensation Tage pro Jahr Zuschlag Samstagsarbeit",
+          "count": 5
+        }
+      ],
+      [
+        {
+          "query": "Gleitzeit Kompensation Tage pro Jahr Zuschlag Samstagsarbeit",
+          "count": 5
+        }
+      ]
+    ]
+  }
+}

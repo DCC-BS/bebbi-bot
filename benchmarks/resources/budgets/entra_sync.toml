@@ -1,0 +1,6 @@
+[budget]
+p95_ms = 160
+worst_p95_ms = 16000
+peak_rss_mb = 40
+loop_lag_ms = 50
+required_limits = ["concurrency", "timeout_s"]

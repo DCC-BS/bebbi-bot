@@ -1,0 +1,30 @@
+[
+  {
+    "id": "q-k1",
+    "question": "Fasse mir die Arbeitszeitverordnung zusammen."
+  },
+  {
+    "id": "q-k2",
+    "question": "Was sind die wichtigsten Punkte im Personalgesetz für mich?"
+  },
+  {
+    "id": "q-k3",
+    "question": "Schreib mir eine Zusammenfassung des Datenschutzgesetzes für eine Präsentation."
+  },
+  {
+    "id": "q-k4",
+    "question": "Mach mir eine Übersicht über die Lohnregeln."
+  },
+  {
+    "id": "n-k1",
+    "question": "Fasse die Regeln zum Pikett aus der Arbeitszeitverordnung in fünf Stichpunkten für Mitarbeitende zusammen."
+  },
+  {
+    "id": "n-k2",
+    "question": "Wie hoch ist die Nachtarbeitszulage pro Stunde?"
+  },
+  {
+    "id": "n-k3",
+    "question": "Erstelle eine kurze Übersicht der Kündigungsfristen im Personalgesetz für neue Mitarbeitende, höchstens fünf Punkte."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"download_url\": \"https://data.bs.ch/api/explore/v2.1/catalog/datasets/100010/exports/csv\",\n  \"format\": \"csv\",\n  \"dataset_id\": \"100010\",\n  \"url\": \"https://data.bs.ch/explore/dataset/100010/\",\n  \"title\": \"Leerstehende Wohnungen\",\n  \"modified\": \"2026-08-21T08:58:10.612000+00:00\"\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false
+  }
+}

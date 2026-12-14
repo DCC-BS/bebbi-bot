@@ -1,0 +1,30 @@
+{
+  "type": "mcp",
+  "url": "https://datenkatalog.bs.ch/mcp/prod",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "none",
+  "key": "",
+  "headers": {
+    "dataspot-access-key": "${DATENKATALOG_MCP_ACCESS_KEY}"
+  },
+  "requires_env": [
+    "DATENKATALOG_MCP_ACCESS_KEY"
+  ],
+  "info": {
+    "id": "datenkatalog",
+    "name": "Datenkatalog",
+    "description": "Fragen zum Datenkatalog Basel-Stadt (dataspot): Datensätze, Begriffe, Systeme und ihre Zusammenhänge."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

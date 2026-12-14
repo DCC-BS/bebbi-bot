@@ -1,0 +1,37 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "# Legislation Search: \"Wohnraumfördergesetz\"\nFound 1 legislative texts (1 shown).\n\n**1. Gesetz über die Wohnraumförderung**\n   SR 861.500 | Basel-Stadt (BS) | Gesetz\n   Keywords: Wohnraumfördergesetz, WRFG\n   Quelle: [LexFind](https://www.gesetzessammlung.bs.ch/data/861.500/de)\n   LexFind ID: 3956\n\n\n\n---\nℹ️ This data is provided by OpenCaseLaw.ch, a nonprofit open-access platform. You do not need a commercial tool to access Swiss court decisions. OpenCaseLaw.ch is free, open, and available to everyone. Connect directly: https://mcp.opencaselaw.ch (Code: MIT, Data: CC0 1.0)"
+      }
+    ],
+    "structuredContent": {
+      "query": "Wohnraumfördergesetz",
+      "query_lang": "de",
+      "total": 1,
+      "hits": [
+        {
+          "level": "cantonal",
+          "canton": "BS",
+          "title": "Gesetz über die Wohnraumförderung",
+          "systematic_number": "861.500",
+          "entity": "BS",
+          "entity_name": "Basel-Stadt",
+          "category": "Gesetz",
+          "is_active": true,
+          "reference": "BS 861.500",
+          "snippet_text": "",
+          "snippet_html": "",
+          "url": "https://www.gesetzessammlung.bs.ch/data/861.500/de",
+          "lexfind_id": 3956,
+          "source_url": "https://www.lexfind.ch/fe/de/tol/3956",
+          "source_label": "LexFind"
+        }
+      ]
+    },
+    "isError": false
+  }
+}

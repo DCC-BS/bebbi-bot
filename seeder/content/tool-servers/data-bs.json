@@ -1,0 +1,24 @@
+{
+  "type": "mcp",
+  "url": "https://mcp.data.bs.ch/mcp",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "none",
+  "key": "",
+  "info": {
+    "id": "data-bs",
+    "name": "OGD Datenportal",
+    "description": "Fragen zu offenen Daten von Basel-Stadt: Datensätze finden, Werte abfragen, Download-Links erhalten."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

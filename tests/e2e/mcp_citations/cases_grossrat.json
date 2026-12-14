@@ -1,0 +1,204 @@
+{
+  "description": "Scenarios for the Grosser Rat MCP server (mcp-grosserrat.statistik.bs.ch/mcp), covering all 12 tools (g-21, g-22: members, 2026-10-29); several need more than one call. `expect`: tools the answer needs (a nested list means one of them). Written 2026-10-19.",
+  "server": "grossrat",
+  "cases": [
+    {
+      "id": "g-01",
+      "group": "Geschäfte suchen",
+      "expect": [
+        "find_geschaefte"
+      ],
+      "question": "Welche offenen Vorstösse gibt es im Grossen Rat zum Veloverkehr?"
+    },
+    {
+      "id": "g-02",
+      "group": "Geschäfte suchen",
+      "expect": [
+        "find_geschaefte"
+      ],
+      "question": "Welche Parteien haben seit 2020 am meisten Vorstösse zum Klimaschutz eingereicht?"
+    },
+    {
+      "id": "g-03",
+      "group": "Geschäfte suchen",
+      "expect": [
+        "find_geschaefte"
+      ],
+      "question": "Wie hat sich die Zahl der Vorstösse zur Wohnungsnot über die Jahre entwickelt?"
+    },
+    {
+      "id": "g-04",
+      "group": "Geschäfte suchen",
+      "expect": [
+        "find_geschaefte"
+      ],
+      "question": "Welche Vorstösse der GLP gab es 2025 zum Verkehr?"
+    },
+    {
+      "id": "g-05",
+      "group": "Dossier",
+      "expect": [
+        "get_geschaeft"
+      ],
+      "question": "Was ist der aktuelle Stand der Motion 23.5544 und welche Dokumente gehören dazu?"
+    },
+    {
+      "id": "g-06",
+      "group": "Dossier",
+      "expect": [
+        "get_geschaeft",
+        "get_document"
+      ],
+      "question": "Was hat der Regierungsrat in seiner Stellungnahme zur Motion 23.5544 geantwortet?"
+    },
+    {
+      "id": "g-07",
+      "group": "Dossier",
+      "expect": [
+        [
+          "get_geschaeft",
+          "search_documents"
+        ],
+        "get_document"
+      ],
+      "question": "Was antwortete der Regierungsrat auf die Interpellation 26.5365 zum Stadtklimakonzept?"
+    },
+    {
+      "id": "g-08",
+      "group": "Mehrstufig",
+      "expect": [
+        "find_geschaefte",
+        "get_geschaeft"
+      ],
+      "question": "Wie viele Vorstösse zur Fernwärme gab es seit 2018, und was ist aus dem ältesten davon geworden?"
+    },
+    {
+      "id": "g-09",
+      "group": "Mehrstufig",
+      "expect": [
+        "find_geschaefte",
+        "get_geschaeft",
+        "get_document"
+      ],
+      "question": "Welche Anzüge zur Begrünung von Schulhöfen wurden überwiesen, und was hat der Regierungsrat dazu berichtet?"
+    },
+    {
+      "id": "g-10",
+      "group": "Volltext",
+      "expect": [
+        "search_documents"
+      ],
+      "question": "In welchen Dokumenten des Grossen Rats werden Tagesstrukturen an Schulen behandelt? Zitiere die Fundstellen."
+    },
+    {
+      "id": "g-11",
+      "group": "Volltext",
+      "expect": [
+        "search_documents"
+      ],
+      "question": "Was wurde im Grossen Rat in den Debatten zur Hitzeminderung gesagt? Suche in den Wortprotokollen."
+    },
+    {
+      "id": "g-12",
+      "group": "Volltext",
+      "expect": [
+        "search_documents"
+      ],
+      "question": "Wo im Ratschlag zum Stadtklimakonzept steht, welche Fokusgebiete es gibt?"
+    },
+    {
+      "id": "g-13",
+      "group": "Volltext",
+      "expect": [
+        [
+          "search",
+          "search_documents"
+        ],
+        [
+          "fetch",
+          "get_document"
+        ]
+      ],
+      "question": "Suche Dokumente zur Wohnschutzinitiative und lies das wichtigste davon genauer."
+    },
+    {
+      "id": "g-14",
+      "group": "Volltext",
+      "expect": [
+        "cite_document"
+      ],
+      "question": "Gib mir einen Link, der die Stellungnahme 23.5544.02 des Regierungsrats auf Seite 2 bei der Stelle zu den Baumpflanzungen öffnet."
+    },
+    {
+      "id": "g-15",
+      "group": "Personen und Gremien",
+      "expect": [
+        "search_entities",
+        "explore_entity"
+      ],
+      "question": "In welchen Kommissionen des Grossen Rats sitzt Jo Vergeat?"
+    },
+    {
+      "id": "g-16",
+      "group": "Personen und Gremien",
+      "expect": [
+        "search_entities",
+        "explore_entity"
+      ],
+      "question": "Welche Vorstösse hat Tobias Christ im Grossen Rat eingereicht?"
+    },
+    {
+      "id": "g-17",
+      "group": "Personen und Gremien",
+      "expect": [
+        "search_entities",
+        "explore_entity"
+      ],
+      "question": "Welchen Fraktionen gehören Jérôme Thiriet, Raffaela Hanauer und Luca Urgese an?"
+    },
+    {
+      "id": "g-18",
+      "group": "Personen und Gremien",
+      "expect": [
+        "search_entities",
+        "connect_entities"
+      ],
+      "question": "Wie hängen Tobias Christ und die Umwelt-, Verkehrs- und Energiekommission (UVEK) zusammen?"
+    },
+    {
+      "id": "g-19",
+      "group": "Korpus",
+      "expect": [
+        "list_facets"
+      ],
+      "question": "Welche Geschäftsarten gibt es im Grossen Rat Basel-Stadt, und wie häufig ist jede?"
+    },
+    {
+      "id": "g-20",
+      "group": "Korpus",
+      "expect": [
+        "get_corpus_stats"
+      ],
+      "question": "Wie viele Geschäfte und Dokumente des Grossen Rats sind im Korpus erfasst, und welchen Zeitraum decken sie ab?"
+    },
+    {
+      "id": "g-21",
+      "group": "Personen und Gremien",
+      "expect": [
+        [
+          "search_entities",
+          "list_members"
+        ]
+      ],
+      "question": "Ist Eric Weber Mitglied im Grossrat Basel-Stadt?"
+    },
+    {
+      "id": "g-22",
+      "group": "Personen und Gremien",
+      "expect": [
+        "list_members"
+      ],
+      "question": "Welche Mitglieder hat die GLP-Fraktion im Grossen Rat Basel-Stadt aktuell?"
+    }
+  ]
+}

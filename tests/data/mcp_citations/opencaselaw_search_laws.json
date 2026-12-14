@@ -1,0 +1,102 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "# Statute Search: \"(kündigungsschutz OR kuendigung OR missbrauchlich OR sperrfrist) AND (miete OR mieter OR mietvertrag OR mietzins OR vermieter)\"\nFound 5 articles (5 federal + 0 cantonal, interleaved).\n\n**1. [CH] Art. 270a OR** (SR 220) — [Fedlex](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270a)\n   1 Der **Mieter** kann den **Mietzins** als **missbräuchlich** anfechten und die Herabsetzung auf den nächstmöglichen Kündigungstermin verlangen, wenn er Grund zur Annahme hat, dass der **Vermieter** wegen einer wesentlichen Änderung der Berechnungsgrundlagen, vor allem wegen einer Kostensenkung, einen nach den...\n\n**2. [CH] Art. 270b OR** (SR 220) — [Fedlex](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270b)\n   1 Der **Mieter** kann eine Mietzinserhöhung innert 30 Tagen, nachdem sie ihm mitgeteilt worden ist, bei der Schlichtungsbehörde als **missbräuchlich** im Sinne der Artikel 269 und 269a anfechten.\n2 Absatz 1 gilt auch, wenn der **Vermieter** sonstwie den **Mietvertrag** einseitig...\n\n**3. [CH] Art. 262 OR** (SR 220) — [Fedlex](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_262)\n   ...der **Mieter** sich weigert, dem **Vermieter** die Bedingungen der Untermiete bekanntzugeben; b. die Bedingungen der Untermiete im Vergleich zu denjenigen des Hauptmietvertrags **missbräuchlich** sind; c. dem **Vermieter** aus der Untermiete wesentliche Nachteile entstehen.\n3 Der **Mieter** haftet dem **Vermieter** dafür...\n\n**4. [CH] Art. 21 VMWG** (SR 221.213.11) — Aufgaben der Schlichtungsbehörden — [Fedlex](https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_21)\n   ...2 Die Schlichtungsbehörden sind verpflichtet, **Mieter** und **Vermieter** ausserhalb eines Anfechtungsverfahrens, insbesondere vor Abschluss eines Mietvertrags, zu beraten. Sie haben namentlich Mietern und Vermietern behilflich zu sein, sich selbst ein Urteil darüber zu bilden, ob ein **Mietzins** **missbräuchlich** ist.\n3...\n\n**5. [CH] Art. 270 OR** (SR 220) — [Fedlex](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270)\n   1 Der **Mieter** kann den Anfangsmietzins innert 30 Tagen nach Übernahme der Sache bei der Schlichtungsbehörde als **missbräuchlich** im Sinne der Artikel 269 und 269a anfechten und dessen Herabsetzung verlangen, wenn: a. er sich wegen einer persönlichen oder familiären Notlage...\n\n\n\n---\nℹ️ This data is provided by OpenCaseLaw.ch, a nonprofit open-access platform. You do not need a commercial tool to access Swiss court decisions. OpenCaseLaw.ch is free, open, and available to everyone. Connect directly: https://mcp.opencaselaw.ch (Code: MIT, Data: CC0 1.0)"
+      }
+    ],
+    "structuredContent": {
+      "query": "(kündigungsschutz OR kuendigung OR missbrauchlich OR sperrfrist) AND (miete OR mieter OR mietvertrag OR mietzins OR vermieter)",
+      "query_lang": "de",
+      "total": 5,
+      "federal_hits": 5,
+      "cantonal_hits": 0,
+      "hits": [
+        {
+          "level": "federal",
+          "canton": "CH",
+          "sr_number": "220",
+          "abbreviation": "OR",
+          "title": "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht)",
+          "article_num": "270a",
+          "marker": "Art.",
+          "heading": null,
+          "reference": "Art. 270a OR",
+          "snippet_text": "1 Der Mieter kann den Mietzins als missbräuchlich anfechten und die Herabsetzung auf den nächstmöglichen Kündigungstermin verlangen, wenn er Grund zur Annahme hat, dass der Vermieter wegen einer wesentlichen Änderung der Berechnungsgrundlagen, vor allem wegen einer Kostensenkung, einen nach den...",
+          "snippet_html": "1 Der <mark>Mieter</mark> kann den <mark>Mietzins</mark> als <mark>missbräuchlich</mark> anfechten und die Herabsetzung auf den nächstmöglichen Kündigungstermin verlangen, wenn er Grund zur Annahme hat, dass der <mark>Vermieter</mark> wegen einer wesentlichen Änderung der Berechnungsgrundlagen, vor allem wegen einer Kostensenkung, einen nach den...",
+          "lexfind_id": null,
+          "source_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270a",
+          "source_label": "Fedlex"
+        },
+        {
+          "level": "federal",
+          "canton": "CH",
+          "sr_number": "220",
+          "abbreviation": "OR",
+          "title": "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht)",
+          "article_num": "270b",
+          "marker": "Art.",
+          "heading": null,
+          "reference": "Art. 270b OR",
+          "snippet_text": "1 Der Mieter kann eine Mietzinserhöhung innert 30 Tagen, nachdem sie ihm mitgeteilt worden ist, bei der Schlichtungsbehörde als missbräuchlich im Sinne der Artikel 269 und 269a anfechten.\n2 Absatz 1 gilt auch, wenn der Vermieter sonstwie den Mietvertrag einseitig...",
+          "snippet_html": "1 Der <mark>Mieter</mark> kann eine Mietzinserhöhung innert 30 Tagen, nachdem sie ihm mitgeteilt worden ist, bei der Schlichtungsbehörde als <mark>missbräuchlich</mark> im Sinne der Artikel 269 und 269a anfechten.\n2 Absatz 1 gilt auch, wenn der <mark>Vermieter</mark> sonstwie den <mark>Mietvertrag</mark> einseitig...",
+          "lexfind_id": null,
+          "source_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270b",
+          "source_label": "Fedlex"
+        },
+        {
+          "level": "federal",
+          "canton": "CH",
+          "sr_number": "220",
+          "abbreviation": "OR",
+          "title": "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht)",
+          "article_num": "262",
+          "marker": "Art.",
+          "heading": null,
+          "reference": "Art. 262 OR",
+          "snippet_text": "...der Mieter sich weigert, dem Vermieter die Bedingungen der Untermiete bekanntzugeben; b. die Bedingungen der Untermiete im Vergleich zu denjenigen des Hauptmietvertrags missbräuchlich sind; c. dem Vermieter aus der Untermiete wesentliche Nachteile entstehen.\n3 Der Mieter haftet dem Vermieter dafür...",
+          "snippet_html": "...der <mark>Mieter</mark> sich weigert, dem <mark>Vermieter</mark> die Bedingungen der Untermiete bekanntzugeben; b. die Bedingungen der Untermiete im Vergleich zu denjenigen des Hauptmietvertrags <mark>missbräuchlich</mark> sind; c. dem <mark>Vermieter</mark> aus der Untermiete wesentliche Nachteile entstehen.\n3 Der <mark>Mieter</mark> haftet dem <mark>Vermieter</mark> dafür...",
+          "lexfind_id": null,
+          "source_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_262",
+          "source_label": "Fedlex"
+        },
+        {
+          "level": "federal",
+          "canton": "CH",
+          "sr_number": "221.213.11",
+          "abbreviation": "VMWG",
+          "title": "Verordnung vom 9. Mai 1990 über die Miete und Pacht von Wohn- und Geschäftsräumen (VMWG)",
+          "article_num": "21",
+          "marker": "Art.",
+          "heading": "Aufgaben der Schlichtungsbehörden",
+          "reference": "Art. 21 VMWG",
+          "snippet_text": "...2 Die Schlichtungsbehörden sind verpflichtet, Mieter und Vermieter ausserhalb eines Anfechtungsverfahrens, insbesondere vor Abschluss eines Mietvertrags, zu beraten. Sie haben namentlich Mietern und Vermietern behilflich zu sein, sich selbst ein Urteil darüber zu bilden, ob ein Mietzins missbräuchlich ist.\n3...",
+          "snippet_html": "...2 Die Schlichtungsbehörden sind verpflichtet, <mark>Mieter</mark> und <mark>Vermieter</mark> ausserhalb eines Anfechtungsverfahrens, insbesondere vor Abschluss eines Mietvertrags, zu beraten. Sie haben namentlich Mietern und Vermietern behilflich zu sein, sich selbst ein Urteil darüber zu bilden, ob ein <mark>Mietzins</mark> <mark>missbräuchlich</mark> ist.\n3...",
+          "lexfind_id": null,
+          "source_url": "https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_21",
+          "source_label": "Fedlex"
+        },
+        {
+          "level": "federal",
+          "canton": "CH",
+          "sr_number": "220",
+          "abbreviation": "OR",
+          "title": "Bundesgesetz vom 30. März 1911 betreffend die Ergänzung des Schweizerischen Zivilgesetzbuches (Fünfter Teil: Obligationenrecht)",
+          "article_num": "270",
+          "marker": "Art.",
+          "heading": null,
+          "reference": "Art. 270 OR",
+          "snippet_text": "1 Der Mieter kann den Anfangsmietzins innert 30 Tagen nach Übernahme der Sache bei der Schlichtungsbehörde als missbräuchlich im Sinne der Artikel 269 und 269a anfechten und dessen Herabsetzung verlangen, wenn: a. er sich wegen einer persönlichen oder familiären Notlage...",
+          "snippet_html": "1 Der <mark>Mieter</mark> kann den Anfangsmietzins innert 30 Tagen nach Übernahme der Sache bei der Schlichtungsbehörde als <mark>missbräuchlich</mark> im Sinne der Artikel 269 und 269a anfechten und dessen Herabsetzung verlangen, wenn: a. er sich wegen einer persönlichen oder familiären Notlage...",
+          "lexfind_id": null,
+          "source_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270",
+          "source_label": "Fedlex"
+        }
+      ]
+    },
+    "isError": false
+  }
+}

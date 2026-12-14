@@ -1,0 +1,133 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"mode\": \"hybrid\",\n  \"total\": 360,\n  \"returned\": 5,\n  \"offset\": 0,\n  \"next_offset\": 5,\n  \"match_expression\": \"\\\"Stadtbäume\\\"* OR \\\"Hitze\\\"*\",\n  \"hits\": [\n    {\n      \"dok_laufnr\": 390252,\n      \"score\": 0.0296,\n      \"signatur_dok\": \"19.5364.01\",\n      \"signatur_ges\": \"19.5364\",\n      \"titel_dok\": \"Text Interpellation\",\n      \"titel_ges\": \"Interpellation Nr. 83 Barbara Wegmann betreffend Gesundheitszustand der Stadtbäume\",\n      \"dokudatum\": \"2019-08-12\",\n      \"geschaeftsart\": \"Interpellation\",\n      \"status_ges\": \"Abgeschlossen\",\n      \"urheber\": \"Wegmann, Barbara\",\n      \"partei\": \"\",\n      \"url\": \"https://grosserrat.bs.ch/?gnr=19.5364\",\n      \"snippet\": \"…ierungsrat zum bescheidenen Stand der Umsetzung des 'Leitbilds Strassenbäume'? Bis wann sollen 100% erreicht sein? 7. Wie hoch ist der monetäre Gegenwert aller Stadtbäume, auch unter Berücksichtigung der Ökosystemdienstleistungen? 8. Teilt die Regierung die Einschätzung, dass in Anbetracht der absterbenden Bäume, unter…\",\n      \"snippet_matched\": true,\n      \"page\": 1,\n      \"citation_url\": \"https://grosserrat.bs.ch/?dnr=19.5364.01#page=1&search=%22Stadtb%C3%A4ume%22\",\n      \"found_by\": [\n        \"lexical\",\n        \"semantic\"\n      ]\n    },\n    {\n      \"dok_laufnr\": 396951,\n      \"score\": 0.0292,\n      \"signatur_dok\": \"20.5408.03\",\n      \"signatur_ges\": \"20.5408\",\n      \"titel_dok\": \"Bericht der PetKo\",\n      \"titel_ges\": \"Petition P422 \\\"Bäume pflanzen - jetzt!\\\"\",\n      \"dokudatum\": \"2022-03-29\",\n      \"geschaeftsart\": \"Petition\",\n      \"status_ges\": \"Abgeschlossen\",\n      \"urheber\": \"\",\n      \"partei\": \"\",\n      \"url\": \"https://grosserrat.bs.ch/?gnr=20.5408\",\n      \"snippet\": \"…t deutliche Auswirkungen auf die Vegetation und den (noch) wunderbaren Baumbestand in Basel-Stadt. Viele einheimische Bäume werden der zukünftig zu erwartenden Hitze und Trockenheit nicht mehr standhalten können. Die beiden letzten Sommer 2018 und 2019 haben den Bäumen sehr zugesetzt. Mittlerweile sieht man viele krank…\",\n      \"snippet_matched\": true,\n      \"page\": 1,\n      \"citation_url\": \"https://grosserrat.bs.ch/?dnr=20.5408.03#page=1&search=%22Hitze%22\",\n      \"found_by\": [\n        \"lexical\",\n        \"semantic\"\n      ]\n    },\n    {\n      \"dok_laufnr\": 393509,\n      \"score\": 0.0277,\n      \"signatur_dok\": \"20.5408.02\",\n      \"signatur_ges\": \"20.5408\",\n      \"titel_dok\": \"Bericht der PetKo\",\n      \"titel_ges\": \"Petition P422 \\\"Bäume pflanzen - jetzt!\\\"\",\n      \"dokudatum\": \"2021-01-19\",\n      \"geschaeftsart\": \"Petition\",\n      \"status_ges\": \"Abgeschlossen\",\n      \"urheber\": \"\",\n      \"partei\": \"\",\n      \"url\": \"https://grosserrat.bs.ch/?gnr=20.5408\",\n      \"snippet\": \"…tion, die Klimaanpassungen in Siedlungen begünstigen sollen: - 1) «Grünflächen sind Cool Spots !» Sie würden kühlend wirken, was man merke, wenn man an einem Hitzetag an einem Park vorbeigehe. - 2) «Stadtbäume zeigen grosse Wirkung .» Bäume hätten einen sehr positiven Effekt, weil sie Verdunstungskälte abgeben, Fläc…\",\n      \"snippet_matched\": true,\n      \"page\": 2,\n      \"citation_url\": \"https://grosserrat.bs.ch/?dnr=20.5408.02#page=2&search=%22Hitze%22\",\n      \"found_by\": [\n        \"lexical\",\n        \"semantic\"\n      ]\n    },\n    {\n      \"dok_laufnr\": 404879,\n      \"score\": 0.0276,\n      \"signatur_dok\": \"21.1249.03\",\n      \"signatur_ges\": \"21.1249\",\n      \"titel_dok\": \"Bericht der UVEK\",\n      \"titel_ges\": \"Kantonale Volksinitiative «für ein gesundes Stadtklima (Gute-Luft-Initiative)»\",\n      \"dokudatum\": \"2023-05-31\",\n      \"geschaeftsart\": \"Initiative\",\n      \"status_ges\": \"Abgeschlossen\",\n      \"urheber\": \"\",\n      \"partei\": \"\",\n      \"url\": \"https://grosserrat.bs.ch/?gnr=21.1249\",\n      \"snippet\": \"…ne Verbesserung des Stadtklimas ab. Bei der Gute-Luft-Initiative steht die Anpassung an den Klimawandel im Vordergrund. Mit Grünflächen und Bäumen sollen Hitzeinseln reduziert und kühlende Elemente in den Strassenraum gebracht werden. Die Zukunfts-Initiative möchte den Fuss-, Velo- und öffentlichen Verkehr förder…\",\n      \"snippet_matched\": true,\n      \"page\": 2,\n      \"citation_url\": \"https://grosserrat.bs.ch/?dnr=21.1249.03#page=2&search=%22Hitze%22\",\n      \"found_by\": [\n        \"lexical\",\n        \"semantic\"\n      ]\n    },\n    {\n      \"dok_laufnr\": 403710,\n      \"score\": 0.0271,\n      \"signatur_dok\": \"22.5585.01\",\n      \"signatur_ges\": \"22.5585\",\n      \"titel_dok\": \"Text Schriftliche Anfrage\",\n      \"titel_ges\": \"Schriftliche Anfrage Béla Bartha betreffend Sommerstress des Basler Baumbestands\",\n      \"dokudatum\": \"2022-12-19\",\n      \"geschaeftsart\": \"Schriftliche Anfrage\",\n      \"status_ges\": \"Abgeschlossen\",\n      \"urheber\": \"Bartha, Béla\",\n      \"partei\": \"Grüne\",\n      \"url\": \"https://grosserrat.bs.ch/?gnr=22.5585\",\n      \"snippet\": \"…s wiederum 200 Bäume ersetzt werden müssen. Es bleibt zu befürchten, dass die immer heftiger und häufiger auftretenden Extremwetterlagen, die Langlebigkeit von Stadtbäumen negativ beeinflussen und der Umsatz von Bäumen immer schneller vonstatten geht. Gemäss einer Studie werden schon heute die Sadtbäume kaum mehr als 4…\",\n      \"snippet_matched\": true,\n      \"page\": 1,\n      \"citation_url\": \"https://grosserrat.bs.ch/?dnr=22.5585.01#page=1&search=%22Stadtb%C3%A4ume%22\",\n      \"found_by\": [\n        \"lexical\",\n        \"semantic\"\n      ]\n    }\n  ]\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "mode": "hybrid",
+      "total": 360,
+      "returned": 5,
+      "offset": 0,
+      "next_offset": 5,
+      "match_expression": "\"Stadtbäume\"* OR \"Hitze\"*",
+      "hits": [
+        {
+          "dok_laufnr": 390252,
+          "score": 0.0296,
+          "signatur_dok": "19.5364.01",
+          "signatur_ges": "19.5364",
+          "titel_dok": "Text Interpellation",
+          "titel_ges": "Interpellation Nr. 83 Barbara Wegmann betreffend Gesundheitszustand der Stadtbäume",
+          "dokudatum": "2019-08-12",
+          "geschaeftsart": "Interpellation",
+          "status_ges": "Abgeschlossen",
+          "urheber": "Wegmann, Barbara",
+          "partei": "",
+          "url": "https://grosserrat.bs.ch/?gnr=19.5364",
+          "snippet": "…ierungsrat zum bescheidenen Stand der Umsetzung des 'Leitbilds Strassenbäume'? Bis wann sollen 100% erreicht sein? 7. Wie hoch ist der monetäre Gegenwert aller Stadtbäume, auch unter Berücksichtigung der Ökosystemdienstleistungen? 8. Teilt die Regierung die Einschätzung, dass in Anbetracht der absterbenden Bäume, unter…",
+          "snippet_matched": true,
+          "page": 1,
+          "citation_url": "https://grosserrat.bs.ch/?dnr=19.5364.01#page=1&search=%22Stadtb%C3%A4ume%22",
+          "found_by": [
+            "lexical",
+            "semantic"
+          ]
+        },
+        {
+          "dok_laufnr": 396951,
+          "score": 0.0292,
+          "signatur_dok": "20.5408.03",
+          "signatur_ges": "20.5408",
+          "titel_dok": "Bericht der PetKo",
+          "titel_ges": "Petition P422 \"Bäume pflanzen - jetzt!\"",
+          "dokudatum": "2022-03-29",
+          "geschaeftsart": "Petition",
+          "status_ges": "Abgeschlossen",
+          "urheber": "",
+          "partei": "",
+          "url": "https://grosserrat.bs.ch/?gnr=20.5408",
+          "snippet": "…t deutliche Auswirkungen auf die Vegetation und den (noch) wunderbaren Baumbestand in Basel-Stadt. Viele einheimische Bäume werden der zukünftig zu erwartenden Hitze und Trockenheit nicht mehr standhalten können. Die beiden letzten Sommer 2018 und 2019 haben den Bäumen sehr zugesetzt. Mittlerweile sieht man viele krank…",
+          "snippet_matched": true,
+          "page": 1,
+          "citation_url": "https://grosserrat.bs.ch/?dnr=20.5408.03#page=1&search=%22Hitze%22",
+          "found_by": [
+            "lexical",
+            "semantic"
+          ]
+        },
+        {
+          "dok_laufnr": 393509,
+          "score": 0.0277,
+          "signatur_dok": "20.5408.02",
+          "signatur_ges": "20.5408",
+          "titel_dok": "Bericht der PetKo",
+          "titel_ges": "Petition P422 \"Bäume pflanzen - jetzt!\"",
+          "dokudatum": "2021-01-19",
+          "geschaeftsart": "Petition",
+          "status_ges": "Abgeschlossen",
+          "urheber": "",
+          "partei": "",
+          "url": "https://grosserrat.bs.ch/?gnr=20.5408",
+          "snippet": "…tion, die Klimaanpassungen in Siedlungen begünstigen sollen: - 1) «Grünflächen sind Cool Spots !» Sie würden kühlend wirken, was man merke, wenn man an einem Hitzetag an einem Park vorbeigehe. - 2) «Stadtbäume zeigen grosse Wirkung .» Bäume hätten einen sehr positiven Effekt, weil sie Verdunstungskälte abgeben, Fläc…",
+          "snippet_matched": true,
+          "page": 2,
+          "citation_url": "https://grosserrat.bs.ch/?dnr=20.5408.02#page=2&search=%22Hitze%22",
+          "found_by": [
+            "lexical",
+            "semantic"
+          ]
+        },
+        {
+          "dok_laufnr": 404879,
+          "score": 0.0276,
+          "signatur_dok": "21.1249.03",
+          "signatur_ges": "21.1249",
+          "titel_dok": "Bericht der UVEK",
+          "titel_ges": "Kantonale Volksinitiative «für ein gesundes Stadtklima (Gute-Luft-Initiative)»",
+          "dokudatum": "2023-05-31",
+          "geschaeftsart": "Initiative",
+          "status_ges": "Abgeschlossen",
+          "urheber": "",
+          "partei": "",
+          "url": "https://grosserrat.bs.ch/?gnr=21.1249",
+          "snippet": "…ne Verbesserung des Stadtklimas ab. Bei der Gute-Luft-Initiative steht die Anpassung an den Klimawandel im Vordergrund. Mit Grünflächen und Bäumen sollen Hitzeinseln reduziert und kühlende Elemente in den Strassenraum gebracht werden. Die Zukunfts-Initiative möchte den Fuss-, Velo- und öffentlichen Verkehr förder…",
+          "snippet_matched": true,
+          "page": 2,
+          "citation_url": "https://grosserrat.bs.ch/?dnr=21.1249.03#page=2&search=%22Hitze%22",
+          "found_by": [
+            "lexical",
+            "semantic"
+          ]
+        },
+        {
+          "dok_laufnr": 403710,
+          "score": 0.0271,
+          "signatur_dok": "22.5585.01",
+          "signatur_ges": "22.5585",
+          "titel_dok": "Text Schriftliche Anfrage",
+          "titel_ges": "Schriftliche Anfrage Béla Bartha betreffend Sommerstress des Basler Baumbestands",
+          "dokudatum": "2022-12-19",
+          "geschaeftsart": "Schriftliche Anfrage",
+          "status_ges": "Abgeschlossen",
+          "urheber": "Bartha, Béla",
+          "partei": "Grüne",
+          "url": "https://grosserrat.bs.ch/?gnr=22.5585",
+          "snippet": "…s wiederum 200 Bäume ersetzt werden müssen. Es bleibt zu befürchten, dass die immer heftiger und häufiger auftretenden Extremwetterlagen, die Langlebigkeit von Stadtbäumen negativ beeinflussen und der Umsatz von Bäumen immer schneller vonstatten geht. Gemäss einer Studie werden schon heute die Sadtbäume kaum mehr als 4…",
+          "snippet_matched": true,
+          "page": 1,
+          "citation_url": "https://grosserrat.bs.ch/?dnr=22.5585.01#page=1&search=%22Stadtb%C3%A4ume%22",
+          "found_by": [
+            "lexical",
+            "semantic"
+          ]
+        }
+      ]
+    }
+  }
+}

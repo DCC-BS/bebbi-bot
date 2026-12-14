@@ -1,0 +1,31 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: "v6.0.0"
+    hooks:
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+        # Docker Compose's !reset/!override tags are not plain YAML.
+        exclude: ^tests/e2e/seeder/compose\.image\.yml$
+      # governance_ui/ is a Nuxt project: Biome formats and checks its JSON (mise run check there).
+      - id: check-json
+        exclude: ^.devcontainer/devcontainer.json|.vscode/.*|^governance_ui/
+      - id: pretty-format-json
+        exclude: ^.devcontainer/devcontainer.json|.vscode/.*|^governance_ui/
+        args: [--autofix, --no-sort-keys, --no-ensure-ascii]
+      # The rag_tables fixtures are raw Docling output (form feeds as page breaks): keep them byte for byte.
+      - id: end-of-file-fixer
+        exclude: ^tests/data/rag_tables/
+      - id: trailing-whitespace
+        exclude: ^tests/data/rag_tables/
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.16.3"
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-zero]
+        types_or: [python, pyi]
+      - id: ruff-format
+        types_or: [python, pyi]

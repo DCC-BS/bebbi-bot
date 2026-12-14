@@ -1,0 +1,123 @@
+# End-to-end citation evals for knowledge, web search and sub-agents (tests/e2e/rag_citations/e2e.py). Our image, Gemma and
+# the embedding model from the local vLLM (compose project dr-eval in ~/code/deep-research-evaluation), the laws of
+# corpus/ as knowledge base and as a fake web.
+#   docker compose -p owui-ragcit -f tests/e2e/rag_citations/compose.yml up -d
+# Open WebUI on 18370, the request log of the gateway on 18470 (GET /__log), the fake web on 18480.
+x-image: &image ${OWUI_IMAGE:-open-webui:local}   # mise run docker:build
+
+services:
+  ragcit-owui:
+    image: *image
+    ports:
+      - "${RAGCIT_PORT:-18370}:8080"
+    volumes:
+      - data:/app/backend/data
+    # dr-eval for the embedding model; the service names here are unique, so nothing on dr-eval resolves to us by
+    # accident (see tests/e2e/mcp_citations/compose.yml for that trap).
+    networks: [default, dr-eval]
+    depends_on:
+      ragcit-db:
+        condition: service_healthy
+    environment:
+      WEBUI_SECRET_KEY: ragcit-e2e-secret-not-used-anywhere-else
+      WEBUI_AUTH: "true"
+      ENABLE_SIGNUP: "true"
+      ENABLE_OLLAMA_API: "false"
+      ENABLE_OPENAI_API: "true"
+      OPENAI_API_BASE_URL: http://ragcit-gateway:18232/v1
+      OPENAI_API_KEY: sk-local
+      ENABLE_TOOL_SEARCH: "false"
+      ENABLE_VERSION_UPDATE_CHECK: "false"
+      ANONYMIZED_TELEMETRY: "false"
+      # Database and vectors in PostgreSQL as in production (the slim image has no local vector store).
+      DATABASE_URL: postgresql://owui:owui@ragcit-db:5432/owui
+      VECTOR_DB: pgvector
+      PGVECTOR_DB_URL: postgresql://owui:owui@ragcit-db:5432/owui
+      # Retrieval as in production (the deployment's apps/ki-app-openweb-ui values), with the 0.6B Qwen3
+      # embedding and reranker instead of the 4B ones. The reranker is not part of dr-eval; start it on a free GPU:
+      #   docker run -d --name ragcit-rerank --gpus '"device=1"' --network dr-eval \
+      #     -v ~/.cache/huggingface:/root/.cache/huggingface vllm/vllm-openai:v0.30.0 Qwen/Qwen3-Reranker-0.6B \
+      #     --served-model-name qwen3-reranker --runner pooling --gpu-memory-utilization 0.15 --max-model-len 4096 \
+      #     --hf-overrides '{"architectures":["Qwen3ForSequenceClassification"],"classifier_from_token":["no","yes"],"is_original_qwen3_reranker":true}'
+      # Without it, hybrid search ranks the title chunk of every file first and 40 % of the facts are not retrieved.
+      RAG_RERANKING_ENGINE: external
+      RAG_RERANKING_MODEL: qwen3-reranker
+      RAG_EXTERNAL_RERANKER_URL: http://ragcit-rerank:8000/v1/rerank
+      RAG_EXTERNAL_RERANKER_API_KEY: sk-local
+      RAG_EMBEDDING_ENGINE: openai
+      RAG_OPENAI_API_BASE_URL: http://vllm-embed:8000/v1
+      RAG_OPENAI_API_KEY: sk-local
+      RAG_EMBEDDING_MODEL: qwen3-embedding
+      # Qwen3-Embedding expects an instruction before queries (not before documents); empty = none, as in production.
+      RAG_EMBEDDING_QUERY_PREFIX: ${RAG_EMBEDDING_QUERY_PREFIX:-}
+      RAG_TOP_K: "20"
+      RAG_TOP_K_RERANKER: "5"
+      ENABLE_RAG_HYBRID_SEARCH: ${ENABLE_RAG_HYBRID_SEARCH:-True}
+      ENABLE_RAG_HYBRID_SEARCH_ENRICHED_TEXTS: "True"
+      CHUNK_SIZE: "2000"
+      CHUNK_OVERLAP: "200"
+      CHUNK_MIN_SIZE_TARGET: "2000"
+      ENABLE_MARKDOWN_HEADER_TEXT_SPLITTER: "True"
+      ENABLE_KB_EXEC: "True"
+      RAG_SYSTEM_CONTEXT: ${RAG_SYSTEM_CONTEXT:-False}   # the value of the pending k8s branch
+      # Sub-agents as in production
+      ENABLE_SUBAGENTS: "True"
+      SUBAGENTS_MAX_ASYNC: "20"
+      SUBAGENTS_MAX_ITERATIONS: "30"
+      SUBAGENTS_MAX_OUTPUT: "30000"
+      # Web search against the fake web; the web loader fetches its pages (private address, hence local fetch).
+      ENABLE_WEB_SEARCH: "True"
+      WEB_SEARCH_ENGINE: external
+      EXTERNAL_WEB_SEARCH_URL: http://ragcit-fakeweb:8099/search
+      EXTERNAL_WEB_SEARCH_API_KEY: fake
+      WEB_SEARCH_RESULT_COUNT: "5"
+      BYPASS_WEB_SEARCH_EMBEDDING_AND_RETRIEVAL: "True"
+      ENABLE_LOCAL_WEB_FETCH: "True"
+      DCC_ENABLE_RAG_CITATIONS: ${DCC_ENABLE_RAG_CITATIONS:-False}
+
+  # The logging gateway of benchmarks/skills: records what Open WebUI sends to the model, forwards it to vLLM.
+  ragcit-gateway:
+    image: *image
+    working_dir: /bench
+    command: ["python", "-m", "benchmarks.skills.gateway"]
+    ports:
+      - "${RAGCIT_GATEWAY_PORT:-18470}:18232"
+    networks: [default, dr-eval]
+    volumes:
+      - ../../../benchmarks:/bench/benchmarks:ro
+    environment:
+      PYTHONPATH: /bench
+      GATEWAY_MODE: proxy
+      GATEWAY_MODEL: gemma-4-31b
+      GATEWAY_UPSTREAM: ${GATEWAY_UPSTREAM:-http://vllm-gemma:8000/v1}
+      GATEWAY_KEY: ${GATEWAY_KEY:-sk-local}
+
+  ragcit-db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: owui
+      POSTGRES_PASSWORD: owui
+      POSTGRES_DB: owui
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U owui"]
+      interval: 3s
+      retries: 20
+
+  ragcit-fakeweb:
+    image: *image
+    command: ["python", "/fakeweb/fakeweb.py"]
+    ports:
+      - "${RAGCIT_FAKEWEB_PORT:-18480}:8099"
+    volumes:
+      - ./fakeweb.py:/fakeweb/fakeweb.py:ro
+      - ./corpus:/fakeweb/corpus:ro
+
+volumes:
+  data:
+  db:
+
+networks:
+  dr-eval:
+    external: true

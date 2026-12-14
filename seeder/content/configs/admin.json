@@ -1,0 +1,4 @@
+{
+  "ENABLE_MESSAGE_RATING": false,
+  "JWT_EXPIRES_IN": "12h"
+}

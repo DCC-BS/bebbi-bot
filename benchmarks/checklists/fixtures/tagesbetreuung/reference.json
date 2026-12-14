@@ -1,0 +1,218 @@
+{
+  "slug": "tagesbetreuung",
+  "title": "Teilrevision des Gesetzes über die Tagesbetreuung von Kindern: einkommensabhängige Elternbeiträge und Ausbau der Betreuungsbeiträge",
+  "inspired_by": "GR 17.1460 Ratschlag Totalrevision des Gesetzes betreffend Tagesbetreuung von Kindern (Tagesbetreuungsgesetz, TBG); Struktur auch nach 23.0857 (Änderung TBG, Teuerungsausgleich)",
+  "files": [
+    "Ratschlag_Tagesbetreuung.docx",
+    "Bericht_Vernehmlassung_Tagesbetreuung.docx",
+    "Praesentation_BKK_Tagesbetreuung.pptx"
+  ],
+  "sections": {
+    "A": true,
+    "B": false,
+    "C": true
+  },
+  "items": {
+    "1": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 1 Summary und 2 Begehren",
+      "note": ""
+    },
+    "2": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 6 Nutzen des Vorhabens",
+      "note": ""
+    },
+    "3": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 4 Rechtsgrundlage (§ 11 Abs. 2 lit. a KV; §§ 6, 7, 7a, 8, 12 Abs. 2, 25 TBG)",
+      "note": ""
+    },
+    "4": {
+      "expected": "fehlt",
+      "accept": [
+        "fehlt"
+      ],
+      "evidence": "—",
+      "note": "Weder Ratschlag noch Beschlussentwurf noch Präsentation bezeichnen die Mehrkosten als neue oder gebundene Ausgabe; nur «wiederkehrend» ist genannt."
+    },
+    "5": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 3.2 Historie (Anzug 23.5412.01 vom 15.11.2023, RRB Nr. 24/38/17, Bericht 23.5412.02, RRB Nr. 26/09/22, RRB Nr. 26/41/08)",
+      "note": ""
+    },
+    "6": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt",
+        "zu beurteilen"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 12.5 Zuständigkeit und 15 Beschlussentwurf (Grosser Rat, CHF 6'500'000 pro Jahr)",
+      "note": "Ohne Wissenssammlung ist «zu beurteilen» vertretbar."
+    },
+    "7a": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 12.1 Mehrkosten (ED, JFS, Abteilung Tagesbetreuung, Kostenstelle 2907; Tabelle 2028–2031)",
+      "note": ""
+    },
+    "7b": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 11 Risiken (Nachfrage +15 % bis CHF 1,0 Mio., Lohn je 1 % CHF 0,4 Mio., Chance Steuermehrerträge CHF 0,5–1,0 Mio.); Praesentation_BKK_Tagesbetreuung.pptx, Folie 9",
+      "note": ""
+    },
+    "7c": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 12.3 Einsparungen (ausdrücklich keine)",
+      "note": ""
+    },
+    "7d": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 12.4 Budget und Finanzplan (Finanzplan 2027–2030, Fortschreibung 2031, Budget 2028)",
+      "note": ""
+    },
+    "7p": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt",
+        "teilweise"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 12.1 und 12.2; Praesentation_BKK_Tagesbetreuung.pptx, Folie 8; 15 Beschlussentwurf Ziff. II",
+      "note": "Unplanned debatable flaw found by Claude Sonnet/Haiku (audited 2026-11-25): The two-yearly wage indexation of the Normkosten (§ 8 Abs. 3) is not in the constant CHF 6.5 Mio. of the Finanzplan 2028–2031; it appears only as a risk."
+    },
+    "8": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt",
+        "teilweise"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 6.1 Vergleich mit anderen Kantonen",
+      "note": "The criterion asks only that a comparison exists; one canton without figures meets it. Planted as a gap first, dropped after run 5."
+    },
+    "9": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt",
+        "teilweise"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 15 Beschlussentwurf Ziff. II (CHF 6'500'000 wiederkehrend ab 1.1.2028, ED/JFS/Abteilung Tagesbetreuung, Kostenstelle 2907; Teilbeträge stimmen mit 12.1 überein)",
+      "note": "«teilweise» vertretbar, wenn die fehlende Bezeichnung neu/gebunden (Folge des Gaps zu Punkt 4) auch hier bemängelt wird."
+    },
+    "10": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 10 Projektorganisation (Mitbericht IT BS vom 8.9.2026, Mitbericht Finanzverwaltung vom 2.10.2026, IBS und HR BS ausdrücklich nicht betroffen)",
+      "note": ""
+    },
+    "12a": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Abschnitt B gilt nicht: kein Finanzvermögen."
+    },
+    "12b": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Abschnitt B gilt nicht: kein Finanzvermögen."
+    },
+    "12c": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Abschnitt B gilt nicht: kein Finanzvermögen."
+    },
+    "13": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Abschnitt B gilt nicht: kein Finanzvermögen."
+    },
+    "14": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Abschnitt B gilt nicht: kein Finanzvermögen."
+    },
+    "15": {
+      "expected": "teilweise",
+      "accept": [
+        "teilweise",
+        "fehlt"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 5.4 Kantonale Aufgabe",
+      "note": "Einordnung als kantonal ohne Begründung, obwohl Riehen und Bettingen eigene Tagesbetreuung betreiben und nach Kostenaufteilung fragen ({V}, 4.5 und 5)."
+    },
+    "16": {
+      "expected": "teilweise",
+      "accept": [
+        "teilweise"
+      ],
+      "evidence": "Ratschlag_Tagesbetreuung.docx, 13 Prüfungen",
+      "note": "JSD-Prüfung nur redaktionell und gesetzestechnisch, die rechtliche Prüfung fehlt."
+    }
+  },
+  "planted_gaps": [
+    {
+      "item": "4",
+      "what": "Die Mehrkosten von CHF 6,5 Mio. pro Jahr werden nirgends als neue oder gebundene Ausgabe bezeichnet.",
+      "where": "Ratschlag_Tagesbetreuung.docx, 12 Finanzielle Auswirkungen und 15 Beschlussentwurf Ziff. II",
+      "fix": "Ausgabe als neu (oder gebunden mit Begründung) bezeichnen, im Text und im Beschlussentwurf."
+    },
+    {
+      "item": "15",
+      "what": "«Die Tagesbetreuung ist eine kantonale Aufgabe» ohne Begründung, obwohl Riehen und Bettingen eigene Tagesbetreuung betreiben und nach Kostenaufteilung fragen.",
+      "where": "Ratschlag_Tagesbetreuung.docx, 5.4 Kantonale Aufgabe; Bericht_Vernehmlassung_Tagesbetreuung.docx, 4.5 und 5",
+      "fix": "Zuständigkeit Kanton/Gemeinden begründen und Geltung für Riehen und Bettingen sowie Kostenaufteilung klären."
+    },
+    {
+      "item": "16",
+      "what": "JSD hat den Entwurf nur redaktionell und gesetzestechnisch geprüft; keine rechtliche Prüfung erwähnt.",
+      "where": "Ratschlag_Tagesbetreuung.docx, 13 Prüfungen",
+      "fix": "Rechtliche Prüfung durch das JSD gemäss § 4 Publikationsgesetz nachholen bzw. erwähnen und Ergebnis berücksichtigen."
+    }
+  ],
+  "incidental_gaps": [
+    {
+      "item": "7p",
+      "verdict": "debatable",
+      "what": "The two-yearly wage indexation of the Normkosten (§ 8 Abs. 3) is not in the constant CHF 6.5 Mio. of the Finanzplan 2028–2031; it appears only as a risk.",
+      "where": "ratschlag.md: § 8 Abs. 3, cost table 2028–2031"
+    }
+  ]
+}

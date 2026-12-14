@@ -1,0 +1,429 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"entities\": [\n    {\n      \"entity\": {\n        \"id\": \"person:15003908\",\n        \"type\": \"person\",\n        \"name\": \"Weber, Eric\",\n        \"url\": \"https://grosserrat.bs.ch/mitglieder/15003908\",\n        \"citation_label\": \"GR · Weber, Eric\",\n        \"attrs\": {\n          \"partei\": \"VA\",\n          \"wahlkreis\": \"Kleinbasel\",\n          \"beruf\": \"Grossrat / Wahlbeobachter Belarus\",\n          \"gr_beginn\": \"2025-02-01\",\n          \"gr_ende\": \"\",\n          \"ist_aktuell\": \"Ja\",\n          \"amtszeiten\": [\n            {\n              \"beginn\": \"2013-02-01\",\n              \"ende\": \"2017-01-01\"\n            },\n            {\n              \"beginn\": \"2021-02-01\",\n              \"ende\": \"2025-01-01\"\n            },\n            {\n              \"beginn\": \"2025-02-01\",\n              \"ende\": \"\"\n            }\n          ]\n        }\n      },\n      \"relations\": [\n        {\n          \"predicate\": \"BELONGS_TO_PARTY\",\n          \"direction\": \"out\",\n          \"total\": 3,\n          \"offset\": 0,\n          \"edges\": [\n            {\n              \"id\": \"partei:VA\",\n              \"name\": \"VA\",\n              \"type\": \"partei\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100307/table/?q=uni_nr%3A%2215003908%22\",\n              \"citation_label\": \"data.bs.ch 100307 · Ratsmitgliedschaften\",\n              \"entity_url\": \"https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/fraktionslos\",\n              \"role\": null,\n              \"from\": \"2025-02-01\",\n              \"to\": \"\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"partei:VA\",\n              \"name\": \"VA\",\n              \"type\": \"partei\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100307/table/?q=uni_nr%3A%2215003908%22\",\n              \"citation_label\": \"data.bs.ch 100307 · Ratsmitgliedschaften\",\n              \"entity_url\": \"https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/fraktionslos\",\n              \"role\": null,\n              \"from\": \"2021-02-01\",\n              \"to\": \"2025-01-01\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"partei:VA\",\n              \"name\": \"VA\",\n              \"type\": \"partei\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100307/table/?q=uni_nr%3A%2215003908%22\",\n              \"citation_label\": \"data.bs.ch 100307 · Ratsmitgliedschaften\",\n              \"entity_url\": \"https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/fraktionslos\",\n              \"role\": null,\n              \"from\": \"2013-02-01\",\n              \"to\": \"2017-01-01\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            }\n          ]\n        },\n        {\n          \"predicate\": \"HAS_INTEREST\",\n          \"direction\": \"out\",\n          \"total\": 1,\n          \"offset\": 0,\n          \"edges\": [\n            {\n              \"id\": \"org:wahlbeobachter_belarus\",\n              \"name\": \"Wahlbeobachter Belarus\",\n              \"type\": \"organisation\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100309/table/?q=uni_nr%3A%2215003908%22\",\n              \"citation_label\": \"data.bs.ch 100309 · Interessensbindungen\",\n              \"entity_url\": null,\n              \"role\": null,\n              \"from\": null,\n              \"to\": null,\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            }\n          ]\n        },\n        {\n          \"predicate\": \"MEMBER_OF\",\n          \"direction\": \"out\",\n          \"total\": 3,\n          \"offset\": 0,\n          \"edges\": [\n            {\n              \"id\": \"gremium:3\",\n              \"name\": \"Grosser Rat\",\n              \"type\": \"gremium\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100308/table/?q=uni_nr_adr%3A%2215003908%22+AND+uni_nr_gre%3A%223%22\",\n              \"citation_label\": \"data.bs.ch 100308 · Mitgliedschaften in Gremien\",\n              \"entity_url\": \"https://grosserrat.bs.ch/mitglieder\",\n              \"role\": null,\n              \"from\": \"2025-02-01\",\n              \"to\": \"\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"gremium:3\",\n              \"name\": \"Grosser Rat\",\n              \"type\": \"gremium\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100308/table/?q=uni_nr_adr%3A%2215003908%22+AND+uni_nr_gre%3A%223%22\",\n              \"citation_label\": \"data.bs.ch 100308 · Mitgliedschaften in Gremien\",\n              \"entity_url\": \"https://grosserrat.bs.ch/mitglieder\",\n              \"role\": null,\n              \"from\": \"2021-02-01\",\n              \"to\": \"2025-01-01\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"gremium:3\",\n              \"name\": \"Grosser Rat\",\n              \"type\": \"gremium\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100308/table/?q=uni_nr_adr%3A%2215003908%22+AND+uni_nr_gre%3A%223%22\",\n              \"citation_label\": \"data.bs.ch 100308 · Mitgliedschaften in Gremien\",\n              \"entity_url\": \"https://grosserrat.bs.ch/mitglieder\",\n              \"role\": null,\n              \"from\": \"2013-02-01\",\n              \"to\": \"2017-01-01\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            }\n          ]\n        },\n        {\n          \"predicate\": \"VOTED\",\n          \"direction\": \"out\",\n          \"total\": 557,\n          \"offset\": 0,\n          \"edges\": [\n            {\n              \"id\": \"ges:23.9050\",\n              \"name\": \"Mitteilungen und Genehmigung der Tagesordnung\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2223.9050%22+AND+gr_uni_nr%3A%2215003908%22\",\n              \"citation_label\": \"data.bs.ch 100186 · Abstimmungsergebnisse\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=23.9050\",\n              \"role\": \"N\",\n              \"from\": \"2023-09-13\",\n              \"to\": \"2026-05-06\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": 23.0,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"ges:23.9050\",\n              \"name\": \"Mitteilungen und Genehmigung der Tagesordnung\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2223.9050%22+AND+gr_uni_nr%3A%2215003908%22\",\n              \"citation_label\": \"data.bs.ch 100186 · Abstimmungsergebnisse\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=23.9050\",\n              \"role\": \"J\",\n              \"from\": \"2023-10-18\",\n              \"to\": \"2026-09-09\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": 16.0,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"ges:25.0674\",\n              \"name\": \"Bericht des Ratsbüros: Lohnmassnahmen zur Steigerung der Arbeitgeberattraktivität sowie Ablösung der befristeten Arbeitsmarktzulage für Mitarbeitende der Kantonspolizei\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2225.0674%22+AND+gr_uni_nr%3A%2215003908%22\",\n              \"citation_label\": \"data.bs.ch 100186 · Abstimmungsergebnisse\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=25.0674\",\n              \"role\": \"N\",\n              \"from\": \"2026-04-22\",\n              \"to\": \"2026-05-20\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": 13.0,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"ges:23.5583\",\n              \"name\": \"Budget des Kantons Basel-Stadt für das Jahr 2024 sowie Budget 2024 der fünf staatlichen Museen, Bericht der Finanzkommission sowie Mitbericht der Bildungs- und Kulturkommission sowie drei Vorgezogene Budgetpostulate, Schreiben des RR Terminierung auf Donnerstag, 14. Dezember 2023, 09.00 Uhr\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2223.5583%22+AND+gr_uni_nr%3A%2215003908%22\",\n              \"citation_label\": \"data.bs.ch 100186 · Abstimmungsergebnisse\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=23.5583\",\n              \"role\": \"J\",\n              \"from\": \"2023-12-14\",\n              \"to\": \"2023-12-14\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": 11.0,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"ges:24.0790\",\n              \"name\": \"Wahrung der Standortattraktivität - Das Basler Standortpaket; Teilrevisionen Standortförderungsgesetz (StaföG) und Gesetz über die direkten Steuern (StG) und Bericht zu vier Anzügen, Bericht der WAK\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2224.0790%22+AND+gr_uni_nr%3A%2215003908%22\",\n              \"citation_label\": \"data.bs.ch 100186 · Abstimmungsergebnisse\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=24.0790\",\n              \"role\": \"N\",\n              \"from\": \"2025-02-05\",\n              \"to\": \"2025-02-05\",\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": 10.0,\n              \"dok_laufnr\": null\n            }\n          ]\n        },\n        {\n          \"predicate\": \"AUTHORED_BY\",\n          \"direction\": \"in\",\n          \"total\": 1394,\n          \"offset\": 0,\n          \"edges\": [\n            {\n              \"id\": \"ges:26.5383\",\n              \"name\": \"Interpellation Nr. 101 Eric Weber betreffend Reise vom Regierungspräsidenten in die USA\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5383%22\",\n              \"citation_label\": \"data.bs.ch 100311 · Geschäfte\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=26.5383\",\n              \"role\": \"Urheber\",\n              \"from\": \"2026-10-14\",\n              \"to\": null,\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"ges:26.5386\",\n              \"name\": \"Schriftliche Anfrage Eric Weber betreffend wenn Flugzeuge zu tief über Basel fliegen und in den Roche Turm krachen könnten\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5386%22\",\n              \"citation_label\": \"data.bs.ch 100311 · Geschäfte\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=26.5386\",\n              \"role\": \"Urheber\",\n              \"from\": \"2026-10-14\",\n              \"to\": null,\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"ges:26.5387\",\n              \"name\": \"Schriftliche Anfrage Eric Weber betreffend wie weiter mit dem Badischen Bahnhof\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5387%22\",\n              \"citation_label\": \"data.bs.ch 100311 · Geschäfte\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=26.5387\",\n              \"role\": \"Urheber\",\n              \"from\": \"2026-10-14\",\n              \"to\": null,\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"ges:26.5389\",\n              \"name\": \"Schriftliche Anfrage Eric Weber betreffend Telebasel\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5389%22\",\n              \"citation_label\": \"data.bs.ch 100311 · Geschäfte\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=26.5389\",\n              \"role\": \"Urheber\",\n              \"from\": \"2026-10-14\",\n              \"to\": null,\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            },\n            {\n              \"id\": \"ges:26.5390\",\n              \"name\": \"Schriftliche Anfrage Eric Weber betreffend Gebäude vom Kanton BS\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5390%22\",\n              \"citation_label\": \"data.bs.ch 100311 · Geschäfte\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=26.5390\",\n              \"role\": \"Urheber\",\n              \"from\": \"2026-10-14\",\n              \"to\": null,\n              \"source\": \"ogd\",\n              \"quote\": null,\n              \"weight\": null,\n              \"dok_laufnr\": null\n            }\n          ]\n        },\n        {\n          \"predicate\": \"CO_SIGNED_BY\",\n          \"direction\": \"in\",\n          \"total\": 12,\n          \"offset\": 0,\n          \"edges\": [\n            {\n              \"id\": \"ges:21.5585\",\n              \"name\": \"Joël Thüring und Konsorten betreffend «Gemeinsam statt einsam - Cluster-Wohnungen für Basel»\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://grosserrat.bs.ch/?dnr=21.5585.01#search=%22Jo%C3%ABl%20Th%C3%BCring%2C%20Laurin%20Hoppler%2C%20Marianne%22\",\n              \"citation_label\": \"GR 21.5585.01 Text Anzug · Anzug Joël Thüring und Konsorten betreffend «Gemeinsam statt einsam - Cluster-Wohnungen für Basel»\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=21.5585\",\n              \"role\": \"exakt\",\n              \"from\": \"2021-10-20\",\n              \"to\": null,\n              \"source\": \"signatures\",\n              \"quote\": \"Joël Thüring, Laurin Hoppler, Marianne Hazenkamp-von Arx, Eric Weber, Michael Hug, Claudia Baumgartner, Sandra Bothe, Johannes Sieber, Catherine Alioth, Brigitte Gysin, Jenny Schweizer, Christoph Hochuli, Toya Krummenacher, Beatrice Messerli, Daniela Stumpf, Balz Herter\",\n              \"weight\": null,\n              \"dok_laufnr\": 395210\n            },\n            {\n              \"id\": \"ges:21.5645\",\n              \"name\": \"Joël Thüring und Konsorten betreffend neues Massnahmenpaket Sauberkeit für ein sauberes Basel - die Zweite\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://grosserrat.bs.ch/?dnr=21.5645.01#search=%22Jo%C3%ABl%20Th%C3%BCring%2C%20Alex%20Ebi%2C%20Beat%22\",\n              \"citation_label\": \"GR 21.5645.01 Text Motion · Motion Joël Thüring und Konsorten betreffend neues Massnahmenpaket Sauberkeit für ein sauberes Basel - die Zweite\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=21.5645\",\n              \"role\": \"exakt\",\n              \"from\": \"2021-10-20\",\n              \"to\": null,\n              \"source\": \"signatures\",\n              \"quote\": \"Joël Thüring, Alex Ebi, Beat K. Schaller, Lukas Faesch, Sandra Bothe, Jenny Schweizer, Roger Stalder, Andrea Elisabeth Knellwolf, Eric Weber, Raffaela Hanauer, Felix Wehrli, Thomas Müry, Balz Herter, Michael Hug, François Bocherens, Niggi Daniel Rechsteiner, Christoph Hochuli, Catherine Alioth, Toya Krummenacher, Raoul I. Furlano, Lydia Isler-Christ, Beatrice Isler, Lorenz Amiet, Annina von Falkenstein,\",\n              \"weight\": null,\n              \"dok_laufnr\": 395406\n            },\n            {\n              \"id\": \"ges:21.5513\",\n              \"name\": \"Soziales Wohnen Basel-Stadt zum Pilotprojekt Koordinationsstelle prekäre Wohnverhältnisse, Pilotprojekt Housing First, Anzug Georg Mattmüller und Konsorten betreffend soziale Wohnberatung/Wohnhilfe, Anzug Jürg Meyer und Konsorten betreffend Bereitstellung von Wohnungen für Menschen mit besonderen Schwierigkeiten auf dem Wohnungsmarkt, Motion Oliver Bolliger und Konsorten betreffend ein Stadthotel gegen die Obdachlosigkeit, Anzug Tonja Zürcher und Konsorten betreffend Überprüfung und Erweiterung der Angebote für Obdachlose in der Stadt unabhängig von Anmeldekanton und Aufenthaltsstatus, Bericht der GSK\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://grosserrat.bs.ch/?dnr=21.5513.01#search=%22Tonja%20Z%C3%BCrcher%2C%20Barbara%20Heer%2C%20Oliver%22\",\n              \"citation_label\": \"GR 21.5513.01 Text Anzug · Anzug Tonja Zürcher und Konsorten betreffend Überprüfung und Erweiterung der Angebote für Obdachlose in der Stadt unabhängig von Anmeldekanton und Aufenthaltsstatus\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=21.5513\",\n              \"role\": \"exakt\",\n              \"from\": \"2021-09-08\",\n              \"to\": null,\n              \"source\": \"signatures\",\n              \"quote\": \"Tonja Zürcher, Barbara Heer, Oliver Bolliger, Beatrice Messerli, Heidi Mück, Lea Wirz, Oliver Thommen, Sasha Mazzotti, Melanie Nussbaumer, Eric Weber, Danielle Kaufmann, Beda Baumgartner, Toya Krummenacher, Fleur Weibel, Michela Seggiani, Edibe Gölgeli, Mahir Kabaci\",\n              \"weight\": null,\n              \"dok_laufnr\": 394987\n            },\n            {\n              \"id\": \"ges:21.5514\",\n              \"name\": \"Anzug Barbara Heer und Konsorten betreffend Anti-Diskriminierungs-massnahmen zum Thema Betteln, Schreiben des RR\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://grosserrat.bs.ch/?dnr=21.5514.01#search=%22Barbara%20Heer%2C%20Pascal%20Pfister%2C%20Tonja%22\",\n              \"citation_label\": \"GR 21.5514.01 Text Anzug · Anzug Barbara Heer und Konsorten betreffend Anti-Diskriminierungsmassnahmen zum Thema Betteln, Schreiben des RR\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=21.5514\",\n              \"role\": \"exakt\",\n              \"from\": \"2021-09-08\",\n              \"to\": null,\n              \"source\": \"signatures\",\n              \"quote\": \"Barbara Heer, Pascal Pfister, Tonja Zürcher, Lisa Mathys, Melanie Nussbaumer, Edibe Gölgeli, Nicole Amacher, Heidi Mück, Stefan Wittlin, Beatrice Messerli, Eric Weber, Fleur Weibel, Lea Wirz, Danielle Kaufmann, Sandra Bothe\",\n              \"weight\": null,\n              \"dok_laufnr\": 394988\n            },\n            {\n              \"id\": \"ges:21.5425\",\n              \"name\": \"Anzug Edibe Gölgeli und Konsorten betreffend bessere Durchmischung der Schulklassen für mehr Chancengerechtigkeit, Schreiben des RR\",\n              \"type\": \"geschaeft\",\n              \"url\": \"https://grosserrat.bs.ch/?dnr=21.5425.01#search=%22Edibe%20G%C3%B6lgeli%2C%20Michela%20Seggiani%2C%20Marianne%22\",\n              \"citation_label\": \"GR 21.5425.01 Text Anzug · Anzug Edibe Gölgeli und Konsorten betreffend bessere Durchmischung der Schulklassen für mehr Chancengerechtigkeit\",\n              \"entity_url\": \"https://grosserrat.bs.ch/?gnr=21.5425\",\n              \"role\": \"exakt\",\n              \"from\": \"2021-06-02\",\n              \"to\": null,\n              \"source\": \"signatures\",\n              \"quote\": \"Edibe Gölgeli, Michela Seggiani, Marianne Hazenkamp-von Arx, Eric Weber, Jessica Brandenburger, Claudia Miozzari, Johannes Sieber, Franziska Roth, Beatrice Messerli, Oliver Bolliger, Semseddin Yilmaz, Lea Wirz, René Brigger, Christoph Hochuli, Seyit Erdogan, Nicole Amacher, Alexandra Dill, Mehmet Sigirici, Fleur Weibel, Mahir Kabakci, Patrizia Bernasconi\",\n              \"weight\": null,\n              \"dok_laufnr\": 394458\n            }\n          ]\n        }\n      ]\n    }\n  ],\n  \"missing\": []\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "entities": [
+        {
+          "entity": {
+            "id": "person:15003908",
+            "type": "person",
+            "name": "Weber, Eric",
+            "url": "https://grosserrat.bs.ch/mitglieder/15003908",
+            "citation_label": "GR · Weber, Eric",
+            "attrs": {
+              "partei": "VA",
+              "wahlkreis": "Kleinbasel",
+              "beruf": "Grossrat / Wahlbeobachter Belarus",
+              "gr_beginn": "2025-02-01",
+              "gr_ende": "",
+              "ist_aktuell": "Ja",
+              "amtszeiten": [
+                {
+                  "beginn": "2013-02-01",
+                  "ende": "2017-01-01"
+                },
+                {
+                  "beginn": "2021-02-01",
+                  "ende": "2025-01-01"
+                },
+                {
+                  "beginn": "2025-02-01",
+                  "ende": ""
+                }
+              ]
+            }
+          },
+          "relations": [
+            {
+              "predicate": "BELONGS_TO_PARTY",
+              "direction": "out",
+              "total": 3,
+              "offset": 0,
+              "edges": [
+                {
+                  "id": "partei:VA",
+                  "name": "VA",
+                  "type": "partei",
+                  "url": "https://data.bs.ch/explore/dataset/100307/table/?q=uni_nr%3A%2215003908%22",
+                  "citation_label": "data.bs.ch 100307 · Ratsmitgliedschaften",
+                  "entity_url": "https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/fraktionslos",
+                  "role": null,
+                  "from": "2025-02-01",
+                  "to": "",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "partei:VA",
+                  "name": "VA",
+                  "type": "partei",
+                  "url": "https://data.bs.ch/explore/dataset/100307/table/?q=uni_nr%3A%2215003908%22",
+                  "citation_label": "data.bs.ch 100307 · Ratsmitgliedschaften",
+                  "entity_url": "https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/fraktionslos",
+                  "role": null,
+                  "from": "2021-02-01",
+                  "to": "2025-01-01",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "partei:VA",
+                  "name": "VA",
+                  "type": "partei",
+                  "url": "https://data.bs.ch/explore/dataset/100307/table/?q=uni_nr%3A%2215003908%22",
+                  "citation_label": "data.bs.ch 100307 · Ratsmitgliedschaften",
+                  "entity_url": "https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/fraktionslos",
+                  "role": null,
+                  "from": "2013-02-01",
+                  "to": "2017-01-01",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                }
+              ]
+            },
+            {
+              "predicate": "HAS_INTEREST",
+              "direction": "out",
+              "total": 1,
+              "offset": 0,
+              "edges": [
+                {
+                  "id": "org:wahlbeobachter_belarus",
+                  "name": "Wahlbeobachter Belarus",
+                  "type": "organisation",
+                  "url": "https://data.bs.ch/explore/dataset/100309/table/?q=uni_nr%3A%2215003908%22",
+                  "citation_label": "data.bs.ch 100309 · Interessensbindungen",
+                  "entity_url": null,
+                  "role": null,
+                  "from": null,
+                  "to": null,
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                }
+              ]
+            },
+            {
+              "predicate": "MEMBER_OF",
+              "direction": "out",
+              "total": 3,
+              "offset": 0,
+              "edges": [
+                {
+                  "id": "gremium:3",
+                  "name": "Grosser Rat",
+                  "type": "gremium",
+                  "url": "https://data.bs.ch/explore/dataset/100308/table/?q=uni_nr_adr%3A%2215003908%22+AND+uni_nr_gre%3A%223%22",
+                  "citation_label": "data.bs.ch 100308 · Mitgliedschaften in Gremien",
+                  "entity_url": "https://grosserrat.bs.ch/mitglieder",
+                  "role": null,
+                  "from": "2025-02-01",
+                  "to": "",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "gremium:3",
+                  "name": "Grosser Rat",
+                  "type": "gremium",
+                  "url": "https://data.bs.ch/explore/dataset/100308/table/?q=uni_nr_adr%3A%2215003908%22+AND+uni_nr_gre%3A%223%22",
+                  "citation_label": "data.bs.ch 100308 · Mitgliedschaften in Gremien",
+                  "entity_url": "https://grosserrat.bs.ch/mitglieder",
+                  "role": null,
+                  "from": "2021-02-01",
+                  "to": "2025-01-01",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "gremium:3",
+                  "name": "Grosser Rat",
+                  "type": "gremium",
+                  "url": "https://data.bs.ch/explore/dataset/100308/table/?q=uni_nr_adr%3A%2215003908%22+AND+uni_nr_gre%3A%223%22",
+                  "citation_label": "data.bs.ch 100308 · Mitgliedschaften in Gremien",
+                  "entity_url": "https://grosserrat.bs.ch/mitglieder",
+                  "role": null,
+                  "from": "2013-02-01",
+                  "to": "2017-01-01",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                }
+              ]
+            },
+            {
+              "predicate": "VOTED",
+              "direction": "out",
+              "total": 557,
+              "offset": 0,
+              "edges": [
+                {
+                  "id": "ges:23.9050",
+                  "name": "Mitteilungen und Genehmigung der Tagesordnung",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2223.9050%22+AND+gr_uni_nr%3A%2215003908%22",
+                  "citation_label": "data.bs.ch 100186 · Abstimmungsergebnisse",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=23.9050",
+                  "role": "N",
+                  "from": "2023-09-13",
+                  "to": "2026-05-06",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": 23.0,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "ges:23.9050",
+                  "name": "Mitteilungen und Genehmigung der Tagesordnung",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2223.9050%22+AND+gr_uni_nr%3A%2215003908%22",
+                  "citation_label": "data.bs.ch 100186 · Abstimmungsergebnisse",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=23.9050",
+                  "role": "J",
+                  "from": "2023-10-18",
+                  "to": "2026-09-09",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": 16.0,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "ges:25.0674",
+                  "name": "Bericht des Ratsbüros: Lohnmassnahmen zur Steigerung der Arbeitgeberattraktivität sowie Ablösung der befristeten Arbeitsmarktzulage für Mitarbeitende der Kantonspolizei",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2225.0674%22+AND+gr_uni_nr%3A%2215003908%22",
+                  "citation_label": "data.bs.ch 100186 · Abstimmungsergebnisse",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=25.0674",
+                  "role": "N",
+                  "from": "2026-04-22",
+                  "to": "2026-05-20",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": 13.0,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "ges:23.5583",
+                  "name": "Budget des Kantons Basel-Stadt für das Jahr 2024 sowie Budget 2024 der fünf staatlichen Museen, Bericht der Finanzkommission sowie Mitbericht der Bildungs- und Kulturkommission sowie drei Vorgezogene Budgetpostulate, Schreiben des RR Terminierung auf Donnerstag, 14. Dezember 2023, 09.00 Uhr",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2223.5583%22+AND+gr_uni_nr%3A%2215003908%22",
+                  "citation_label": "data.bs.ch 100186 · Abstimmungsergebnisse",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=23.5583",
+                  "role": "J",
+                  "from": "2023-12-14",
+                  "to": "2023-12-14",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": 11.0,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "ges:24.0790",
+                  "name": "Wahrung der Standortattraktivität - Das Basler Standortpaket; Teilrevisionen Standortförderungsgesetz (StaföG) und Gesetz über die direkten Steuern (StG) und Bericht zu vier Anzügen, Bericht der WAK",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100186/table/?q=signatur_ges%3A%2224.0790%22+AND+gr_uni_nr%3A%2215003908%22",
+                  "citation_label": "data.bs.ch 100186 · Abstimmungsergebnisse",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=24.0790",
+                  "role": "N",
+                  "from": "2025-02-05",
+                  "to": "2025-02-05",
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": 10.0,
+                  "dok_laufnr": null
+                }
+              ]
+            },
+            {
+              "predicate": "AUTHORED_BY",
+              "direction": "in",
+              "total": 1394,
+              "offset": 0,
+              "edges": [
+                {
+                  "id": "ges:26.5383",
+                  "name": "Interpellation Nr. 101 Eric Weber betreffend Reise vom Regierungspräsidenten in die USA",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5383%22",
+                  "citation_label": "data.bs.ch 100311 · Geschäfte",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=26.5383",
+                  "role": "Urheber",
+                  "from": "2026-10-14",
+                  "to": null,
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "ges:26.5386",
+                  "name": "Schriftliche Anfrage Eric Weber betreffend wenn Flugzeuge zu tief über Basel fliegen und in den Roche Turm krachen könnten",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5386%22",
+                  "citation_label": "data.bs.ch 100311 · Geschäfte",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=26.5386",
+                  "role": "Urheber",
+                  "from": "2026-10-14",
+                  "to": null,
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "ges:26.5387",
+                  "name": "Schriftliche Anfrage Eric Weber betreffend wie weiter mit dem Badischen Bahnhof",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5387%22",
+                  "citation_label": "data.bs.ch 100311 · Geschäfte",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=26.5387",
+                  "role": "Urheber",
+                  "from": "2026-10-14",
+                  "to": null,
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "ges:26.5389",
+                  "name": "Schriftliche Anfrage Eric Weber betreffend Telebasel",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5389%22",
+                  "citation_label": "data.bs.ch 100311 · Geschäfte",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=26.5389",
+                  "role": "Urheber",
+                  "from": "2026-10-14",
+                  "to": null,
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                },
+                {
+                  "id": "ges:26.5390",
+                  "name": "Schriftliche Anfrage Eric Weber betreffend Gebäude vom Kanton BS",
+                  "type": "geschaeft",
+                  "url": "https://data.bs.ch/explore/dataset/100311/table/?q=signatur_ges%3A%2226.5390%22",
+                  "citation_label": "data.bs.ch 100311 · Geschäfte",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=26.5390",
+                  "role": "Urheber",
+                  "from": "2026-10-14",
+                  "to": null,
+                  "source": "ogd",
+                  "quote": null,
+                  "weight": null,
+                  "dok_laufnr": null
+                }
+              ]
+            },
+            {
+              "predicate": "CO_SIGNED_BY",
+              "direction": "in",
+              "total": 12,
+              "offset": 0,
+              "edges": [
+                {
+                  "id": "ges:21.5585",
+                  "name": "Joël Thüring und Konsorten betreffend «Gemeinsam statt einsam - Cluster-Wohnungen für Basel»",
+                  "type": "geschaeft",
+                  "url": "https://grosserrat.bs.ch/?dnr=21.5585.01#search=%22Jo%C3%ABl%20Th%C3%BCring%2C%20Laurin%20Hoppler%2C%20Marianne%22",
+                  "citation_label": "GR 21.5585.01 Text Anzug · Anzug Joël Thüring und Konsorten betreffend «Gemeinsam statt einsam - Cluster-Wohnungen für Basel»",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=21.5585",
+                  "role": "exakt",
+                  "from": "2021-10-20",
+                  "to": null,
+                  "source": "signatures",
+                  "quote": "Joël Thüring, Laurin Hoppler, Marianne Hazenkamp-von Arx, Eric Weber, Michael Hug, Claudia Baumgartner, Sandra Bothe, Johannes Sieber, Catherine Alioth, Brigitte Gysin, Jenny Schweizer, Christoph Hochuli, Toya Krummenacher, Beatrice Messerli, Daniela Stumpf, Balz Herter",
+                  "weight": null,
+                  "dok_laufnr": 395210
+                },
+                {
+                  "id": "ges:21.5645",
+                  "name": "Joël Thüring und Konsorten betreffend neues Massnahmenpaket Sauberkeit für ein sauberes Basel - die Zweite",
+                  "type": "geschaeft",
+                  "url": "https://grosserrat.bs.ch/?dnr=21.5645.01#search=%22Jo%C3%ABl%20Th%C3%BCring%2C%20Alex%20Ebi%2C%20Beat%22",
+                  "citation_label": "GR 21.5645.01 Text Motion · Motion Joël Thüring und Konsorten betreffend neues Massnahmenpaket Sauberkeit für ein sauberes Basel - die Zweite",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=21.5645",
+                  "role": "exakt",
+                  "from": "2021-10-20",
+                  "to": null,
+                  "source": "signatures",
+                  "quote": "Joël Thüring, Alex Ebi, Beat K. Schaller, Lukas Faesch, Sandra Bothe, Jenny Schweizer, Roger Stalder, Andrea Elisabeth Knellwolf, Eric Weber, Raffaela Hanauer, Felix Wehrli, Thomas Müry, Balz Herter, Michael Hug, François Bocherens, Niggi Daniel Rechsteiner, Christoph Hochuli, Catherine Alioth, Toya Krummenacher, Raoul I. Furlano, Lydia Isler-Christ, Beatrice Isler, Lorenz Amiet, Annina von Falkenstein,",
+                  "weight": null,
+                  "dok_laufnr": 395406
+                },
+                {
+                  "id": "ges:21.5513",
+                  "name": "Soziales Wohnen Basel-Stadt zum Pilotprojekt Koordinationsstelle prekäre Wohnverhältnisse, Pilotprojekt Housing First, Anzug Georg Mattmüller und Konsorten betreffend soziale Wohnberatung/Wohnhilfe, Anzug Jürg Meyer und Konsorten betreffend Bereitstellung von Wohnungen für Menschen mit besonderen Schwierigkeiten auf dem Wohnungsmarkt, Motion Oliver Bolliger und Konsorten betreffend ein Stadthotel gegen die Obdachlosigkeit, Anzug Tonja Zürcher und Konsorten betreffend Überprüfung und Erweiterung der Angebote für Obdachlose in der Stadt unabhängig von Anmeldekanton und Aufenthaltsstatus, Bericht der GSK",
+                  "type": "geschaeft",
+                  "url": "https://grosserrat.bs.ch/?dnr=21.5513.01#search=%22Tonja%20Z%C3%BCrcher%2C%20Barbara%20Heer%2C%20Oliver%22",
+                  "citation_label": "GR 21.5513.01 Text Anzug · Anzug Tonja Zürcher und Konsorten betreffend Überprüfung und Erweiterung der Angebote für Obdachlose in der Stadt unabhängig von Anmeldekanton und Aufenthaltsstatus",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=21.5513",
+                  "role": "exakt",
+                  "from": "2021-09-08",
+                  "to": null,
+                  "source": "signatures",
+                  "quote": "Tonja Zürcher, Barbara Heer, Oliver Bolliger, Beatrice Messerli, Heidi Mück, Lea Wirz, Oliver Thommen, Sasha Mazzotti, Melanie Nussbaumer, Eric Weber, Danielle Kaufmann, Beda Baumgartner, Toya Krummenacher, Fleur Weibel, Michela Seggiani, Edibe Gölgeli, Mahir Kabaci",
+                  "weight": null,
+                  "dok_laufnr": 394987
+                },
+                {
+                  "id": "ges:21.5514",
+                  "name": "Anzug Barbara Heer und Konsorten betreffend Anti-Diskriminierungs-massnahmen zum Thema Betteln, Schreiben des RR",
+                  "type": "geschaeft",
+                  "url": "https://grosserrat.bs.ch/?dnr=21.5514.01#search=%22Barbara%20Heer%2C%20Pascal%20Pfister%2C%20Tonja%22",
+                  "citation_label": "GR 21.5514.01 Text Anzug · Anzug Barbara Heer und Konsorten betreffend Anti-Diskriminierungsmassnahmen zum Thema Betteln, Schreiben des RR",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=21.5514",
+                  "role": "exakt",
+                  "from": "2021-09-08",
+                  "to": null,
+                  "source": "signatures",
+                  "quote": "Barbara Heer, Pascal Pfister, Tonja Zürcher, Lisa Mathys, Melanie Nussbaumer, Edibe Gölgeli, Nicole Amacher, Heidi Mück, Stefan Wittlin, Beatrice Messerli, Eric Weber, Fleur Weibel, Lea Wirz, Danielle Kaufmann, Sandra Bothe",
+                  "weight": null,
+                  "dok_laufnr": 394988
+                },
+                {
+                  "id": "ges:21.5425",
+                  "name": "Anzug Edibe Gölgeli und Konsorten betreffend bessere Durchmischung der Schulklassen für mehr Chancengerechtigkeit, Schreiben des RR",
+                  "type": "geschaeft",
+                  "url": "https://grosserrat.bs.ch/?dnr=21.5425.01#search=%22Edibe%20G%C3%B6lgeli%2C%20Michela%20Seggiani%2C%20Marianne%22",
+                  "citation_label": "GR 21.5425.01 Text Anzug · Anzug Edibe Gölgeli und Konsorten betreffend bessere Durchmischung der Schulklassen für mehr Chancengerechtigkeit",
+                  "entity_url": "https://grosserrat.bs.ch/?gnr=21.5425",
+                  "role": "exakt",
+                  "from": "2021-06-02",
+                  "to": null,
+                  "source": "signatures",
+                  "quote": "Edibe Gölgeli, Michela Seggiani, Marianne Hazenkamp-von Arx, Eric Weber, Jessica Brandenburger, Claudia Miozzari, Johannes Sieber, Franziska Roth, Beatrice Messerli, Oliver Bolliger, Semseddin Yilmaz, Lea Wirz, René Brigger, Christoph Hochuli, Seyit Erdogan, Nicole Amacher, Alexandra Dill, Mehmet Sigirici, Fleur Weibel, Mahir Kabakci, Patrizia Bernasconi",
+                  "weight": null,
+                  "dok_laufnr": 394458
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "missing": []
+    }
+  }
+}

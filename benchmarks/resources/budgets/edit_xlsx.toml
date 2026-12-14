@@ -1,0 +1,7 @@
+[budget]
+p95_ms = 23000
+worst_p95_ms = 60000
+peak_rss_mb = 700
+loop_lag_ms = 200
+required_limits = ["max_input_chars", "concurrency", "timeout_s"]
+linearity = true

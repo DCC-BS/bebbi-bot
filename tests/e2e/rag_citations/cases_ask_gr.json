@@ -1,0 +1,30 @@
+[
+  {
+    "id": "q-g1",
+    "question": "Welche Grossratsgeschäfte sind für mich wichtig? Ich arbeite im Amt für Umwelt und Energie."
+  },
+  {
+    "id": "q-g2",
+    "question": "Nenne mir die wichtigsten Vorstösse zur Fernwärme."
+  },
+  {
+    "id": "q-g3",
+    "question": "Fasse mir die Debatten im Grossen Rat zum Wohnschutz zusammen."
+  },
+  {
+    "id": "q-g4",
+    "question": "Gib mir einen Überblick über die Velopolitik im Grossen Rat für meine Chefin."
+  },
+  {
+    "id": "n-g1",
+    "question": "Was ist der aktuelle Stand des Geschäfts 24.5415 im Grossen Rat?"
+  },
+  {
+    "id": "n-g2",
+    "question": "Liste alle Vorstösse zur Fernwärme aus dem Jahr 2024 mit Nummer, Titel und Stand."
+  },
+  {
+    "id": "n-g3",
+    "question": "Fasse die Interpellation 23.5557 in drei Sätzen zusammen: worum geht es und was hat der Regierungsrat geantwortet?"
+  }
+]

@@ -1,0 +1,1571 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"as_of\": null,\n  \"total\": 100,\n  \"members\": [\n    {\n      \"node_id\": \"person:15004028\",\n      \"name\": \"Albietz, Daniel\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004028\",\n      \"citation_label\": \"GR · Albietz, Daniel\",\n      \"partei\": \"Mitte\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003964\",\n      \"name\": \"Alioth, Catherine\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003964\",\n      \"citation_label\": \"GR · Alioth, Catherine\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003986\",\n      \"name\": \"Amacher, Nicole\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003986\",\n      \"citation_label\": \"GR · Amacher, Nicole\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2018-01-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003993\",\n      \"name\": \"Amiet, Lorenz\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003993\",\n      \"citation_label\": \"GR · Amiet, Lorenz\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2019-01-08\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004053\",\n      \"name\": \"Balmer, Ivo\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004053\",\n      \"citation_label\": \"GR · Balmer, Ivo\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-09-08\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004089\",\n      \"name\": \"Barth, Johannes\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004089\",\n      \"citation_label\": \"GR · Barth, Johannes\",\n      \"partei\": \"FDP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Freisinnig-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004058\",\n      \"name\": \"Bartha, Béla\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004058\",\n      \"citation_label\": \"GR · Bartha, Béla\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2022-05-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003965\",\n      \"name\": \"Battaglia, Olivier\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003965\",\n      \"citation_label\": \"GR · Battaglia, Olivier\",\n      \"partei\": \"AB\",\n      \"wahlkreis\": \"Bettingen\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003987\",\n      \"name\": \"Baumgartner, Beda\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003987\",\n      \"citation_label\": \"GR · Baumgartner, Beda\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2018-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004027\",\n      \"name\": \"Baumgartner, Claudia\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004027\",\n      \"citation_label\": \"GR · Baumgartner, Claudia\",\n      \"partei\": \"GLP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Grünliberale Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004091\",\n      \"name\": \"Baumgartner, Julia\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004091\",\n      \"citation_label\": \"GR · Baumgartner, Julia\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004082\",\n      \"name\": \"Bay, Hanna\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004082\",\n      \"citation_label\": \"GR · Bay, Hanna\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2023-12-09\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:1648\",\n      \"name\": \"Bernasconi, Patrizia\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/1648\",\n      \"citation_label\": \"GR · Bernasconi, Patrizia\",\n      \"partei\": \"BastA!\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Basels starke Alternative!\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2003-02-01\",\n          \"ende\": \"2016-06-01\"\n        },\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004051\",\n      \"name\": \"Bessenich, Salome\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004051\",\n      \"citation_label\": \"GR · Bessenich, Salome\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-05-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004088\",\n      \"name\": \"Block, Laetitia\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004088\",\n      \"citation_label\": \"GR · Block, Laetitia\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003982\",\n      \"name\": \"Bolliger, Oliver\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003982\",\n      \"citation_label\": \"GR · Bolliger, Oliver\",\n      \"partei\": \"BastA!\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Basels starke Alternative!\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-10-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004080\",\n      \"name\": \"Bolz, Leoni\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004080\",\n      \"citation_label\": \"GR · Bolz, Leoni\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2023-05-30\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004016\",\n      \"name\": \"Bothe-Wenk, Sandra\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004016\",\n      \"citation_label\": \"GR · Bothe-Wenk, Sandra\",\n      \"partei\": \"GLP\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Grünliberale Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2020-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004014\",\n      \"name\": \"Brandenburger, Jessica\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004014\",\n      \"citation_label\": \"GR · Brandenburger, Jessica\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2019-12-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004042\",\n      \"name\": \"Christ, Tobias\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004042\",\n      \"citation_label\": \"GR · Christ, Tobias\",\n      \"partei\": \"GLP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Grünliberale Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003949\",\n      \"name\": \"Cuénod, Tim\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003949\",\n      \"citation_label\": \"GR · Cuénod, Tim\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2016-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004054\",\n      \"name\": \"Eberhard, Melanie\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004054\",\n      \"citation_label\": \"GR · Eberhard, Melanie\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-09-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004018\",\n      \"name\": \"Ebi, Alex\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004018\",\n      \"citation_label\": \"GR · Ebi, Alex\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2020-02-04\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003903\",\n      \"name\": \"Erdogan, Seyit\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003903\",\n      \"citation_label\": \"GR · Erdogan, Seyit\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2013-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004085\",\n      \"name\": \"Esposito, Zaira\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004085\",\n      \"citation_label\": \"GR · Esposito, Zaira\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2024-05-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004029\",\n      \"name\": \"Faesch, Lukas\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004029\",\n      \"citation_label\": \"GR · Faesch, Lukas\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004064\",\n      \"name\": \"Feurer, Anouk\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004064\",\n      \"citation_label\": \"GR · Feurer, Anouk\",\n      \"partei\": \"jgb\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2022-10-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004078\",\n      \"name\": \"Fischer, Patrick\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004078\",\n      \"citation_label\": \"GR · Fischer, Patrick\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2023-04-29\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003958\",\n      \"name\": \"Friedl, Harald\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003958\",\n      \"citation_label\": \"GR · Friedl, Harald\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2016-06-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:3342\",\n      \"name\": \"Gallacchi, Remo\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/3342\",\n      \"citation_label\": \"GR · Gallacchi, Remo\",\n      \"partei\": \"Mitte\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2008-02-01\",\n          \"ende\": \"2020-02-01\"\n        },\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:1601\",\n      \"name\": \"Gerber, Brigitta\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/1601\",\n      \"citation_label\": \"GR · Gerber, Brigitta\",\n      \"partei\": \"BastA!\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Basels starke Alternative!\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2002-10-01\",\n          \"ende\": \"2017-02-01\"\n        },\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004092\",\n      \"name\": \"Gmür, Daniel\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004092\",\n      \"citation_label\": \"GR · Gmür, Daniel\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004059\",\n      \"name\": \"Goepfert, Nicola\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004059\",\n      \"citation_label\": \"GR · Goepfert, Nicola\",\n      \"partei\": \"BastA!\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Basels starke Alternative!\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2022-06-15\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004093\",\n      \"name\": \"Graber, Michael\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004093\",\n      \"citation_label\": \"GR · Graber, Michael\",\n      \"partei\": \"EVP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004030\",\n      \"name\": \"Gysin, Brigitte\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004030\",\n      \"citation_label\": \"GR · Gysin, Brigitte\",\n      \"partei\": \"EVP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003944\",\n      \"name\": \"Gölgeli, Edibe\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003944\",\n      \"citation_label\": \"GR · Gölgeli, Edibe\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2015-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003966\",\n      \"name\": \"Hablützel-Bürki, Gianna\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003966\",\n      \"citation_label\": \"GR · Hablützel-Bürki, Gianna\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:1780\",\n      \"name\": \"Haller, Christophe\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/1780\",\n      \"citation_label\": \"GR · Haller, Christophe\",\n      \"partei\": \"FDP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Freisinnig-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2005-02-02\",\n          \"ende\": \"2021-02-01\"\n        },\n        {\n          \"beginn\": \"2026-03-11\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004019\",\n      \"name\": \"Hanauer, Raffaela\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004019\",\n      \"citation_label\": \"GR · Hanauer, Raffaela\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2020-03-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003989\",\n      \"name\": \"Heer, Barbara\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003989\",\n      \"citation_label\": \"GR · Heer, Barbara\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2018-03-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:3817\",\n      \"name\": \"Herter, Balz\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/3817\",\n      \"citation_label\": \"GR · Herter, Balz\",\n      \"partei\": \"Mitte\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2009-04-01\",\n          \"ende\": \"2011-11-01\"\n        },\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003968\",\n      \"name\": \"Hettich, Daniel\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003968\",\n      \"citation_label\": \"GR · Hettich, Daniel\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004047\",\n      \"name\": \"Hochuli, Christoph\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004047\",\n      \"citation_label\": \"GR · Hochuli, Christoph\",\n      \"partei\": \"EVP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004031\",\n      \"name\": \"Hoppler, Laurin\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004031\",\n      \"citation_label\": \"GR · Hoppler, Laurin\",\n      \"partei\": \"jgb\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004104\",\n      \"name\": \"Hug, Lukas\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004104\",\n      \"citation_label\": \"GR · Hug, Lukas\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2026-06-22\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004026\",\n      \"name\": \"Hug, Michael\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004026\",\n      \"citation_label\": \"GR · Hug, Michael\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2020-07-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004105\",\n      \"name\": \"Hui, Hannes\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004105\",\n      \"citation_label\": \"GR · Hui, Hannes\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2026-09-05\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004056\",\n      \"name\": \"Ineichen, Anina\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004056\",\n      \"citation_label\": \"GR · Ineichen, Anina\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-10-20\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004070\",\n      \"name\": \"Iselin, Adrian\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004070\",\n      \"citation_label\": \"GR · Iselin, Adrian\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2023-02-14\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004022\",\n      \"name\": \"Isler-Christ, Lydia\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004022\",\n      \"citation_label\": \"GR · Isler-Christ, Lydia\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2020-04-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003893\",\n      \"name\": \"Jenny, David\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003893\",\n      \"citation_label\": \"GR · Jenny, David\",\n      \"partei\": \"FDP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Freisinnig-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2013-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004032\",\n      \"name\": \"Kabakci, Mahir\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004032\",\n      \"citation_label\": \"GR · Kabakci, Mahir\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004057\",\n      \"name\": \"Karger, Philip\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004057\",\n      \"citation_label\": \"GR · Karger, Philip\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2022-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:1746\",\n      \"name\": \"Keller, Christine\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/1746\",\n      \"citation_label\": \"GR · Keller, Christine\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2001-02-07\",\n          \"ende\": \"2013-02-01\"\n        },\n        {\n          \"beginn\": \"2023-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004106\",\n      \"name\": \"Kieser, Armin Cem\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004106\",\n      \"citation_label\": \"GR · Kieser, Armin Cem\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2026-09-09\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004045\",\n      \"name\": \"Kühne, Brigitte\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004045\",\n      \"citation_label\": \"GR · Kühne, Brigitte\",\n      \"partei\": \"GLP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Grünliberale Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004048\",\n      \"name\": \"Leonhardt, Franz-Xaver\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004048\",\n      \"citation_label\": \"GR · Leonhardt, Franz-Xaver\",\n      \"partei\": \"Mitte\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004102\",\n      \"name\": \"Leschhorn Strebel, Martin\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004102\",\n      \"citation_label\": \"GR · Leschhorn Strebel, Martin\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2026-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004060\",\n      \"name\": \"Lötscher-Steiger, Bruno\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004060\",\n      \"citation_label\": \"GR · Lötscher-Steiger, Bruno\",\n      \"partei\": \"Mitte\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2022-07-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004087\",\n      \"name\": \"Mahmoud, Ismail\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004087\",\n      \"citation_label\": \"GR · Mahmoud, Ismail\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003985\",\n      \"name\": \"Mathys, Lisa\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003985\",\n      \"citation_label\": \"GR · Mathys, Lisa\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2018-01-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003971\",\n      \"name\": \"Mazzotti, Sasha\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003971\",\n      \"citation_label\": \"GR · Mazzotti, Sasha\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003972\",\n      \"name\": \"Messerli, Pascal\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003972\",\n      \"citation_label\": \"GR · Messerli, Pascal\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004099\",\n      \"name\": \"Meyer, Helena\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004099\",\n      \"citation_label\": \"GR · Meyer, Helena\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2025-12-18\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003973\",\n      \"name\": \"Miozzari, Claudio\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003973\",\n      \"citation_label\": \"GR · Miozzari, Claudio\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003950\",\n      \"name\": \"Moesch, Christian C.\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003950\",\n      \"citation_label\": \"GR · Moesch, Christian C.\",\n      \"partei\": \"FDP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Freisinnig-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2016-02-01\",\n          \"ende\": \"2021-02-01\"\n        },\n        {\n          \"beginn\": \"2023-04-19\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:1653\",\n      \"name\": \"Mück, Heidi\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/1653\",\n      \"citation_label\": \"GR · Mück, Heidi\",\n      \"partei\": \"BastA!\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Basels starke Alternative!\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2004-07-01\",\n          \"ende\": \"2016-06-01\"\n        },\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004081\",\n      \"name\": \"Nigon, Gabriel\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004081\",\n      \"citation_label\": \"GR · Nigon, Gabriel\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2023-07-01\",\n          \"ende\": \"2025-02-01\"\n        },\n        {\n          \"beginn\": \"2025-02-25\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004033\",\n      \"name\": \"Nussbaumer, Melanie\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004033\",\n      \"citation_label\": \"GR · Nussbaumer, Melanie\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:3733\",\n      \"name\": \"Pekerman, Bülent\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/3733\",\n      \"citation_label\": \"GR · Pekerman, Bülent\",\n      \"partei\": \"GLP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Grünliberale Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2009-02-01\",\n          \"ende\": \"2013-02-01\"\n        },\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004011\",\n      \"name\": \"Perret, Jean-Luc\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004011\",\n      \"citation_label\": \"GR · Perret, Jean-Luc\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2019-09-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004044\",\n      \"name\": \"Rechsteiner, Niggi Daniel\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004044\",\n      \"citation_label\": \"GR · Rechsteiner, Niggi Daniel\",\n      \"partei\": \"GLP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Grünliberale Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004108\",\n      \"name\": \"Schai, Flavia\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004108\",\n      \"citation_label\": \"GR · Schai, Flavia\",\n      \"partei\": \"Mitte\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2026-09-09\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004101\",\n      \"name\": \"Schai, Marina\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004101\",\n      \"citation_label\": \"GR · Schai, Marina\",\n      \"partei\": \"Mitte\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2026-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003974\",\n      \"name\": \"Schaller, Beat K.\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003974\",\n      \"citation_label\": \"GR · Schaller, Beat K.\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004036\",\n      \"name\": \"Schweizer, Jenny\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004036\",\n      \"citation_label\": \"GR · Schweizer, Jenny\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004086\",\n      \"name\": \"Schweizer, Silvia\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004086\",\n      \"citation_label\": \"GR · Schweizer, Silvia\",\n      \"partei\": \"FDP\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Freisinnig-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2024-07-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004090\",\n      \"name\": \"Schäfer, Maria Ioana\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004090\",\n      \"citation_label\": \"GR · Schäfer, Maria Ioana\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004000\",\n      \"name\": \"Seggiani, Michela\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004000\",\n      \"citation_label\": \"GR · Seggiani, Michela\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2019-06-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004067\",\n      \"name\": \"Seiler, Daniel\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004067\",\n      \"citation_label\": \"GR · Seiler, Daniel\",\n      \"partei\": \"FDP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Freisinnig-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2023-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004034\",\n      \"name\": \"Sieber, Johannes\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004034\",\n      \"citation_label\": \"GR · Sieber, Johannes\",\n      \"partei\": \"keine\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": null,\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003998\",\n      \"name\": \"Stalder, Roger\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003998\",\n      \"citation_label\": \"GR · Stalder, Roger\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2019-04-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004098\",\n      \"name\": \"Stier, Franziska\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004098\",\n      \"citation_label\": \"GR · Stier, Franziska\",\n      \"partei\": \"BastA!\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Basels starke Alternative!\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2025-09-10\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004038\",\n      \"name\": \"Strahm-Lavanchy, Nicole\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004038\",\n      \"citation_label\": \"GR · Strahm-Lavanchy, Nicole\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003942\",\n      \"name\": \"Stumpf Rutschmann, Daniela\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003942\",\n      \"citation_label\": \"GR · Stumpf Rutschmann, Daniela\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2014-10-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004035\",\n      \"name\": \"Suter, Stefan\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004035\",\n      \"citation_label\": \"GR · Suter, Stefan\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003996\",\n      \"name\": \"Thiriet, Jérôme\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003996\",\n      \"citation_label\": \"GR · Thiriet, Jérôme\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2019-02-13\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004020\",\n      \"name\": \"Thommen, Oliver\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004020\",\n      \"citation_label\": \"GR · Thommen, Oliver\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2020-03-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:1806\",\n      \"name\": \"Thüring, Joël\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/1806\",\n      \"citation_label\": \"GR · Thüring, Joël\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2005-02-02\",\n          \"ende\": \"2006-07-01\"\n        },\n        {\n          \"beginn\": \"2013-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004065\",\n      \"name\": \"Trevisan, Amina\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004065\",\n      \"citation_label\": \"GR · Trevisan, Amina\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2022-11-09\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003943\",\n      \"name\": \"Urgese, Luca\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003943\",\n      \"citation_label\": \"GR · Urgese, Luca\",\n      \"partei\": \"FDP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Freisinnig-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2014-10-21\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003994\",\n      \"name\": \"Vergeat, Jo\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003994\",\n      \"citation_label\": \"GR · Vergeat, Jo\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2019-02-13\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003908\",\n      \"name\": \"Weber, Eric\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003908\",\n      \"citation_label\": \"GR · Weber, Eric\",\n      \"partei\": \"VA\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": null,\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2013-02-01\",\n          \"ende\": \"2017-01-01\"\n        },\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"2025-01-01\"\n        },\n        {\n          \"beginn\": \"2025-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003979\",\n      \"name\": \"Wehrli, Felix\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003979\",\n      \"citation_label\": \"GR · Wehrli, Felix\",\n      \"partei\": \"SVP\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Schweizerische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2017-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004040\",\n      \"name\": \"Weibel, Fleur\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004040\",\n      \"citation_label\": \"GR · Weibel, Fleur\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Kleinbasel\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15003995\",\n      \"name\": \"Widmer-Huber, Thomas\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003995\",\n      \"citation_label\": \"GR · Widmer-Huber, Thomas\",\n      \"partei\": \"EVP\",\n      \"wahlkreis\": \"Riehen\",\n      \"fraktion\": \"Die Mitte / Evangelische Volkspartei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2019-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004041\",\n      \"name\": \"Wirz, Lea\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004041\",\n      \"citation_label\": \"GR · Wirz, Lea\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004010\",\n      \"name\": \"Wittlin, Stefan\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004010\",\n      \"citation_label\": \"GR · Wittlin, Stefan\",\n      \"partei\": \"SP\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"Sozialdemokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2019-09-01\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004107\",\n      \"name\": \"van Vulpen, Benjamin\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004107\",\n      \"citation_label\": \"GR · van Vulpen, Benjamin\",\n      \"partei\": \"Grüne\",\n      \"wahlkreis\": \"Grossbasel West\",\n      \"fraktion\": \"GRÜNE / junges grünes bündnis\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2026-09-09\",\n          \"ende\": \"\"\n        }\n      ]\n    },\n    {\n      \"node_id\": \"person:15004043\",\n      \"name\": \"von Falkenstein, Annina\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15004043\",\n      \"citation_label\": \"GR · von Falkenstein, Annina\",\n      \"partei\": \"LDP\",\n      \"wahlkreis\": \"Grossbasel Ost\",\n      \"fraktion\": \"Liberal-Demokratische Partei\",\n      \"amtszeiten\": [\n        {\n          \"beginn\": \"2021-02-01\",\n          \"ende\": \"\"\n        }\n      ]\n    }\n  ]\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "as_of": null,
+      "total": 100,
+      "members": [
+        {
+          "node_id": "person:15004028",
+          "name": "Albietz, Daniel",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004028",
+          "citation_label": "GR · Albietz, Daniel",
+          "partei": "Mitte",
+          "wahlkreis": "Riehen",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003964",
+          "name": "Alioth, Catherine",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003964",
+          "citation_label": "GR · Alioth, Catherine",
+          "partei": "LDP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003986",
+          "name": "Amacher, Nicole",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003986",
+          "citation_label": "GR · Amacher, Nicole",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2018-01-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003993",
+          "name": "Amiet, Lorenz",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003993",
+          "citation_label": "GR · Amiet, Lorenz",
+          "partei": "SVP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2019-01-08",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004053",
+          "name": "Balmer, Ivo",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004053",
+          "citation_label": "GR · Balmer, Ivo",
+          "partei": "SP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-09-08",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004089",
+          "name": "Barth, Johannes",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004089",
+          "citation_label": "GR · Barth, Johannes",
+          "partei": "FDP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Freisinnig-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004058",
+          "name": "Bartha, Béla",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004058",
+          "citation_label": "GR · Bartha, Béla",
+          "partei": "Grüne",
+          "wahlkreis": "Riehen",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2022-05-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003965",
+          "name": "Battaglia, Olivier",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003965",
+          "citation_label": "GR · Battaglia, Olivier",
+          "partei": "AB",
+          "wahlkreis": "Bettingen",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003987",
+          "name": "Baumgartner, Beda",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003987",
+          "citation_label": "GR · Baumgartner, Beda",
+          "partei": "SP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2018-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004027",
+          "name": "Baumgartner, Claudia",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004027",
+          "citation_label": "GR · Baumgartner, Claudia",
+          "partei": "GLP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Grünliberale Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004091",
+          "name": "Baumgartner, Julia",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004091",
+          "citation_label": "GR · Baumgartner, Julia",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004082",
+          "name": "Bay, Hanna",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004082",
+          "citation_label": "GR · Bay, Hanna",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2023-12-09",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:1648",
+          "name": "Bernasconi, Patrizia",
+          "url": "https://grosserrat.bs.ch/mitglieder/1648",
+          "citation_label": "GR · Bernasconi, Patrizia",
+          "partei": "BastA!",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Basels starke Alternative!",
+          "amtszeiten": [
+            {
+              "beginn": "2003-02-01",
+              "ende": "2016-06-01"
+            },
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004051",
+          "name": "Bessenich, Salome",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004051",
+          "citation_label": "GR · Bessenich, Salome",
+          "partei": "SP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-05-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004088",
+          "name": "Block, Laetitia",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004088",
+          "citation_label": "GR · Block, Laetitia",
+          "partei": "SVP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003982",
+          "name": "Bolliger, Oliver",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003982",
+          "citation_label": "GR · Bolliger, Oliver",
+          "partei": "BastA!",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Basels starke Alternative!",
+          "amtszeiten": [
+            {
+              "beginn": "2017-10-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004080",
+          "name": "Bolz, Leoni",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004080",
+          "citation_label": "GR · Bolz, Leoni",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2023-05-30",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004016",
+          "name": "Bothe-Wenk, Sandra",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004016",
+          "citation_label": "GR · Bothe-Wenk, Sandra",
+          "partei": "GLP",
+          "wahlkreis": "Riehen",
+          "fraktion": "Grünliberale Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2020-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004014",
+          "name": "Brandenburger, Jessica",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004014",
+          "citation_label": "GR · Brandenburger, Jessica",
+          "partei": "SP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2019-12-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004042",
+          "name": "Christ, Tobias",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004042",
+          "citation_label": "GR · Christ, Tobias",
+          "partei": "GLP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Grünliberale Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003949",
+          "name": "Cuénod, Tim",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003949",
+          "citation_label": "GR · Cuénod, Tim",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2016-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004054",
+          "name": "Eberhard, Melanie",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004054",
+          "citation_label": "GR · Eberhard, Melanie",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-09-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004018",
+          "name": "Ebi, Alex",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004018",
+          "citation_label": "GR · Ebi, Alex",
+          "partei": "LDP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2020-02-04",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003903",
+          "name": "Erdogan, Seyit",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003903",
+          "citation_label": "GR · Erdogan, Seyit",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2013-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004085",
+          "name": "Esposito, Zaira",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004085",
+          "citation_label": "GR · Esposito, Zaira",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2024-05-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004029",
+          "name": "Faesch, Lukas",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004029",
+          "citation_label": "GR · Faesch, Lukas",
+          "partei": "LDP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004064",
+          "name": "Feurer, Anouk",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004064",
+          "citation_label": "GR · Feurer, Anouk",
+          "partei": "jgb",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2022-10-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004078",
+          "name": "Fischer, Patrick",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004078",
+          "citation_label": "GR · Fischer, Patrick",
+          "partei": "SVP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2023-04-29",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003958",
+          "name": "Friedl, Harald",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003958",
+          "citation_label": "GR · Friedl, Harald",
+          "partei": "Grüne",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2016-06-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:3342",
+          "name": "Gallacchi, Remo",
+          "url": "https://grosserrat.bs.ch/mitglieder/3342",
+          "citation_label": "GR · Gallacchi, Remo",
+          "partei": "Mitte",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2008-02-01",
+              "ende": "2020-02-01"
+            },
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:1601",
+          "name": "Gerber, Brigitta",
+          "url": "https://grosserrat.bs.ch/mitglieder/1601",
+          "citation_label": "GR · Gerber, Brigitta",
+          "partei": "BastA!",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Basels starke Alternative!",
+          "amtszeiten": [
+            {
+              "beginn": "2002-10-01",
+              "ende": "2017-02-01"
+            },
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004092",
+          "name": "Gmür, Daniel",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004092",
+          "citation_label": "GR · Gmür, Daniel",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004059",
+          "name": "Goepfert, Nicola",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004059",
+          "citation_label": "GR · Goepfert, Nicola",
+          "partei": "BastA!",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Basels starke Alternative!",
+          "amtszeiten": [
+            {
+              "beginn": "2022-06-15",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004093",
+          "name": "Graber, Michael",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004093",
+          "citation_label": "GR · Graber, Michael",
+          "partei": "EVP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004030",
+          "name": "Gysin, Brigitte",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004030",
+          "citation_label": "GR · Gysin, Brigitte",
+          "partei": "EVP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003944",
+          "name": "Gölgeli, Edibe",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003944",
+          "citation_label": "GR · Gölgeli, Edibe",
+          "partei": "SP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2015-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003966",
+          "name": "Hablützel-Bürki, Gianna",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003966",
+          "citation_label": "GR · Hablützel-Bürki, Gianna",
+          "partei": "SVP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:1780",
+          "name": "Haller, Christophe",
+          "url": "https://grosserrat.bs.ch/mitglieder/1780",
+          "citation_label": "GR · Haller, Christophe",
+          "partei": "FDP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Freisinnig-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2005-02-02",
+              "ende": "2021-02-01"
+            },
+            {
+              "beginn": "2026-03-11",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004019",
+          "name": "Hanauer, Raffaela",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004019",
+          "citation_label": "GR · Hanauer, Raffaela",
+          "partei": "Grüne",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2020-03-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003989",
+          "name": "Heer, Barbara",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003989",
+          "citation_label": "GR · Heer, Barbara",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2018-03-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:3817",
+          "name": "Herter, Balz",
+          "url": "https://grosserrat.bs.ch/mitglieder/3817",
+          "citation_label": "GR · Herter, Balz",
+          "partei": "Mitte",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2009-04-01",
+              "ende": "2011-11-01"
+            },
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003968",
+          "name": "Hettich, Daniel",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003968",
+          "citation_label": "GR · Hettich, Daniel",
+          "partei": "LDP",
+          "wahlkreis": "Riehen",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004047",
+          "name": "Hochuli, Christoph",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004047",
+          "citation_label": "GR · Hochuli, Christoph",
+          "partei": "EVP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004031",
+          "name": "Hoppler, Laurin",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004031",
+          "citation_label": "GR · Hoppler, Laurin",
+          "partei": "jgb",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004104",
+          "name": "Hug, Lukas",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004104",
+          "citation_label": "GR · Hug, Lukas",
+          "partei": "LDP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2026-06-22",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004026",
+          "name": "Hug, Michael",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004026",
+          "citation_label": "GR · Hug, Michael",
+          "partei": "LDP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2020-07-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004105",
+          "name": "Hui, Hannes",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004105",
+          "citation_label": "GR · Hui, Hannes",
+          "partei": "SP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2026-09-05",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004056",
+          "name": "Ineichen, Anina",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004056",
+          "citation_label": "GR · Ineichen, Anina",
+          "partei": "Grüne",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2021-10-20",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004070",
+          "name": "Iselin, Adrian",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004070",
+          "citation_label": "GR · Iselin, Adrian",
+          "partei": "LDP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2023-02-14",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004022",
+          "name": "Isler-Christ, Lydia",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004022",
+          "citation_label": "GR · Isler-Christ, Lydia",
+          "partei": "LDP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2020-04-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003893",
+          "name": "Jenny, David",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003893",
+          "citation_label": "GR · Jenny, David",
+          "partei": "FDP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Freisinnig-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2013-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004032",
+          "name": "Kabakci, Mahir",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004032",
+          "citation_label": "GR · Kabakci, Mahir",
+          "partei": "SP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004057",
+          "name": "Karger, Philip",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004057",
+          "citation_label": "GR · Karger, Philip",
+          "partei": "LDP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2022-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:1746",
+          "name": "Keller, Christine",
+          "url": "https://grosserrat.bs.ch/mitglieder/1746",
+          "citation_label": "GR · Keller, Christine",
+          "partei": "SP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2001-02-07",
+              "ende": "2013-02-01"
+            },
+            {
+              "beginn": "2023-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004106",
+          "name": "Kieser, Armin Cem",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004106",
+          "citation_label": "GR · Kieser, Armin Cem",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2026-09-09",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004045",
+          "name": "Kühne, Brigitte",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004045",
+          "citation_label": "GR · Kühne, Brigitte",
+          "partei": "GLP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Grünliberale Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004048",
+          "name": "Leonhardt, Franz-Xaver",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004048",
+          "citation_label": "GR · Leonhardt, Franz-Xaver",
+          "partei": "Mitte",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004102",
+          "name": "Leschhorn Strebel, Martin",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004102",
+          "citation_label": "GR · Leschhorn Strebel, Martin",
+          "partei": "SP",
+          "wahlkreis": "Riehen",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2026-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004060",
+          "name": "Lötscher-Steiger, Bruno",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004060",
+          "citation_label": "GR · Lötscher-Steiger, Bruno",
+          "partei": "Mitte",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2022-07-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004087",
+          "name": "Mahmoud, Ismail",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004087",
+          "citation_label": "GR · Mahmoud, Ismail",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003985",
+          "name": "Mathys, Lisa",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003985",
+          "citation_label": "GR · Mathys, Lisa",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2018-01-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003971",
+          "name": "Mazzotti, Sasha",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003971",
+          "citation_label": "GR · Mazzotti, Sasha",
+          "partei": "SP",
+          "wahlkreis": "Riehen",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003972",
+          "name": "Messerli, Pascal",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003972",
+          "citation_label": "GR · Messerli, Pascal",
+          "partei": "SVP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004099",
+          "name": "Meyer, Helena",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004099",
+          "citation_label": "GR · Meyer, Helena",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2025-12-18",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003973",
+          "name": "Miozzari, Claudio",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003973",
+          "citation_label": "GR · Miozzari, Claudio",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003950",
+          "name": "Moesch, Christian C.",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003950",
+          "citation_label": "GR · Moesch, Christian C.",
+          "partei": "FDP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Freisinnig-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2016-02-01",
+              "ende": "2021-02-01"
+            },
+            {
+              "beginn": "2023-04-19",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:1653",
+          "name": "Mück, Heidi",
+          "url": "https://grosserrat.bs.ch/mitglieder/1653",
+          "citation_label": "GR · Mück, Heidi",
+          "partei": "BastA!",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Basels starke Alternative!",
+          "amtszeiten": [
+            {
+              "beginn": "2004-07-01",
+              "ende": "2016-06-01"
+            },
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004081",
+          "name": "Nigon, Gabriel",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004081",
+          "citation_label": "GR · Nigon, Gabriel",
+          "partei": "LDP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2023-07-01",
+              "ende": "2025-02-01"
+            },
+            {
+              "beginn": "2025-02-25",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004033",
+          "name": "Nussbaumer, Melanie",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004033",
+          "citation_label": "GR · Nussbaumer, Melanie",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:3733",
+          "name": "Pekerman, Bülent",
+          "url": "https://grosserrat.bs.ch/mitglieder/3733",
+          "citation_label": "GR · Pekerman, Bülent",
+          "partei": "GLP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Grünliberale Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2009-02-01",
+              "ende": "2013-02-01"
+            },
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004011",
+          "name": "Perret, Jean-Luc",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004011",
+          "citation_label": "GR · Perret, Jean-Luc",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2019-09-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004044",
+          "name": "Rechsteiner, Niggi Daniel",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004044",
+          "citation_label": "GR · Rechsteiner, Niggi Daniel",
+          "partei": "GLP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Grünliberale Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004108",
+          "name": "Schai, Flavia",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004108",
+          "citation_label": "GR · Schai, Flavia",
+          "partei": "Mitte",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2026-09-09",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004101",
+          "name": "Schai, Marina",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004101",
+          "citation_label": "GR · Schai, Marina",
+          "partei": "Mitte",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2026-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003974",
+          "name": "Schaller, Beat K.",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003974",
+          "citation_label": "GR · Schaller, Beat K.",
+          "partei": "SVP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004036",
+          "name": "Schweizer, Jenny",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004036",
+          "citation_label": "GR · Schweizer, Jenny",
+          "partei": "SVP",
+          "wahlkreis": "Riehen",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004086",
+          "name": "Schweizer, Silvia",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004086",
+          "citation_label": "GR · Schweizer, Silvia",
+          "partei": "FDP",
+          "wahlkreis": "Riehen",
+          "fraktion": "Freisinnig-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2024-07-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004090",
+          "name": "Schäfer, Maria Ioana",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004090",
+          "citation_label": "GR · Schäfer, Maria Ioana",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004000",
+          "name": "Seggiani, Michela",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004000",
+          "citation_label": "GR · Seggiani, Michela",
+          "partei": "SP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2019-06-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004067",
+          "name": "Seiler, Daniel",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004067",
+          "citation_label": "GR · Seiler, Daniel",
+          "partei": "FDP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Freisinnig-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2023-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004034",
+          "name": "Sieber, Johannes",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004034",
+          "citation_label": "GR · Sieber, Johannes",
+          "partei": "keine",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": null,
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003998",
+          "name": "Stalder, Roger",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003998",
+          "citation_label": "GR · Stalder, Roger",
+          "partei": "SVP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2019-04-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004098",
+          "name": "Stier, Franziska",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004098",
+          "citation_label": "GR · Stier, Franziska",
+          "partei": "BastA!",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Basels starke Alternative!",
+          "amtszeiten": [
+            {
+              "beginn": "2025-09-10",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004038",
+          "name": "Strahm-Lavanchy, Nicole",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004038",
+          "citation_label": "GR · Strahm-Lavanchy, Nicole",
+          "partei": "LDP",
+          "wahlkreis": "Riehen",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003942",
+          "name": "Stumpf Rutschmann, Daniela",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003942",
+          "citation_label": "GR · Stumpf Rutschmann, Daniela",
+          "partei": "SVP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2014-10-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004035",
+          "name": "Suter, Stefan",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004035",
+          "citation_label": "GR · Suter, Stefan",
+          "partei": "SVP",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003996",
+          "name": "Thiriet, Jérôme",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003996",
+          "citation_label": "GR · Thiriet, Jérôme",
+          "partei": "Grüne",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2019-02-13",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004020",
+          "name": "Thommen, Oliver",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004020",
+          "citation_label": "GR · Thommen, Oliver",
+          "partei": "Grüne",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2020-03-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:1806",
+          "name": "Thüring, Joël",
+          "url": "https://grosserrat.bs.ch/mitglieder/1806",
+          "citation_label": "GR · Thüring, Joël",
+          "partei": "SVP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2005-02-02",
+              "ende": "2006-07-01"
+            },
+            {
+              "beginn": "2013-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004065",
+          "name": "Trevisan, Amina",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004065",
+          "citation_label": "GR · Trevisan, Amina",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2022-11-09",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003943",
+          "name": "Urgese, Luca",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003943",
+          "citation_label": "GR · Urgese, Luca",
+          "partei": "FDP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Freisinnig-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2014-10-21",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003994",
+          "name": "Vergeat, Jo",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003994",
+          "citation_label": "GR · Vergeat, Jo",
+          "partei": "Grüne",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2019-02-13",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003908",
+          "name": "Weber, Eric",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003908",
+          "citation_label": "GR · Weber, Eric",
+          "partei": "VA",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": null,
+          "amtszeiten": [
+            {
+              "beginn": "2013-02-01",
+              "ende": "2017-01-01"
+            },
+            {
+              "beginn": "2021-02-01",
+              "ende": "2025-01-01"
+            },
+            {
+              "beginn": "2025-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003979",
+          "name": "Wehrli, Felix",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003979",
+          "citation_label": "GR · Wehrli, Felix",
+          "partei": "SVP",
+          "wahlkreis": "Riehen",
+          "fraktion": "Schweizerische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2017-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004040",
+          "name": "Weibel, Fleur",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004040",
+          "citation_label": "GR · Weibel, Fleur",
+          "partei": "Grüne",
+          "wahlkreis": "Kleinbasel",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15003995",
+          "name": "Widmer-Huber, Thomas",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003995",
+          "citation_label": "GR · Widmer-Huber, Thomas",
+          "partei": "EVP",
+          "wahlkreis": "Riehen",
+          "fraktion": "Die Mitte / Evangelische Volkspartei",
+          "amtszeiten": [
+            {
+              "beginn": "2019-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004041",
+          "name": "Wirz, Lea",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004041",
+          "citation_label": "GR · Wirz, Lea",
+          "partei": "Grüne",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004010",
+          "name": "Wittlin, Stefan",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004010",
+          "citation_label": "GR · Wittlin, Stefan",
+          "partei": "SP",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "Sozialdemokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2019-09-01",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004107",
+          "name": "van Vulpen, Benjamin",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004107",
+          "citation_label": "GR · van Vulpen, Benjamin",
+          "partei": "Grüne",
+          "wahlkreis": "Grossbasel West",
+          "fraktion": "GRÜNE / junges grünes bündnis",
+          "amtszeiten": [
+            {
+              "beginn": "2026-09-09",
+              "ende": ""
+            }
+          ]
+        },
+        {
+          "node_id": "person:15004043",
+          "name": "von Falkenstein, Annina",
+          "url": "https://grosserrat.bs.ch/mitglieder/15004043",
+          "citation_label": "GR · von Falkenstein, Annina",
+          "partei": "LDP",
+          "wahlkreis": "Grossbasel Ost",
+          "fraktion": "Liberal-Demokratische Partei",
+          "amtszeiten": [
+            {
+              "beginn": "2021-02-01",
+              "ende": ""
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

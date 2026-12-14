@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"indicator_id\": 5813,\n  \"title\": \"Leerwohnungsquote\",\n  \"subtitle\": \"in Prozent, Basel-Stadt\",\n  \"unit\": \"%\",\n  \"aktualisierungsdatum\": \"2026-08-21T08:59:31\",\n  \"source\": [\n    \"Statistisches Amt Basel-Stadt, Leerstandserhebung\"\n  ],\n  \"portal_url\": \"https://statistik.bs.ch/indikatorenportal/5813\",\n  \"notes\": \"Eine Wohnung gilt als leerstehend, wenn sie am Stichtag 1. Juni bezogen werden könnte und zur Dauermiete von mindestens drei Monaten oder zum Kauf angeboten wird. Die Leerwohnungsquote liegt 2026 bei 0,78%. Zwischen 2005 und 2014 sank die Quote von 1,52% auf 0,23%, danach stieg sie bis 2022 wieder auf 1,17%. Seither ist die Quote unter diesem Wert geblieben.\",\n  \"headers\": [\n    \"Jahr\",\n    \"Leerwohnungsquote in %\"\n  ],\n  \"total_rows\": 25,\n  \"latest\": {\n    \"period_label\": \"Jahr\",\n    \"period\": 2026,\n    \"values\": {\n      \"Leerwohnungsquote in %\": 0.7764\n    }\n  },\n  \"rows\": [\n    [\n      2024,\n      0.7722\n    ],\n    [\n      2025,\n      0.9232\n    ],\n    [\n      2026,\n      0.7764\n    ]\n  ],\n  \"truncated\": true,\n  \"hint\": \"Showing the newest 3 of 25 rows. Raise max_rows for more history (output stays capped at about 12,000 characters).\"\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false
+  }
+}

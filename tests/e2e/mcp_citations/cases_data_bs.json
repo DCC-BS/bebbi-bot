@@ -1,0 +1,256 @@
+{
+  "description": "Ten questions per tool of the open data MCP server (mcp.data.bs.ch/mcp). `tool` is the tool the question is aimed at; the model may call others too (get_datasets before get_dataset, for example). Datasets checked on 2026-10-19.",
+  "server": "data-bs",
+  "cases": [
+    {
+      "id": "ds-01",
+      "tool": "get_datasets",
+      "question": "Welche offenen Datensätze gibt es zum Veloverkehr in Basel-Stadt?"
+    },
+    {
+      "id": "ds-02",
+      "tool": "get_datasets",
+      "question": "Gibt es Open Data zur Luftqualität in Basel? Welche Datensätze kommen in Frage?"
+    },
+    {
+      "id": "ds-03",
+      "tool": "get_datasets",
+      "question": "Welche Datensätze zu Abstimmungen und Wahlen bietet data.bs.ch an?"
+    },
+    {
+      "id": "ds-04",
+      "tool": "get_datasets",
+      "question": "Finde Datensätze mit Messwerten zum Rhein."
+    },
+    {
+      "id": "ds-05",
+      "tool": "get_datasets",
+      "question": "Welche Datensätze gibt es zu Parkhäusern und Parkplätzen in Basel?"
+    },
+    {
+      "id": "ds-06",
+      "tool": "get_datasets",
+      "question": "Gibt es Datensätze zur Wohnbevölkerung nach Wohnviertel?"
+    },
+    {
+      "id": "ds-07",
+      "tool": "get_datasets",
+      "question": "Welche Open-Data-Datensätze behandeln den Strom- oder Gasverbrauch in Basel-Stadt?"
+    },
+    {
+      "id": "ds-08",
+      "tool": "get_datasets",
+      "question": "Gibt es offene Daten zu den Stadtbäumen in Basel?"
+    },
+    {
+      "id": "ds-09",
+      "tool": "get_datasets",
+      "question": "Welche Datensätze gibt es zu Verkehrszählungen in Basel-Stadt?"
+    },
+    {
+      "id": "ds-10",
+      "tool": "get_datasets",
+      "question": "Welche Datensätze zu Covid-19 gibt es auf data.bs.ch?"
+    },
+    {
+      "id": "d-01",
+      "tool": "get_dataset",
+      "question": "Welche Felder enthält der Datensatz «Leerstehende Wohnungen» und wann wurde er zuletzt aktualisiert?"
+    },
+    {
+      "id": "d-02",
+      "tool": "get_dataset",
+      "question": "Wer publiziert den Datensatz «Luftqualität Station Basel-Binningen», und welche Messgrössen enthält er?"
+    },
+    {
+      "id": "d-03",
+      "tool": "get_dataset",
+      "question": "Beschreibe den Datensatz 100109 auf data.bs.ch: Inhalt, Felder, Herausgeber und Stand."
+    },
+    {
+      "id": "d-04",
+      "tool": "get_dataset",
+      "question": "Welche Spalten hat der Datensatz «Rheinmesswerte kontinuierlich»?"
+    },
+    {
+      "id": "d-05",
+      "tool": "get_dataset",
+      "question": "Welche Informationen pro Baum enthält der Datensatz «Baumkataster: Baumbestand»?"
+    },
+    {
+      "id": "d-06",
+      "tool": "get_dataset",
+      "question": "Wie ist der Datensatz der Gebäudeadressen von Basel-Stadt aufgebaut? Welche Felder gibt es?"
+    },
+    {
+      "id": "d-07",
+      "tool": "get_dataset",
+      "question": "Welche Felder und Einheiten enthält der Datensatz «Verkehrszähldaten Velos und Fussgänger»?"
+    },
+    {
+      "id": "d-08",
+      "tool": "get_dataset",
+      "question": "Wann wurde der Datensatz «Kantonale Abstimmungen» zuletzt aktualisiert, und welche Felder hat er?"
+    },
+    {
+      "id": "d-09",
+      "tool": "get_dataset",
+      "question": "Was beschreibt der Datensatz 100039 und welche Felder enthält er?"
+    },
+    {
+      "id": "d-10",
+      "tool": "get_dataset",
+      "question": "Welche Felder hat der Datensatz «Aktuelle Belegung der öffentlichen Parkhäuser Basel» und wer stellt ihn bereit?"
+    },
+    {
+      "id": "r-01",
+      "tool": "get_records",
+      "question": "Wie viele leerstehende Wohnungen gab es in Basel-Stadt im Jahr 2024 insgesamt?"
+    },
+    {
+      "id": "r-02",
+      "tool": "get_records",
+      "question": "Wie hoch war die zuletzt gemessene Wassertemperatur des Rheins in Basel?"
+    },
+    {
+      "id": "r-03",
+      "tool": "get_records",
+      "question": "Welches Wohnviertel hatte 2024 die meisten leerstehenden Wohnungen?"
+    },
+    {
+      "id": "r-04",
+      "tool": "get_records",
+      "question": "Wie viele Gebäudeadressen gibt es in der Gemeinde Riehen?"
+    },
+    {
+      "id": "r-05",
+      "tool": "get_records",
+      "question": "Wie viele Personen mit Covid-19 lagen am Höhepunkt der Pandemie gleichzeitig in Basler Spitälern?"
+    },
+    {
+      "id": "r-06",
+      "tool": "get_records",
+      "question": "Wie viele freie Plätze haben die öffentlichen Parkhäuser in Basel gerade?"
+    },
+    {
+      "id": "r-07",
+      "tool": "get_records",
+      "question": "Wie hoch war die Stimmbeteiligung bei der letzten kantonalen Abstimmung in Basel-Stadt?"
+    },
+    {
+      "id": "r-08",
+      "tool": "get_records",
+      "question": "Wie viele Bäume sind im Baumkataster von Basel-Stadt erfasst?"
+    },
+    {
+      "id": "r-09",
+      "tool": "get_records",
+      "question": "Wie hat sich die Zahl der leerstehenden Wohnungen in Basel-Stadt von 2015 bis 2024 entwickelt?"
+    },
+    {
+      "id": "r-10",
+      "tool": "get_records",
+      "question": "Wie viele Einwohnerinnen und Einwohner hat das Wohnviertel Gundeldingen laut den neusten Daten?"
+    },
+    {
+      "id": "f-01",
+      "tool": "get_facets",
+      "question": "Welche Themenbereiche gibt es im Open-Data-Katalog data.bs.ch, und wie viele Datensätze hat jedes Thema?"
+    },
+    {
+      "id": "f-02",
+      "tool": "get_facets",
+      "question": "Welche Dienststellen publizieren am meisten Datensätze auf data.bs.ch?"
+    },
+    {
+      "id": "f-03",
+      "tool": "get_facets",
+      "question": "Wie viele Datensätze publiziert das Amt für Umwelt und Energie auf data.bs.ch?"
+    },
+    {
+      "id": "f-04",
+      "tool": "get_facets",
+      "question": "In welchen Sprachen sind die Datensätze auf data.bs.ch verfügbar?"
+    },
+    {
+      "id": "f-05",
+      "tool": "get_facets",
+      "question": "Wie viele Datensätze auf data.bs.ch enthalten Geodaten?"
+    },
+    {
+      "id": "f-06",
+      "tool": "get_facets",
+      "question": "Welche Schlagwörter kommen im Katalog von data.bs.ch am häufigsten vor?"
+    },
+    {
+      "id": "f-07",
+      "tool": "get_facets",
+      "question": "Wie viele Datensätze gibt es auf data.bs.ch zum Thema Gesundheit?"
+    },
+    {
+      "id": "f-08",
+      "tool": "get_facets",
+      "question": "Wie viele Datensätze auf data.bs.ch wurden im Jahr 2026 geändert?"
+    },
+    {
+      "id": "f-09",
+      "tool": "get_facets",
+      "question": "Wie viele Datensätze publiziert das Statistische Amt auf data.bs.ch?"
+    },
+    {
+      "id": "f-10",
+      "tool": "get_facets",
+      "question": "Wie viele Datensätze auf data.bs.ch sind Zeitreihen?"
+    },
+    {
+      "id": "e-01",
+      "tool": "export_dataset_url",
+      "question": "Gib mir einen CSV-Download-Link für den Datensatz «Leerstehende Wohnungen»."
+    },
+    {
+      "id": "e-02",
+      "tool": "export_dataset_url",
+      "question": "Ich brauche die Gebäudeadressen von Basel-Stadt als Excel-Datei. Wo kann ich sie herunterladen?"
+    },
+    {
+      "id": "e-03",
+      "tool": "export_dataset_url",
+      "question": "Gib mir einen GeoJSON-Download der statistischen Bezirke von Basel-Stadt."
+    },
+    {
+      "id": "e-04",
+      "tool": "export_dataset_url",
+      "question": "Wie lade ich die Rheinmesswerte als JSON herunter?"
+    },
+    {
+      "id": "e-05",
+      "tool": "export_dataset_url",
+      "question": "Gib mir einen CSV-Link nur mit den leerstehenden Wohnungen des Jahres 2024."
+    },
+    {
+      "id": "e-06",
+      "tool": "export_dataset_url",
+      "question": "Ich möchte die Daten zu den Covid-19-Hospitalisierungen als Parquet-Datei herunterladen."
+    },
+    {
+      "id": "e-07",
+      "tool": "export_dataset_url",
+      "question": "Bitte einen Download-Link für den Baumkataster als CSV."
+    },
+    {
+      "id": "e-08",
+      "tool": "export_dataset_url",
+      "question": "Gib mir einen Excel-Export der kantonalen Abstimmungsresultate."
+    },
+    {
+      "id": "e-09",
+      "tool": "export_dataset_url",
+      "question": "Wie kann ich die Verkehrszähldaten der Velos als CSV herunterladen?"
+    },
+    {
+      "id": "e-10",
+      "tool": "export_dataset_url",
+      "question": "Gib mir den Download-Link für die Wohnviertel von Basel-Stadt als GeoJSON."
+    }
+  ]
+}

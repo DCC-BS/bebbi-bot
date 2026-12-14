@@ -1,0 +1,15 @@
+# The built image instead of upstream plus mounted hooks: every hook from image/site-packages, in strict mode.
+#   docker build -f image/Dockerfile -t open-webui:ci .
+#   docker compose -p owui-seeder -f tests/e2e/seeder/compose.yml -f tests/e2e/seeder/compose.image.yml up -d
+# Used by .github/workflows/image-e2e.yml. Locally: OWUI_IMAGE_UNDER_TEST=open-webui:local after `mise run docker:build`
+# (docs/deep-research.md, "Local stack with this image").
+services:
+  owui:
+    image: ${OWUI_IMAGE_UNDER_TEST:-open-webui:ci}
+    volumes: !reset []
+    environment:
+      ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS: "False"  # as in production (values.yaml); pip cannot write as uid 1001
+      DCC_HOOKS_STRICT: "True"  # a hook that fails to install stops the server
+      BEBBI_BOT_GOVERNANCE_UI_DIR: ${OWUI_PYSITE:-/usr/local/lib/python3.12/site-packages}/bebbi_bot_governance/ui
+      DCC_DEEP_RESEARCH_DELIVERY_SECRET: e2e-delivery-secret-at-least-32-characters
+      DCC_FEEDBACK_GITHUB_TOKEN: e2e-not-a-github-token  # adds the feedback route; nothing here calls GitHub

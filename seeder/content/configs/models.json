@@ -1,0 +1,9 @@
+{
+  "MODEL_ORDER_LIST": [
+    "bebbi-bot",
+    "web-suche",
+    "bebbi-bot-thinking",
+    "websuche-thinking"
+  ],
+  "DEFAULT_PINNED_MODELS": "bebbi-bot,web-suche,bebbi-bot-thinking,websuche-thinking"
+}

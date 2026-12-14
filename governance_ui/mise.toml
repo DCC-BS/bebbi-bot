@@ -1,0 +1,21 @@
+[tools]
+bun = "1.4.4"
+node = "24.21.0"
+
+# Same task names as the DCC Nuxt template; the Dockerfile and CI call these.
+[tasks.deps]
+description = "Install dependencies from bun.lock"
+run = "bun install --frozen-lockfile"
+
+[tasks."nuxt:prepare"]
+description = "Generate Nuxt types (.nuxt/)"
+run = "bunx nuxt prepare"
+
+[tasks.build]
+description = "Static build to .output/public (served by bebbi_bot_governance/hook.py)"
+run = "bun run generate"
+
+[tasks.check]
+description = "Biome and vue-tsc"
+depends = ["nuxt:prepare"]
+run = ["bunx biome ci", "bunx vue-tsc --build --noEmit"]

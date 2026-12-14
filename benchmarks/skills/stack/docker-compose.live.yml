@@ -1,0 +1,18 @@
+# Added for live runs: the gateway joins the network of the local vLLM (compose project dr-eval),
+# so it can reach http://vllm-gemma:8000/v1.
+services:
+  open-webui:
+    networks:
+      default: {}
+      dr-eval:
+        aliases: [skills-open-webui]
+  gateway:
+    networks:
+      default:
+        aliases: [skills-gateway]
+      dr-eval:
+        aliases: [skills-gateway]
+
+networks:
+  dr-eval:
+    external: true

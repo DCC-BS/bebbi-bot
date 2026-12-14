@@ -1,0 +1,24 @@
+{
+  "type": "mcp",
+  "url": "https://mcp.i14y.d.c.bfs.admin.ch/mcp",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "none",
+  "key": "",
+  "info": {
+    "id": "i14y",
+    "name": "I14Y (BFS)",
+    "description": "Fragen zur Schweizer Interoperabilitätsplattform I14Y: Datensätze, Datendienste, Konzepte, Codelisten und Behördenleistungen."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

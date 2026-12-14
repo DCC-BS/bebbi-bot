@@ -1,0 +1,3 @@
+[budget]
+# not measured at runtime, see the note on the component
+required_limits = []

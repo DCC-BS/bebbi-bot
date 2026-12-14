@@ -1,0 +1,21 @@
+# Notices
+
+This project builds on [Open WebUI](https://github.com/open-webui/open-webui)
+(`ghcr.io/open-webui/open-webui:<version>-slim`, see `image/Dockerfile`). Open WebUI is licensed
+under the BSD 3-Clause "Open WebUI variant" (SPDX: `BSD-3-Clause-OpenWebUI`):
+
+    Copyright (c) 2023– Open WebUI Inc. / Timothy Jaeryang Baek
+
+The upstream license text ships with the base image and must be preserved in any redistribution.
+It forbids altering or removing "Open WebUI" branding without a separate enterprise agreement;
+this project keeps upstream branding and changes upstream only through import hooks and static
+files.
+
+Third-party software bundled into the built image:
+
+- `fpdf2` (Pyodide package overlay, `image/build/pyodide/`): LGPL-3.0-or-later
+- `micropip` (Pyodide package overlay): MPL-2.0
+- Heroicons `document-arrow-down.svg` (`image/static/kdkp/`): MIT, (c) Tailwind Labs, Inc.
+
+`governance_ui/` depends on Nuxt, Vue and friends under MIT/Apache-2.0/ISC (see
+`governance_ui/bun.lock`) and on `@dcc-bs/common-ui.bs.js`, built by DCC-BS.

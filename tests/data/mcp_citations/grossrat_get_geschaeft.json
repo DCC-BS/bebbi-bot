@@ -1,0 +1,101 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"signatur_ges\": \"23.5544\",\n  \"titel_ges\": \"Motion Tobias Christ und Konsorten betreffend ein gesundes Stadtklima\",\n  \"ga_rr_gr\": \"Motion\",\n  \"beginn_ges\": \"2023-11-08\",\n  \"ende_ges\": \"\",\n  \"status_ges\": \"In Bearbeitung\",\n  \"departement_ges\": \"\",\n  \"urheber\": \"Christ, Tobias\",\n  \"urheber_nr\": \"15004042\",\n  \"gremientyp_urheber\": \"\",\n  \"partei_urheber\": \"GLP\",\n  \"url_ges\": \"https://grosserrat.bs.ch/?gnr=23.5544\",\n  \"documents\": [\n    {\n      \"dok_laufnr\": 405857,\n      \"signatur_dok\": \"23.5544.01\",\n      \"titel_dok\": \"Text Motion\",\n      \"dokudatum\": \"2023-10-20\",\n      \"pdf_url\": \"https://grosserrat.bs.ch/?dnr=23.5544.01\",\n      \"pages\": 1\n    },\n    {\n      \"dok_laufnr\": 406322,\n      \"signatur_dok\": \"\",\n      \"titel_dok\": \"GR Beschluss\",\n      \"dokudatum\": \"2023-12-06\",\n      \"pdf_url\": \"https://grosserrat.bs.ch/dokumente/100406/000000406322.pdf\",\n      \"pages\": 1\n    },\n    {\n      \"dok_laufnr\": 406872,\n      \"signatur_dok\": \"23.5544.02\",\n      \"titel_dok\": \"Stellungnahme des RR\",\n      \"dokudatum\": \"2024-02-28\",\n      \"pdf_url\": \"https://grosserrat.bs.ch/?dnr=23.5544.02\",\n      \"pages\": 5\n    },\n    {\n      \"dok_laufnr\": 407241,\n      \"signatur_dok\": \"\",\n      \"titel_dok\": \"GR Beschluss\",\n      \"dokudatum\": \"2024-04-17\",\n      \"pdf_url\": \"https://grosserrat.bs.ch/dokumente/100407/000000407241.pdf\",\n      \"pages\": 1\n    }\n  ],\n  \"assignments\": [\n    {\n      \"name_an\": \"Regierungsrat\",\n      \"titel_zuw\": \"Überweisung MOT zur Stellungnahme innert drei Monaten\",\n      \"status_zuw\": \"Fertig\",\n      \"termin\": \"2024-03-06\",\n      \"erledigt\": \"2024-02-27\"\n    },\n    {\n      \"name_an\": \"Regierungsrat\",\n      \"titel_zuw\": \"Überweisung an RR als MOT Frist: 10.04.2028\",\n      \"status_zuw\": \"In Bearbeitung\",\n      \"termin\": \"2028-04-10\",\n      \"erledigt\": \"\"\n    }\n  ],\n  \"topics\": [\n    {\n      \"topic\": \"Klima & Luft\",\n      \"confidence\": null,\n      \"topic_secondary\": null,\n      \"confidence_secondary\": null,\n      \"source\": \"ogd\",\n      \"model\": \"\"\n    }\n  ],\n  \"proceedings\": [\n    {\n      \"siz_datum\": \"2023-12-06\",\n      \"nummer\": \"13\",\n      \"beschlnr\": \"23/49/15G\",\n      \"vermerk\": \"Überweisung an RR zur Stellungnahme innert drei Monaten\"\n    },\n    {\n      \"siz_datum\": \"2024-04-17\",\n      \"nummer\": \"23\",\n      \"beschlnr\": \"24/16/34G\",\n      \"vermerk\": \"Überweisung an RR als MOT Frist: 10.04.2028\"\n    }\n  ]\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "signatur_ges": "23.5544",
+      "titel_ges": "Motion Tobias Christ und Konsorten betreffend ein gesundes Stadtklima",
+      "ga_rr_gr": "Motion",
+      "beginn_ges": "2023-11-08",
+      "ende_ges": "",
+      "status_ges": "In Bearbeitung",
+      "departement_ges": "",
+      "urheber": "Christ, Tobias",
+      "urheber_nr": "15004042",
+      "gremientyp_urheber": "",
+      "partei_urheber": "GLP",
+      "url_ges": "https://grosserrat.bs.ch/?gnr=23.5544",
+      "documents": [
+        {
+          "dok_laufnr": 405857,
+          "signatur_dok": "23.5544.01",
+          "titel_dok": "Text Motion",
+          "dokudatum": "2023-10-20",
+          "pdf_url": "https://grosserrat.bs.ch/?dnr=23.5544.01",
+          "pages": 1
+        },
+        {
+          "dok_laufnr": 406322,
+          "signatur_dok": "",
+          "titel_dok": "GR Beschluss",
+          "dokudatum": "2023-12-06",
+          "pdf_url": "https://grosserrat.bs.ch/dokumente/100406/000000406322.pdf",
+          "pages": 1
+        },
+        {
+          "dok_laufnr": 406872,
+          "signatur_dok": "23.5544.02",
+          "titel_dok": "Stellungnahme des RR",
+          "dokudatum": "2024-02-28",
+          "pdf_url": "https://grosserrat.bs.ch/?dnr=23.5544.02",
+          "pages": 5
+        },
+        {
+          "dok_laufnr": 407241,
+          "signatur_dok": "",
+          "titel_dok": "GR Beschluss",
+          "dokudatum": "2024-04-17",
+          "pdf_url": "https://grosserrat.bs.ch/dokumente/100407/000000407241.pdf",
+          "pages": 1
+        }
+      ],
+      "assignments": [
+        {
+          "name_an": "Regierungsrat",
+          "titel_zuw": "Überweisung MOT zur Stellungnahme innert drei Monaten",
+          "status_zuw": "Fertig",
+          "termin": "2024-03-06",
+          "erledigt": "2024-02-27"
+        },
+        {
+          "name_an": "Regierungsrat",
+          "titel_zuw": "Überweisung an RR als MOT Frist: 10.04.2028",
+          "status_zuw": "In Bearbeitung",
+          "termin": "2028-04-10",
+          "erledigt": ""
+        }
+      ],
+      "topics": [
+        {
+          "topic": "Klima & Luft",
+          "confidence": null,
+          "topic_secondary": null,
+          "confidence_secondary": null,
+          "source": "ogd",
+          "model": ""
+        }
+      ],
+      "proceedings": [
+        {
+          "siz_datum": "2023-12-06",
+          "nummer": "13",
+          "beschlnr": "23/49/15G",
+          "vermerk": "Überweisung an RR zur Stellungnahme innert drei Monaten"
+        },
+        {
+          "siz_datum": "2024-04-17",
+          "nummer": "23",
+          "beschlnr": "24/16/34G",
+          "vermerk": "Überweisung an RR als MOT Frist: 10.04.2028"
+        }
+      ]
+    }
+  }
+}

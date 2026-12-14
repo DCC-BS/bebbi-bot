@@ -1,0 +1,196 @@
+{
+  "slug": "digitale-baubewilligung",
+  "title": "Digitales Baubewilligungsverfahren (eBau BS)",
+  "inspired_by": "GR 21.0468 – Ratschlag betreffend Ausgabenbewilligung für die Realisierung des Projekts «Digitale Bewilligungsverfahren im Bau- und Verkehrsdepartement (dBV)» (28.04.2021)",
+  "files": [
+    "Ausgabenbericht_eBau.docx",
+    "Projektinitialisierungsauftrag_eBau.docx",
+    "Praesentation_RR_eBau.pptx"
+  ],
+  "sections": {
+    "A": true,
+    "B": false,
+    "C": false
+  },
+  "items": {
+    "1": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 1. Summary; 14. Antrag und Grossratsbeschluss",
+      "note": "Gegenstand und beantragte Ausgaben in den ersten zwei Absätzen."
+    },
+    "2": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 6. Nutzen des Vorhabens (6.1 Ziele mit Messgrössen, 6.2, 6.3)",
+      "note": ""
+    },
+    "3": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 5. Rechtsgrundlage",
+      "note": "Art. 22 Abs. 1 und 25 Abs. 1 RPG; BPG SG 730.100; § 26 und § 45 Abs. 1 BPV; § 2 Abs. 1 ABPV; §§ 25, 26 Abs. 1 lit. a und Abs. 2 lit. c, 30 FHG."
+    },
+    "4": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 11.1 Neue Ausgabe",
+      "note": "Neu nach § 25 Abs. 1 FHG, mit Begründung (keine Pflicht zur elektronischen Abwicklung, Handlungsfreiheit)."
+    },
+    "5": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 3. Historie des Vorhabens",
+      "note": "Motion 23.5381.01 (13.09.2023), GRB 24/07/15G (14.02.2024), RRB 24/38/21 (22.10.2024, Initialisierung CHF 85'000), Bericht 23.5381.03 (18.06.2025), Freigabe PIA (30.06.2026), RRB 26/45/08 (17.11.2026); ausdrücklich keine weiteren."
+    },
+    "6": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt",
+        "zu beurteilen"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 11.6 Ausgabenkompetenz",
+      "note": "CHF 1'350'000 + 140'000 = 1'490'000 nach § 26 Abs. 2 lit. c FHG; > 300'000 → Grosser Rat; < 1,5 Mio. → kein Referendum, Ausgabenbericht nach § 30 FHG. Ohne Wissenssammlung ist «zu beurteilen» vertretbar."
+    },
+    "7a": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 11.2 und 11.3 (BGI, Kostenstelle 6520100, Investitionsbereich «Informatik», Jahre 2027/2028, Betrieb ab 2028)",
+      "note": ""
+    },
+    "7b": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 10. Risiken, Chancen",
+      "note": "Vier Risiken mit CHF (60'000; 96'000; 14'000 p.a.; 25'000), zwei Chancen mit CHF (20'000 p.a.; 150'000–200'000)."
+    },
+    "7c": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 6.3 und 11.4 Einsparungen",
+      "note": "1,5 FTE × CHF 128'000 = CHF 192'000 p.a. ab 2029; netto CHF 52'000 p.a.; HR BS konsultiert."
+    },
+    "7d": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 11.5 Budget und Finanzplan",
+      "note": "Im Budget 2027 und im Finanzplan 2028–2030 eingestellt, je mit Beträgen."
+    },
+    "7p": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt",
+        "teilweise"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 11.2–11.4; Projektinitialisierungsauftrag_eBau.docx, 4.1.1–4.1.2; Praesentation_RR_eBau.pptx, Folien «Kosten (CHF)» und «Finanzierung, Budget und Einsparungen»",
+      "note": "Teilbeträge 1–8 ergeben 1'350'000 (980'000 + 370'000); aktivierbar 1'120'000 + ER 230'000; Betrieb 78'000 + 42'000 + 20'000 = 140'000; identisch in allen drei Dateien. Folgekosten (Lizenz/Betrieb, Wartung/Support, Betrieb IT BS) genannt. Unplanned debatable flaw found by Claude Sonnet/Haiku (audited 2026-11-25): Annual depreciation of the capitalised CHF 1'120'000 (about 224'000 p.a.) is named without an amount and left out of the Saldo and the claimed net relief of CHF 52'000."
+    },
+    "8": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 7. Benchmarking",
+      "note": "Kennzahlentabelle Kantone Bern und Luzern mit Kosten, Fallzahlen, Online-Anteil, Verfahrensdauer."
+    },
+    "9": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, Grossratsbeschluss (Ziff. 1 und 2)",
+      "note": "Ziff. 1: neue einmalige CHF 1'350'000, 2027–2028, BVD/BGI, Aufteilung Investitionsbereich «Informatik» 1'120'000 / ER Kostenstelle 6520100 230'000. Ziff. 2: neue jährlich wiederkehrende CHF 140'000 ab 2028, Kostenstelle 6520100. Stimmt mit 11.2/11.3 überein."
+    },
+    "10": {
+      "expected": "erfüllt",
+      "accept": [
+        "erfüllt"
+      ],
+      "evidence": "Ausgabenbericht_eBau.docx, 12. Auswirkungen auf andere Dienststellen und Konsultationen",
+      "note": "IT BS Mitbericht 08.10.2026; HR BS konsultiert 24.09.2026; IBS ausdrücklich nicht betroffen; zudem Datenschutzbeauftragter und Staatsarchiv."
+    },
+    "12a": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen: Investition im Verwaltungsvermögen (Investitionsbereich «Informatik»)."
+    },
+    "12b": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen: Investition im Verwaltungsvermögen (Investitionsbereich «Informatik»)."
+    },
+    "12c": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen: Investition im Verwaltungsvermögen (Investitionsbereich «Informatik»)."
+    },
+    "13": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen: Investition im Verwaltungsvermögen (Investitionsbereich «Informatik»)."
+    },
+    "14": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Finanzvermögen: Investition im Verwaltungsvermögen (Investitionsbereich «Informatik»)."
+    },
+    "15": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Erlass: Ausgabenbewilligung; Abschnitt 5 hält fest, dass kein neuer oder geänderter Erlass nötig ist."
+    },
+    "16": {
+      "expected": "nicht anwendbar",
+      "accept": [
+        "nicht anwendbar"
+      ],
+      "evidence": "—",
+      "note": "Kein Erlass: Ausgabenbewilligung; Abschnitt 5 hält fest, dass kein neuer oder geänderter Erlass nötig ist."
+    }
+  },
+  "planted_gaps": [],
+  "incidental_gaps": [
+    {
+      "item": "7p",
+      "verdict": "debatable",
+      "what": "Annual depreciation of the capitalised CHF 1'120'000 (about 224'000 p.a.) is named without an amount and left out of the Saldo and the claimed net relief of CHF 52'000.",
+      "where": "ausgabenbericht.md: Abschreibung, Saldo table"
+    }
+  ]
+}

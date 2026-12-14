@@ -1,0 +1,184 @@
+[
+  {
+    "id": "w-01",
+    "question": "Suche zuerst im Web nach die Nachtarbeitszulage für Mitarbeitende des Kantons Basel-Stadt. Suche danach in einer zweiten, separaten Websuche nach die Kündigungsfrist ab dem zweiten Anstellungsjahr im Personalgesetz Basel-Stadt. Beantworte dann beides.",
+    "facts": [
+      {
+        "answer": [
+          "9.20",
+          "9,20"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Nachtarbeitszulage von Fr. 9.20 pro Stunde"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "drei Monate",
+          "3 Monate"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "ab zweitem Anstellungsjahr drei Monate"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w-02",
+    "question": "Suche zuerst im Web nach das Taggeld bei Krankheit für Mitarbeitende des Kantons Basel-Stadt. Suche danach in einer zweiten, separaten Websuche nach die Sperrfrist bei Krankheit im Personalgesetz Basel-Stadt. Beantworte dann beides.",
+    "facts": [
+      {
+        "answer": [
+          "80",
+          "730"
+        ],
+        "where": [
+          [
+            "SG_165.100.md",
+            "80% des Lohnes während maximal 730 Tagen"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "365"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "Sperrfrist von 365 Tagen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w-03",
+    "question": "Suche zuerst im Web nach die Pikettzulage an Werktagen im Kanton Basel-Stadt. Suche danach in einer zweiten, separaten Websuche nach den maximalen Gleitzeitsaldo im Kanton Basel-Stadt. Beantworte dann beides.",
+    "facts": [
+      {
+        "answer": [
+          "3.80",
+          "3,80"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Pikett an Werktagen Fr. 3.80"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "achtzig",
+          "80"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "in negativer Hinsicht achtzig Stunden"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w-04",
+    "question": "Suche zuerst im Web nach die Aufbewahrung von Videoaufnahmen nach dem Datenschutzrecht Basel-Stadt. Suche danach in einer zweiten, separaten Websuche nach die maximale Geltungsdauer eines Videoüberwachungsreglements in Basel-Stadt. Beantworte dann beides.",
+    "facts": [
+      {
+        "answer": [
+          "Woche"
+        ],
+        "where": [
+          [
+            "SG_153.260.md",
+            "spätestens innert einer Woche vernichtet"
+          ],
+          [
+            "SG_153.270.md",
+            "Regelaufbewahrungsdauer von einer Woche"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "vier Jahre",
+          "4 Jahre"
+        ],
+        "where": [
+          [
+            "SG_153.260.md",
+            "Dauer von maximal vier Jahren zu befristen"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w-05",
+    "question": "Suche zuerst im Web nach das Ruhegehalt ehemaliger Magistratspersonen in Basel-Stadt. Suche danach in einer zweiten, separaten Websuche nach den Deckungsgrad für die Vollkapitalisierung der Pensionskasse Basel-Stadt. Beantworte dann beides.",
+    "facts": [
+      {
+        "answer": [
+          "65"
+        ],
+        "where": [
+          [
+            "SG_164.100.md",
+            "Ruhegehalts beträgt 65%"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "116"
+        ],
+        "where": [
+          [
+            "SG_166.100.md",
+            "Deckungsgrad mindestens 116%"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "w-06",
+    "question": "Suche zuerst im Web nach die Reduktion des Pensums nach einer Geburt beim Kanton Basel-Stadt. Suche danach in einer zweiten, separaten Websuche nach den Ferienanspruch ab 50 beim Kanton Basel-Stadt. Beantworte dann beides.",
+    "facts": [
+      {
+        "answer": [
+          "20 Prozent",
+          "20 %",
+          "20%"
+        ],
+        "where": [
+          [
+            "SG_162.110.md",
+            "um höchstens 20 Prozent"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "fünf Wochen",
+          "5 Wochen",
+          "fünf"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "mindestens fünf bzw. sechs Wochen"
+          ]
+        ]
+      }
+    ]
+  }
+]

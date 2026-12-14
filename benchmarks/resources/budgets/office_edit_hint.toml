@@ -1,0 +1,7 @@
+[budget]
+p95_ms = 50
+worst_p95_ms = 200
+peak_rss_mb = 40
+loop_lag_ms = 50
+required_limits = []
+linearity = true

@@ -1,0 +1,322 @@
+[
+  {
+    "id": "q01",
+    "doc": "gebuehrenverordnung_bau.md",
+    "question": "Wie hoch ist die Gebühr für eine Abbruchbewilligung für ein Gebäude?",
+    "evidence": [
+      "Abbruchbewilligung Gebäude",
+      "380",
+      "Gebühr (CHF)"
+    ]
+  },
+  {
+    "id": "q02",
+    "doc": "gebuehrenverordnung_bau.md",
+    "question": "Was kostet eine unbeleuchtete Reklameanlage pro Jahr?",
+    "evidence": [
+      "Reklameanlage unbeleuchtet",
+      "140",
+      "Gebühr (CHF)"
+    ]
+  },
+  {
+    "id": "q03",
+    "doc": "gebuehrenverordnung_bau.md",
+    "question": "Welche Gebühr fällt für die Bauabnahme Schlusskontrolle an?",
+    "evidence": [
+      "Bauabnahme Schlusskontrolle",
+      "330",
+      "Gebühr (CHF)"
+    ]
+  },
+  {
+    "id": "q04",
+    "doc": "gebuehrenverordnung_bau.md",
+    "question": "Wie viel kostet die schriftliche Auskunft über Baulinien pro Parzelle?",
+    "evidence": [
+      "Auskunft Baulinien (schriftlich)",
+      "65",
+      "Gebühr (CHF)"
+    ]
+  },
+  {
+    "id": "q05",
+    "doc": "gebuehrenverordnung_bau.md",
+    "question": "Wie hoch ist die Grundgebühr bei einer Bausumme von 600'000 CHF?",
+    "evidence": [
+      "500'001",
+      "1'000'000",
+      "CHF 2'150",
+      "Grundgebühr"
+    ]
+  },
+  {
+    "id": "q06",
+    "doc": "gebuehrenverordnung_bau.md",
+    "question": "Welcher Zuschlag je 1000 CHF gilt für Bausummen zwischen 2'500'001 und 5'000'000 CHF?",
+    "evidence": [
+      "2'500'001",
+      "CHF 7.-",
+      "Zuschlag je 1000 CHF"
+    ]
+  },
+  {
+    "id": "q07",
+    "doc": "gebuehrenverordnung_bau.md",
+    "question": "Was kostet eine Plankopie bis A1?",
+    "evidence": [
+      "Plankopie bis A1",
+      "12.00",
+      "Tarif pro Stück (CHF)"
+    ]
+  },
+  {
+    "id": "q08",
+    "doc": "gebuehrenverordnung_bau.md",
+    "question": "Wie viel kostet die Aussenbestuhlung eines Restaurants?",
+    "evidence": [
+      "Aussenbestuhlung Restaurant",
+      "420",
+      "Gebühr (CHF)"
+    ]
+  },
+  {
+    "id": "q09",
+    "doc": "spesenreglement.md",
+    "question": "Wie hoch ist der Übernachtungshöchstansatz in Norwegen?",
+    "evidence": [
+      "Norwegen",
+      "240",
+      "Übernachtung max. (CHF)"
+    ]
+  },
+  {
+    "id": "q10",
+    "doc": "spesenreglement.md",
+    "question": "Wie viel Frühstückspauschale gibt es in Japan?",
+    "evidence": [
+      "Japan",
+      "26",
+      "Frühstück (CHF)"
+    ]
+  },
+  {
+    "id": "q11",
+    "doc": "spesenreglement.md",
+    "question": "Wie hoch ist die Mittagessenspauschale in Tschechien?",
+    "evidence": [
+      "Tschechien",
+      "21",
+      "Mittagessen (CHF)"
+    ]
+  },
+  {
+    "id": "q12",
+    "doc": "spesenreglement.md",
+    "question": "Wie viel wird für die Benutzung des privaten Motorrads pro Kilometer vergütet?",
+    "evidence": [
+      "Motorrad",
+      "0.35",
+      "Entschädigung pro km (CHF)"
+    ]
+  },
+  {
+    "id": "q13",
+    "doc": "spesenreglement.md",
+    "question": "Welche Bahnklasse gilt für Kader der Lohnklassen 15 bis 20?",
+    "evidence": [
+      "Kader Lohnklassen 15 bis 20",
+      "1. Klasse bei Reisen über 2 Stunden",
+      "Bahnklasse"
+    ]
+  },
+  {
+    "id": "q14",
+    "doc": "spesenreglement.md",
+    "question": "Bis wann müssen Spesen im Folgemonat eingereicht werden?",
+    "evidence": [
+      "5. Arbeitstag des Folgemonats"
+    ]
+  },
+  {
+    "id": "q15",
+    "doc": "spesenreglement.md",
+    "question": "Wie hoch ist der Übernachtungshöchstansatz in den USA?",
+    "evidence": [
+      "USA",
+      "280",
+      "Übernachtung max. (CHF)"
+    ]
+  },
+  {
+    "id": "q16",
+    "doc": "spesenreglement.md",
+    "question": "Welches Abonnement erhält die Direktion?",
+    "evidence": [
+      "Direktion Lohnklassen 21 bis 25",
+      "Generalabonnement",
+      "Abonnement"
+    ]
+  },
+  {
+    "id": "q17",
+    "doc": "personalreglement_lohn.md",
+    "question": "Wie hoch ist das Maximum der Lohnklasse 12?",
+    "evidence": [
+      "| 12 |",
+      "116'800",
+      "Maximum (CHF"
+    ]
+  },
+  {
+    "id": "q18",
+    "doc": "personalreglement_lohn.md",
+    "question": "Was ist das Minimum in Lohnklasse 20?",
+    "evidence": [
+      "107'350",
+      "Minimum (CHF"
+    ]
+  },
+  {
+    "id": "q19",
+    "doc": "personalreglement_lohn.md",
+    "question": "Wie viele Ferientage haben Mitarbeitende zwischen 21 und 49 Jahren?",
+    "evidence": [
+      "21 bis 49 Jahre",
+      "Ferienanspruch (Arbeitstage)"
+    ]
+  },
+  {
+    "id": "q20",
+    "doc": "personalreglement_lohn.md",
+    "question": "Wie hoch ist die Zulage für Pikettdienst mit Präsenzpflicht?",
+    "evidence": [
+      "Pikettdienst mit Präsenzpflicht",
+      "CHF 12.00 pro Stunde"
+    ]
+  },
+  {
+    "id": "q21",
+    "doc": "personalreglement_lohn.md",
+    "question": "Wie viel beträgt die Kinderzulage pro Monat?",
+    "evidence": [
+      "Kinderzulage",
+      "CHF 230 pro Kind und Monat"
+    ]
+  },
+  {
+    "id": "q22",
+    "doc": "personalreglement_lohn.md",
+    "question": "Wie lange dauert der Vaterschaftsurlaub?",
+    "evidence": [
+      "Vaterschaftsurlaub beträgt 4 Wochen"
+    ]
+  },
+  {
+    "id": "q23",
+    "doc": "personalreglement_lohn.md",
+    "question": "Welches Maximum hat die Lohnklasse 24 pro Jahr?",
+    "evidence": [
+      "171'100",
+      "Maximum (CHF"
+    ]
+  },
+  {
+    "id": "q24",
+    "doc": "personalreglement_lohn.md",
+    "question": "Welche Zulage gibt es für Nachtarbeit?",
+    "evidence": [
+      "Nachtarbeit (23 bis 6 Uhr)",
+      "CHF 6.00 pro Stunde"
+    ]
+  },
+  {
+    "id": "q25",
+    "doc": "beschaffungsrichtlinie.md",
+    "question": "Ab welchem Auftragswert ist bei Dienstleistungen des Kantons ein offenes Verfahren nötig?",
+    "evidence": [
+      "Dienstleistungen",
+      "ab 300'001",
+      "Offenes Verfahren (CHF)",
+      "(Kanton)"
+    ]
+  },
+  {
+    "id": "q26",
+    "doc": "beschaffungsrichtlinie.md",
+    "question": "Bis zu welchem Betrag dürfen Gemeinden Lieferungen freihändig vergeben?",
+    "evidence": [
+      "Lieferungen",
+      "bis 50'000",
+      "Freihändiges Verfahren (CHF)",
+      "(Gemeinden)"
+    ]
+  },
+  {
+    "id": "q27",
+    "doc": "beschaffungsrichtlinie.md",
+    "question": "Wie lange ist die Beschwerdefrist gegen einen Zuschlag?",
+    "evidence": [
+      "Beschwerde gegen Zuschlag",
+      "20 Tage"
+    ]
+  },
+  {
+    "id": "q28",
+    "doc": "beschaffungsrichtlinie.md",
+    "question": "Wie hoch ist die Mindestfrist im offenen Verfahren?",
+    "evidence": [
+      "Offenes Verfahren",
+      "25 Tage",
+      "Frist"
+    ]
+  },
+  {
+    "id": "q29",
+    "doc": "beschaffungsrichtlinie.md",
+    "question": "Wie wird die Nachhaltigkeit bei der Standardgewichtung von Dienstleistungsaufträgen gewichtet?",
+    "evidence": [
+      "Nachhaltigkeit",
+      "15 %",
+      "Gewichtung"
+    ]
+  },
+  {
+    "id": "q30",
+    "doc": "beschaffungsrichtlinie.md",
+    "question": "Welcher Schwellenwert gilt für das Einladungsverfahren beim Bauhauptgewerbe der Gemeinden?",
+    "evidence": [
+      "Bauhauptgewerbe",
+      "150'001 bis 300'000",
+      "(Gemeinden)"
+    ]
+  },
+  {
+    "id": "q31",
+    "doc": "beschaffungsrichtlinie.md",
+    "question": "Ab wann gilt für Baunebengewerbe der Staatsvertragsbereich?",
+    "evidence": [
+      "Baunebengewerbe",
+      "ab 8'700'000",
+      "Staatsvertragsbereich (CHF)"
+    ]
+  },
+  {
+    "id": "q32",
+    "doc": null,
+    "question": "Wie hoch ist der Tagessatz für Hunde in städtischen Tierheimen?",
+    "evidence": []
+  },
+  {
+    "id": "q33",
+    "doc": null,
+    "question": "Welche Öffnungszeiten hat die Stadtbibliothek am Samstag?",
+    "evidence": []
+  },
+  {
+    "id": "q34",
+    "doc": null,
+    "question": "Wie viele Parkplätze stehen im Parkhaus Rosental zur Verfügung?",
+    "evidence": []
+  }
+]

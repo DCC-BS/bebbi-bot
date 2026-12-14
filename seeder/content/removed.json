@@ -1,0 +1,42 @@
+[
+  {
+    "type": "tools",
+    "id": "generate_docx_tool"
+  },
+  {
+    "type": "tools",
+    "id": "generate_xlsx_tool"
+  },
+  {
+    "type": "tools",
+    "id": "generate_pptx_tool"
+  },
+  {
+    "type": "tools",
+    "id": "generate_pdf_tool"
+  },
+  {
+    "type": "tools",
+    "id": "edit_docx_tool"
+  },
+  {
+    "type": "tools",
+    "id": "edit_pptx_tool"
+  },
+  {
+    "type": "tools",
+    "id": "edit_xlsx_tool"
+  },
+  {
+    "type": "prompts",
+    "id": "/checkliste"
+  },
+  {
+    "type": "skills",
+    "id": "dokumente-erstellen"
+  },
+  {
+    "type": "skills",
+    "id": "dokumente-bearbeiten"
+  }
+]

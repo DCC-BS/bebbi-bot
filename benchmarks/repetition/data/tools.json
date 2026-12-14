@@ -1,0 +1,790 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_current_timestamp",
+      "description": "Get the current Unix timestamp in seconds.",
+      "parameters": {
+        "properties": {},
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "calculate_timestamp",
+      "description": "Get the current Unix timestamp, optionally adjusted by days, weeks, months, or years.\nUse this to calculate timestamps for date filtering in search functions.\nExamples: \"last week\" = weeks_ago=1, \"3 days ago\" = days_ago=3, \"a year ago\" = years_ago=1",
+      "parameters": {
+        "properties": {
+          "days_ago": {
+            "default": 0,
+            "description": "Number of days to subtract from current time (default: 0)",
+            "type": "integer"
+          },
+          "weeks_ago": {
+            "default": 0,
+            "description": "Number of weeks to subtract from current time (default: 0)",
+            "type": "integer"
+          },
+          "months_ago": {
+            "default": 0,
+            "description": "Number of months to subtract from current time (default: 0)",
+            "type": "integer"
+          },
+          "years_ago": {
+            "default": 0,
+            "description": "Number of years to subtract from current time (default: 0)",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ask_user",
+      "description": "Ask the user clarifying questions before continuing.\nUse this when the next step depends on user intent, preference, or a tradeoff that cannot be inferred safely.",
+      "parameters": {
+        "properties": {
+          "questions": {
+            "description": "1-3 question objects, each with id, header, question, and 2-3 options. Each option needs label and description.\nList the option you recommend first; the UI labels the first option Recommended.",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "allow_other": {
+            "default": true,
+            "description": "Whether users may enter a free-form answer instead of choosing one of the options",
+            "type": "boolean"
+          },
+          "timeout_ms": {
+            "default": 120000,
+            "description": "How long the browser should keep the prompt open before cancelling it",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "questions"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "delegate_task",
+      "description": "Delegate focused work to a parallel sub-agent using the current model and tools.",
+      "parameters": {
+        "properties": {
+          "task": {
+            "description": "The specific task for the sub-agent to complete",
+            "type": "string"
+          },
+          "context": {
+            "default": "",
+            "description": "Relevant context, decisions, or file paths for the task",
+            "type": "string"
+          },
+          "file_ids": {
+            "description": "Attached file IDs the sub-agent needs. Use this for images or files;\ndo not put file IDs only in context.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "task"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "timer",
+      "description": "Set a one-shot timer for this chat.",
+      "parameters": {
+        "properties": {
+          "prompt": {
+            "description": "The prompt to send back into this chat when the timer fires",
+            "type": "string"
+          },
+          "at": {
+            "description": "Relative time like 10s, 5m, 1h, 2d, or a timezone-aware RFC 3339 timestamp",
+            "type": "string"
+          },
+          "cancel_on": {
+            "description": "Optional events that cancel the timer before it fires",
+            "items": {
+              "enum": [
+                "chat.read",
+                "chat.user_message"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "prompt",
+          "at"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_memories",
+      "description": "Search or browse saved memories by content, path, type, or memory ID.",
+      "parameters": {
+        "properties": {
+          "query": {
+            "default": "",
+            "description": "Optional query to search memory content and path",
+            "type": "string"
+          },
+          "count": {
+            "default": 5,
+            "description": "Number of memories to return (default 5)",
+            "type": "integer"
+          },
+          "type": {
+            "default": "all",
+            "description": "\"user\", \"context\", or \"all\"",
+            "type": "string"
+          },
+          "path": {
+            "description": "Optional memory path to search around",
+            "type": "string"
+          },
+          "memory_id": {
+            "description": "Optional exact memory ID to read",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_memory_paths",
+      "description": "List saved memory paths to find existing memory groups before writing or moving memories.",
+      "parameters": {
+        "properties": {
+          "query": {
+            "default": "",
+            "description": "Optional query to filter memory paths or contents",
+            "type": "string"
+          },
+          "count": {
+            "default": 100,
+            "description": "Maximum number of paths to return",
+            "type": "integer"
+          },
+          "type": {
+            "default": "all",
+            "description": "\"user\", \"context\", or \"all\"",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_memory_path",
+      "description": "Read saved memories at a memory path, including nearby parent and child paths.",
+      "parameters": {
+        "properties": {
+          "path": {
+            "description": "Memory path to read",
+            "type": "string"
+          },
+          "count": {
+            "default": 50,
+            "description": "Maximum number of memories to return",
+            "type": "integer"
+          },
+          "type": {
+            "default": "all",
+            "description": "\"user\", \"context\", or \"all\"",
+            "type": "string"
+          },
+          "include_children": {
+            "default": true,
+            "description": "Include memories under child paths",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "list_memories",
+      "description": "List all stored memories for the user, including IDs and timestamps.",
+      "parameters": {
+        "properties": {},
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_memory",
+      "description": "Apply a batch of memory changes after learning enduring information.\n\nUse type \"user\" for facts, preferences, or instructions about the user.\nUse type \"context\" for other durable context that may help future chats.\nDo not save one-off activity, meals, routine daily events, temporary mood, or other short-lived details\nunless the user explicitly asks you to remember them.\nPath is optional. Use it as a stable memory address to group related memories.\nPrefer an existing path from list_memory_paths when one fits.\nLeave path empty when no useful grouping is clear.\n\nOperation shapes:\n- {\"action\": \"add\", \"content\": \"...\", \"type\": \"user\"|\"context\", \"path\": \"...\"}\n- {\"action\": \"replace\", \"id\": \"...\", \"content\": \"...\", \"type\": \"user\"|\"context\", \"path\": \"...\"}\n- {\"action\": \"move\", \"id\": \"...\", \"path\": \"...\"}\n- {\"action\": \"remove\", \"id\": \"...\"}",
+      "parameters": {
+        "properties": {
+          "operations": {
+            "description": "Memory operations to apply in one request",
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "operations"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_memory",
+      "description": "Save enduring information that can improve future chats.\n\nSave stable preferences, goals, projects, relationships, habits, and standing instructions.\nDo not save one-off activity, meals, routine daily events, temporary mood, or other short-lived details\nunless the user explicitly asks you to remember them.",
+      "parameters": {
+        "properties": {
+          "content": {
+            "description": "The memory content to store",
+            "type": "string"
+          },
+          "type": {
+            "default": "user",
+            "description": "Use \"user\" for facts/preferences about the user, or \"context\" for other durable context",
+            "type": "string"
+          },
+          "path": {
+            "description": "Optional stable memory address for grouping related memories",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "replace_memory_content",
+      "description": "Update an existing saved memory by its ID when its content needs correction.",
+      "parameters": {
+        "properties": {
+          "memory_id": {
+            "description": "The ID of the memory to update",
+            "type": "string"
+          },
+          "content": {
+            "description": "The new content for the memory",
+            "type": "string"
+          },
+          "type": {
+            "description": "Optional \"user\" or \"context\" type for the updated memory",
+            "type": "string"
+          },
+          "path": {
+            "description": "Optional stable memory address for grouping related memories",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memory_id",
+          "content"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "delete_memory",
+      "description": "Delete a saved memory by its ID.",
+      "parameters": {
+        "properties": {
+          "memory_id": {
+            "description": "The ID of the memory to delete",
+            "type": "string"
+          }
+        },
+        "required": [
+          "memory_id"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "execute_code",
+      "description": "Execute Python code in a sandboxed environment and return the output.\nUse this to perform calculations, data analysis, generate visualizations,\nor run any Python code that would help answer the user's question.",
+      "parameters": {
+        "properties": {
+          "code": {
+            "description": "The Python code to execute",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_skill",
+      "description": "Create a private workspace skill with SKILL.md and optional UTF-8 supporting files. No terminal is needed.",
+      "parameters": {
+        "properties": {
+          "id": {
+            "description": "Unique lowercase skill slug.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name.",
+            "type": "string"
+          },
+          "content": {
+            "description": "Complete SKILL.md text, including name and description frontmatter.",
+            "type": "string"
+          },
+          "files": {
+            "description": "Optional supporting files, each with path and content. UTF-8 text only.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "content": {
+                  "type": "string"
+                },
+                "encoding": {
+                  "const": "base64",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "content"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "commit_message": {
+            "description": "Optional description of this save.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "content"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "notify",
+      "description": "Send a notification to the user's configured notification target.",
+      "parameters": {
+        "properties": {
+          "message": {
+            "description": "Notification body.",
+            "type": "string"
+          },
+          "target": {
+            "default": "",
+            "description": "Optional target id or name. Empty uses the default target.",
+            "type": "string"
+          },
+          "title": {
+            "default": "",
+            "description": "Optional notification title.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_docx",
+      "description": "Create a Word (.docx) document in the Kanton Basel-Stadt layout from markdown. This writes a NEW file from scratch.\nTo change a Word file the user attached, use read_docx and edit_docx instead: they keep its layout and mark the\nchanges. The file is attached to your reply as a download automatically. Use when the user asks for a Word\ndocument, a letter, a report, or any .docx file.\n\nWrite ordinary markdown: '#', '##', '###' headings (Word numbers them 1., 1.1, 1.1.1, so do not number them\nyourself); paragraphs separated by a blank line; **bold**, *italic*, ~~struck~~, `code` and [links](https://...);\n'-' and '1.' lists, nested by indenting two or three spaces; tables with a header row ('| a | b |' then\n'|---|---|'; ':' in the separator aligns a column, e.g. '|--:|' right); '>' quotes; fenced code blocks.\nImages and HTML are not supported.",
+      "parameters": {
+        "properties": {
+          "content": {
+            "description": "The document body as markdown, without the title.",
+            "type": "string"
+          },
+          "title": {
+            "description": "The document title, shown unnumbered above the body.",
+            "type": "string"
+          },
+          "filename": {
+            "description": "Optional file name (\".docx\" is appended if missing).",
+            "type": "string"
+          },
+          "new_document": {
+            "default": false,
+            "description": "Set to true only when the user wants a separate new file although a .docx file is attached.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_xlsx",
+      "description": "Create an Excel (.xlsx) spreadsheet from tabular data. This writes a NEW file from scratch. To change an Excel file\nthe user attached, use read_xlsx and edit_xlsx instead: they keep its layout and formatting. The file is attached\nto your reply as a download automatically. Use when the user asks for an Excel file, a\nspreadsheet, or tabular export.\n\nWith headers, the data becomes an Excel table with filter buttons and a frozen header row. Give numbers as\nnumbers (1250, 0.25), not as formatted text; dates as \"2026-10-15\"; formulas as text starting with \"=\",\ne.g. \"=SUM(B2:B5)\". Text that is plainly a number (\"1200\", \"0.35\", \"-5\", \"1e3\", \"1'200\", \"1 200\", \"15 %\") is\nstored as a number anyway. It stays text when it has a leading zero (\"0041\"), is a formula, or sits in a column\nwhose header names an identifier (PLZ, Nr, ID, Tel, AHV, IBAN).",
+      "parameters": {
+        "properties": {
+          "rows": {
+            "description": "The data as a list of rows; each row is a list of cell values (strings or numbers).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "headers": {
+            "description": "Column titles for the first row. Give them whenever the columns have names.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sheet_name": {
+            "description": "Optional worksheet name.",
+            "type": "string"
+          },
+          "filename": {
+            "description": "Optional file name (\".xlsx\" is appended if missing).",
+            "type": "string"
+          },
+          "new_document": {
+            "default": false,
+            "description": "Set to true only when the user wants a separate new file although a .xlsx file is attached.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rows"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_pptx",
+      "description": "Create a PowerPoint (.pptx) presentation in the Kanton Basel-Stadt layout from markdown. This writes a NEW file\nfrom scratch. To change a PowerPoint file the user attached, use read_pptx and edit_pptx instead: they keep its\nlayout and formatting. The file is attached to your reply as a download automatically. Use when the user asks\nfor slides, a deck, or a .pptx file.\n\nEvery '## ' heading starts a new slide and is its title. Below it write the slide's content in markdown: short\nparagraphs, '-' bullets (nested by indenting two spaces), '1.' numbered lists, '### ' bold subheadings, **bold**,\n*italic*, [links](https://...) and tables with a header row ('| a | b |' then '|---|---|'). A '## ' heading with\nnothing below it becomes a section divider slide. Keep each slide to about six short bullets; the text shrinks\nto fit, so split long content over several slides.",
+      "parameters": {
+        "properties": {
+          "content": {
+            "description": "The slides as markdown, one '## ' heading per slide, without the deck title.",
+            "type": "string"
+          },
+          "title": {
+            "description": "The deck title, shown on a title slide and in the footer of every slide.",
+            "type": "string"
+          },
+          "subtitle": {
+            "description": "Optional subtitle for the title slide.",
+            "type": "string"
+          },
+          "filename": {
+            "description": "Optional file name (\".pptx\" is appended if missing).",
+            "type": "string"
+          },
+          "new_document": {
+            "default": false,
+            "description": "Set to true only when the user wants a separate new file although a .pptx file is attached.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_pdf",
+      "description": "Create a PDF in the Kanton Basel-Stadt layout from markdown. It looks the same as the Word document create_docx\nmakes. The file is attached to your reply as a download automatically. Use when the user asks for a PDF.\n\nWrite ordinary markdown: '#', '##', '###' headings (numbered 1., 1.1, 1.1.1, so do not number them yourself);\nparagraphs separated by a blank line; **bold**, *italic*, ~~struck~~, `code` and [links](https://...); '-' and\n'1.' lists, nested by indenting two or three spaces; tables with a header row ('| a | b |' then '|---|---|');\n'>' quotes; fenced code blocks. Images and HTML are not supported.",
+      "parameters": {
+        "properties": {
+          "content": {
+            "description": "The document body as markdown, without the title.",
+            "type": "string"
+          },
+          "title": {
+            "description": "The document title, shown unnumbered above the body.",
+            "type": "string"
+          },
+          "filename": {
+            "description": "Optional file name (\".pdf\" is appended if missing).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "edit_docx",
+      "description": "Edit a Word (.docx) file in this chat and attach the edited copy to your\nreply. Every change is a tracked change the user accepts or rejects in Word;\neverything you do not touch stays exactly as it was.\n\nCan:\n- reword a paragraph: give its number and the new wording; only the words that\ndiffer become tracked changes, and unchanged words keep their formatting.\nKeep every [Bild/Objekt] and [Fussnote] of the paragraph in its place\n- replace or delete text, also in tables and text boxes, once or everywhere\n- insert paragraphs before or after a paragraph, in that paragraph's style;\nafter a heading, in the style of the body text that follows it\n(**bold** and *italic* in inserted text become formatting)\n- delete whole paragraphs\n- add Word comments\nCannot:\n- edit an upload attached in focused retrieval mode; the user has to choose\n«Gesamtes Dokument verwenden» on the file first (the tool says so)\n- edit headers, footers, footnotes or endnotes\n- change the formatting, style or layout of existing text\n- add, change or remove images, tables, rows or columns\n- change the text of a field (page number, date, cross-reference) or text\nacross an image\n- open .doc files (only .docx)\n\nCall read_docx first and pass its version. Paragraph numbers and search text\nrefer to that version. All edits are matched against it, not against each\nother's results, and two edits may not change the same text.\n\nPut every change to this file into one call. A chat keeps one edited copy per\nfile: the first call creates it, every later call overwrites it. Before each\nfurther call, read_docx again (naming the original is fine, it shows the copy): the\ncopy's numbering and version change with every edit. Never call edit_docx\nseveral times at once for the same file.\n\nEach edit is an object with an \"action\":\n- {\"action\": \"rewrite\", \"paragraph\": 12, \"text\": \"the whole paragraph in its new wording\"}\nPreferred for rewording, shortening or correcting a paragraph.\n- {\"action\": \"replace\", \"find\": \"exact text\", \"replace\": \"new text\"} replaces text\nwithin one paragraph. An empty \"replace\" deletes it. \"all\": true replaces every\noccurrence in the document.\n- {\"action\": \"insert\", \"paragraph\": 12, \"text\": \"new paragraph\", \"position\": \"after\"}\nadds paragraphs after (or \"before\") paragraph 12. Separate several with newlines.\n- {\"action\": \"delete_paragraph\", \"paragraph\": 12} removes paragraph 12.\n- {\"action\": \"comment\", \"find\": \"exact text\", \"comment\": \"note\"} adds a Word comment.\nEvery edit can carry a \"comment\" that explains the change to the user.\n\nThe result shows every changed paragraph before and after. Check it against the\nrequest; when the layout matters, look at the pages with render_docx. To fix something or change more, call read_docx\nagain, then edit_docx with the version it returns; that overwrites the copy.",
+      "parameters": {
+        "properties": {
+          "edits": {
+            "description": "List of edit objects as described above.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "version": {
+            "default": "",
+            "description": "The version that read_docx returned for this file.",
+            "type": "string"
+          },
+          "file_name": {
+            "description": "Name of the .docx file to edit. Optional; defaults to the newest .docx in the chat.",
+            "type": "string"
+          },
+          "filename": {
+            "description": "Optional name for the edited copy, used only when the chat's copy is first created. Defaults to the original name plus \"(bearbeitet)\". Slashes and special characters are replaced, long names shortened.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "edits"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_docx",
+      "description": "Read the full text of a Word (.docx) file in this chat, one numbered paragraph\nper line, with paragraph style and table cells marked. Text in tracked changes\nshows as it reads once they are accepted. Headers, footers and the text of\nfootnotes are not included; an image shows as [Bild/Objekt], a footnote\nreference as [Fussnote].\nCall this before edit_docx: it returns the paragraph numbers and the version\nthat edit_docx needs. Also use it to check an edited copy: pass that copy's\nname as file_name.",
+      "parameters": {
+        "properties": {
+          "file_name": {
+            "description": "Name of the .docx file, e.g. the edited copy's name. Optional; defaults to the newest .docx in the chat.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "render_docx",
+      "description": "Look at pages of a Word (.docx) file in this chat as images. LibreOffice lays\nthe pages out with fonts that have the same widths as Word's, so line and page\nbreaks match Word closely but not always exactly. Tracked changes show as\ncoloured text: insertions underlined, deletions struck through.\nUse it after edit_docx when the layout matters: tables, lists, headings, page\nbreaks, or when the user asks how the document looks. The user sees the images too.",
+      "parameters": {
+        "properties": {
+          "file_name": {
+            "description": "Name of the .docx file, e.g. the edited copy's name. Optional; defaults to the newest .docx in the chat.",
+            "type": "string"
+          },
+          "pages": {
+            "default": "",
+            "description": "Pages to show, e.g. \"1-2\" or \"3,5\". Optional; defaults to the first pages.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "edit_pptx",
+      "description": "Edit the text of a PowerPoint (.pptx) file in this chat and attach the edited\ncopy to your reply. Everything you do not touch stays exactly as it was.\nPowerPoint has no tracked changes, so the copy does not mark what changed:\ntell the user yourself what you changed.\n\nCan:\n- reword a paragraph: give slide, paragraph number and the new wording; only\nthe words that differ change, the rest keeps its formatting\n- replace or delete text in titles, text boxes, placeholders, groups and table\ncells, once or everywhere\n- insert paragraphs (bullets) before or after a paragraph, with its bullet\nlevel and formatting (**bold** and *italic* in inserted text become formatting)\n- delete paragraphs\nCannot:\n- edit an upload attached in focused retrieval mode; the user has to choose\n«Gesamtes Dokument verwenden» on the file first (the tool says so)\n- add, delete, duplicate or reorder slides\n- change images, charts, SmartArt, shapes, design, layout or formatting\n- edit speaker notes or text inside charts and images\n- change text across a field (slide number, date)\n- make text fit: a longer text can overflow its box (the result warns you)\n- open .ppt files (only .pptx)\n\nCall read_pptx first and pass its version. Slide numbers, paragraph numbers and\nsearch text refer to that version. All edits are matched against it, not\nagainst each other's results, and two edits may not change the same text.\n\nPut every change to this file into one call. A chat keeps one edited copy per\nfile: the first call creates it, every later call overwrites it. Before each\nfurther call, read_pptx again (naming the original is fine, it shows the copy): the\ncopy's numbering and version change with every edit. Never call edit_pptx\nseveral times at once for the same file.\n\nEach edit is an object with an \"action\":\n- {\"action\": \"rewrite\", \"slide\": 2, \"paragraph\": 3, \"text\": \"the paragraph in its new wording\"}\nPreferred for rewording, shortening or correcting.\n- {\"action\": \"replace\", \"find\": \"exact text\", \"replace\": \"new text\"} replaces text\nwithin one paragraph; \"slide\" limits the search, \"all\": true replaces every\noccurrence, an empty \"replace\" deletes the text.\n- {\"action\": \"insert\", \"slide\": 2, \"paragraph\": 3, \"text\": \"new bullet\", \"position\": \"after\"}\nadds paragraphs after (or \"before\") that paragraph. Separate several with newlines.\n- {\"action\": \"delete_paragraph\", \"slide\": 2, \"paragraph\": 3} removes that paragraph.\n\nThe result shows every changed paragraph before and after, and warns when a text\nbox may overflow. Check it against the request, then look at the changed slides\nwith render_pptx. To fix something or change more, call read_pptx\nagain, then edit_pptx with the version it returns; that overwrites the copy.",
+      "parameters": {
+        "properties": {
+          "edits": {
+            "description": "List of edit objects as described above.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "version": {
+            "default": "",
+            "description": "The version that read_pptx returned for this file.",
+            "type": "string"
+          },
+          "file_name": {
+            "description": "Name of the .pptx file to edit. Optional; defaults to the newest .pptx in the chat.",
+            "type": "string"
+          },
+          "filename": {
+            "description": "Optional name for the edited copy, used only when the chat's copy is first created. Defaults to the original name plus \"(bearbeitet)\". Slashes and special characters are replaced, long names shortened.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "edits"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_pptx",
+      "description": "Read all text of a PowerPoint (.pptx) file in this chat, slide by slide, with\nparagraph numbers per slide: titles, text boxes, placeholders, groups and table\ncells, plus speaker notes (read only). Text inside images and charts is not\nincluded.\nCall this before edit_pptx: it returns the slide and paragraph numbers and the\nversion that edit_pptx needs. Also use it to check an edited copy: pass that\ncopy's name as file_name.",
+      "parameters": {
+        "properties": {
+          "file_name": {
+            "description": "Name of the .pptx file, e.g. the edited copy's name. Optional; defaults to the newest .pptx in the chat.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "render_pptx",
+      "description": "Look at slides of a PowerPoint (.pptx) file in this chat as images.\nLibreOffice draws them with fonts that have the same widths as Office's, so\ntext that overflows or wraps differently shows up as it would in PowerPoint;\nsmall differences in effects and some fonts are possible.\nUse it after edit_pptx on every changed slide: check that text fits its box,\nnothing overlaps or is cut off, and bullets look right. Also use it when the\nuser asks how a slide looks. The user sees the images too.",
+      "parameters": {
+        "properties": {
+          "file_name": {
+            "description": "Name of the .pptx file, e.g. the edited copy's name. Optional; defaults to the newest .pptx in the chat.",
+            "type": "string"
+          },
+          "slides": {
+            "default": "",
+            "description": "Slides to show, e.g. \"2\" or \"1-3,5\". Optional; defaults to the first slides.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "edit_xlsx",
+      "description": "Write values or formulas into cells of an Excel (.xlsx) file in this chat and\nattach the edited copy to your reply. Every cell you do not write keeps its\nvalue, formula and number format, and rich text (partly bold or coloured\ntext) stays as it is. Saving cannot keep charts, images, pivot tables, macros,\ndropdown lists referring to other sheets, data bars, icon sets or sparklines,\nso the tool refuses workbooks that have them. The copy does not mark which\ncells changed: tell the user yourself.\n\nCan:\n- set, overwrite or clear single cells, on any sheet\n- write a block of rows starting at a cell, also beyond the current data\n(e.g. append rows below a table)\n- write formulas (a string starting with \"=\"); LibreOffice computes their\nresults for this tool's result, Excel recalculates them on open.\nUse English function names and commas, as Excel stores them, whatever\nlanguage it shows: \"=SUMIFS(B:B,A:A,\"Basel\")\", not \"=SUMMEWENNS(B:B;A:A;...)\".\nNewer functions such as XLOOKUP, TEXTJOIN or IFS work as written.\n- write dates as a formula with a date format:\n{\"cell\": \"C2\", \"value\": \"=DATE(2026,3,1)\", \"format\": \"dd.mm.yyyy\"}\nCannot:\n- edit an upload attached in focused retrieval mode; the user has to choose\n«Gesamtes Dokument verwenden» on the file first (the tool says so)\n- insert or delete rows, columns or sheets, sort or filter\n(to add a row above a total row, write the new row where the total row is and\nwrite the total row again one row lower, with formulas that include the new row)\n- change the formatting of existing cells, column widths, merged ranges or charts\n(new cells take their neighbours' look; \"format\" sets a number format)\n- write functions that spill over several cells (FILTER, SORT, UNIQUE, SEQUENCE, ...)\n- edit workbooks with charts, images, pivot tables, macros, dropdown lists\nreferring to other sheets, data bars, icon sets or sparklines (it refuses\nthem, because saving would remove them)\n- clear the header cell of an Excel table (writing a new header text renames\nthe table column)\n- open .xls or .xlsm files (only .xlsx)\n\nCall read_xlsx first and pass its version. Two edits may not write the same cell.\n\nPut every change to this file into one call. A chat keeps one edited copy per\nfile: the first call creates it, every later call overwrites it. Before each\nfurther call, read_xlsx again (naming the original is fine, it shows the copy): the\ncopy's numbering and version change with every edit. Never call edit_xlsx\nseveral times at once for the same file.\n\nEach edit is an object:\n- {\"sheet\": \"Blatt1\", \"cell\": \"B4\", \"value\": 1250} sets one cell. Numbers as numbers,\ntext as text, a string starting with \"=\" is a formula, null or \"\" clears the cell.\n- {\"sheet\": \"Blatt1\", \"cell\": \"A10\", \"rows\": [[\"Total\", \"=SUM(B2:B9)\"], [\"Quelle\", \"BFS\"]]}\nwrites a block of rows starting at that cell.\n\"sheet\" is optional and defaults to the active sheet. \"format\" sets the Excel number\nformat of the written cells, e.g. \"0.0%\" for a share, \"#,##0\" for amounts. Cells that\nwere empty take font, fill and borders from their neighbour to the left (or above),\nand numbers take the number format of the cell above.\n\nThe result lists every changed cell as \"old → new\", the computed result of every\nformula you wrote, and any error value (#NAME?, #REF!, #DIV/0!, ...) the edit\ncaused anywhere in the workbook. Check it against the request. To fix something or change more, call read_xlsx\nagain, then edit_xlsx with the version it returns; that overwrites the copy.",
+      "parameters": {
+        "properties": {
+          "edits": {
+            "description": "List of edit objects as described above.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "version": {
+            "default": "",
+            "description": "The version that read_xlsx returned for this file.",
+            "type": "string"
+          },
+          "file_name": {
+            "description": "Name of the .xlsx file to edit. Optional; defaults to the newest .xlsx in the chat.",
+            "type": "string"
+          },
+          "filename": {
+            "description": "Optional name for the edited copy, used only when the chat's copy is first created. Defaults to the original name plus \"(bearbeitet)\". Slashes and special characters are replaced, long names shortened.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "edits"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_xlsx",
+      "description": "Read the cells of an Excel (.xlsx) file in this chat: every sheet, every\nnon-empty cell with its A1 reference, formulas with their last computed value.\nFormatting, charts, images and comments are not included.\nCall this before edit_xlsx: it returns the cell references and the version\nthat edit_xlsx needs. Also use it to check an edited copy: pass that copy's\nname as file_name.\nFormula results come from the file; when it has none (an edited copy), LibreOffice computes them.",
+      "parameters": {
+        "properties": {
+          "file_name": {
+            "description": "Name of the .xlsx file, e.g. the edited copy's name. Optional; defaults to the newest .xlsx in the chat.",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+]

@@ -1,0 +1,264 @@
+[
+  {
+    "id": "h-01",
+    "question": "Ich habe nach einem verwaltungsinternen Stellenwechsel eine Probezeit vereinbart. Mit welcher Frist kann ich in dieser Probezeit kündigen?",
+    "facts": [
+      {
+        "answer": [
+          "§ 28",
+          "Personalgesetz"
+        ],
+        "where": [
+          [
+            "SG_162.110.md",
+            "gelten die Kündigungsfristen gemäss § 28 des Personalgesetzes"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "einen Monat",
+          "1 Monat",
+          "einem Monat"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "im ersten Anstellungsjahr einen Monat"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h-02",
+    "question": "Mir wurde fristlos gekündigt. Hat ein Rekurs dagegen aufschiebende Wirkung, und unter welcher Voraussetzung ist eine fristlose Auflösung überhaupt zulässig?",
+    "facts": [
+      {
+        "answer": [
+          "aufschiebende"
+        ],
+        "where": [
+          [
+            "SG_162.110.md",
+            "kommt keine aufschiebende Wirkung zu"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "Treu und Glauben",
+          "zugemutet",
+          "unzumutbar"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "nach Treu und Glauben die Fortsetzung des Arbeitsverhältnisses nicht mehr zugemutet"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h-03",
+    "question": "Welche Rechte habe ich, bevor die Anstellungsbehörde Massnahmen wegen ungenügender Leistung anordnet, und welche Massnahmen darf sie anordnen?",
+    "facts": [
+      {
+        "answer": [
+          "Stellungnahme",
+          "rechtliches Gehör",
+          "Rechtliches Gehör"
+        ],
+        "where": [
+          [
+            "SG_162.110.md",
+            "Gelegenheit zur Stellungnahme zu geben"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "Verweis"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "schriftlichen Verweis oder die Änderung des Aufgabengebietes"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h-04",
+    "question": "Gegen mich läuft wegen meiner Arbeit ein Strafverfahren. Wer entscheidet nach der Anklageerhebung über meinen Rechtsschutz, und was regelt das Personalgesetz dazu?",
+    "facts": [
+      {
+        "answer": [
+          "Regierungsrat"
+        ],
+        "where": [
+          [
+            "SG_162.110.md",
+            "entscheidet der Regierungsrat über die Gewährung von Rechtsschutz"
+          ],
+          [
+            "SG_162.100.md",
+            "Der Regierungsrat entscheidet über die Art und den Umfang des Rechtsschutzes"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "Haftungsgesetz",
+          "Art und den Umfang",
+          "Art und Umfang"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "Der Regierungsrat entscheidet über die Art und den Umfang des Rechtsschutzes"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "h-05",
+    "question": "Wenn für den Bereich Staat der Pensionskasse Sanierungsmassnahmen nötig sind: Was muss der Arbeitgeber laut Lohngesetz tragen, und ab welchem Deckungsgrad muss die Pensionskasse Massnahmen vorsehen?",
+    "facts": [
+      {
+        "answer": [
+          "wirtschaftliche Last",
+          "gleiche"
+        ],
+        "where": [
+          [
+            "SG_164.100.md",
+            "mindestens die gleiche wirtschaftliche Last zu tragen wie die Versicherten"
+          ]
+        ]
+      },
+      {
+        "answer": [
+          "100"
+        ],
+        "where": [
+          [
+            "SG_166.100.md",
+            "bestimmte Deckungsgrad unter 100% liegt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r-01",
+    "question": "Muss ich ein Arztzeugnis bringen, wenn ich zwei Tage krank bin?",
+    "facts": [
+      {
+        "answer": [
+          "vierten"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "ab dem vierten Arbeitstag ein Arztzeugnis"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r-02",
+    "question": "Wie viel bekomme ich pro Stunde, wenn ich am Sonntag Bereitschaftsdienst habe und nur erreichbar sein muss?",
+    "facts": [
+      {
+        "answer": [
+          "5.70",
+          "5,70"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Sonn- und Feiertagen Fr. 5.70 pro Stunde"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r-03",
+    "question": "Was passiert mit meinen Plusstunden, wenn ich kündige?",
+    "facts": [
+      {
+        "answer": [
+          "verfällt",
+          "verfallen"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Ein verbleibender positiver Gleitzeitsaldo verfällt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r-04",
+    "question": "Ab wie vielen Stunden Arbeit am Tag muss ich eine Mittagspause machen?",
+    "facts": [
+      {
+        "answer": [
+          "sieben",
+          "7 Stunden"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "Bei einer mehr als siebenstündigen Tagesarbeitszeit muss eine unbezahlte Verpflegungspause"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r-05",
+    "question": "Kriege ich mehr Geld, wenn mein Chef mich an einem Feiertag arbeiten lässt?",
+    "facts": [
+      {
+        "answer": [
+          "18.40",
+          "18,40"
+        ],
+        "where": [
+          [
+            "SG_162.200.md",
+            "an Feiertagen Fr. 18.40 pro Stunde"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "r-06",
+    "question": "Darf mich mein Chef einfach an einen anderen Arbeitsplatz versetzen, wenn es im Team nicht läuft?",
+    "facts": [
+      {
+        "answer": [
+          "Aufgabengebiet",
+          "Aufgabengebietes",
+          "vorsorglich"
+        ],
+        "where": [
+          [
+            "SG_162.100.md",
+            "Änderung des Aufgabengebietes am selben oder an einem anderen Arbeitsplatz"
+          ]
+        ]
+      }
+    ]
+  }
+]

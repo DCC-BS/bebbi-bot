@@ -1,0 +1,25 @@
+{
+  "type": "mcp",
+  "url": "https://mcp.opencaselaw.ch",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "bearer",
+  "key": "none",
+  "info": {
+    "id": "opencaselaw",
+    "name": "OpenCaseLaw",
+    "description": "Fragen zur Schweizer Rechtsprechung und Gesetzgebung: Entscheide, Leitentscheide und Gesetzesartikel."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ],
+    "function_name_filter_list": "search_decisions,get_decision,get_decisions,get_case_brief,list_courts,get_statistics,get_decision_structure,get_erwaegung,get_regeste,find_relevant_erwaegung,find_citations,find_appeal_chain,find_leading_cases,analyze_legal_trend,get_law,search_laws,get_legislation,search_legislation,browse_legislation_changes,get_article_history,get_article_purpose,get_doctrine,get_commentary,search_commentaries,get_materialien,search_materialien,search_botschaft,search_practice,get_practice,cite,search_scholarship,get_scholarship,get_scholarship_full_text,list_scholarship_sources,find_scholarship_citing_statute,find_scholarship_citing_decision"
+  }
+}

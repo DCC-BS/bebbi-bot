@@ -1,0 +1,5 @@
+[budget]
+p95_ms = 150
+peak_rss_mb = 40
+loop_lag_ms = 50
+required_limits = []

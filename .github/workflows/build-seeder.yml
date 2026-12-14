@@ -1,0 +1,105 @@
+name: Build & Push Seeder to GHCR
+
+on:
+  # Manual seeder-only build, e.g. to republish without a content change.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Extra image tag (optional, e.g. v0.11.4). <build time>-<short commit>, sha-<short commit> and latest are always pushed.'
+        required: false
+        type: string
+  # Seeder content (prompts, models, tools, ...) changes more often than the Open WebUI
+  # version, so a merge to main rebuilds just the seeder image.
+  push:
+    branches: [main]
+    paths:
+      - 'seeder/**'
+      - 'image/site-packages/bebbi_bot_governance/org.py'
+      - 'image/site-packages/bebbi_bot_governance/policy.py'
+      - 'tests/seeder/**'
+  # Called by build-and-push.yml to tag the seeder with the Open WebUI version.
+  workflow_call:
+    inputs:
+      tag:
+        required: false
+        type: string
+      stamp:
+        description: 'UTC build time YYYYMMDDHHMM of the immutable tag (default: now)'
+        required: false
+        type: string
+
+jobs:
+  # mise run ci: lockfile, ruff format/lint, ty, pytest.
+  test:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  seeder:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # <UTC build time YYYYMMDDHHMM>-<short commit> is never pushed twice and sorts by time: the private
+      # deployment repository pins it with its digest and Renovate proposes the next one. sha-<short commit> and latest stay for humans.
+      - name: Compute image tags
+        env:
+          EXTRA_TAG: ${{ inputs.tag }}
+          STAMP: ${{ inputs.stamp }}
+        run: |
+          IMAGE="ghcr.io/$(echo ${{ github.repository_owner }} | tr '[:upper:]' '[:lower:]')/open-webui-seeder"
+          IMMUTABLE_TAG="${STAMP:-$(date -u +%Y%m%d%H%M)}-${GITHUB_SHA::7}"
+          echo "IMMUTABLE_TAG=$IMMUTABLE_TAG" >> "$GITHUB_ENV"
+          {
+            echo "TAGS<<EOF"
+            echo "$IMAGE:$IMMUTABLE_TAG"
+            echo "$IMAGE:sha-${GITHUB_SHA::7}"
+            echo "$IMAGE:latest"
+            if [ -n "$EXTRA_TAG" ]; then
+              echo "$IMAGE:$EXTRA_TAG"
+            fi
+            echo "EOF"
+          } >> "$GITHUB_ENV"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push Seeder Docker Image
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./seeder
+          file: ./seeder/Dockerfile
+          build-contexts: |
+            governance=./image/site-packages/bebbi_bot_governance
+          push: true
+          tags: ${{ env.TAGS }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ env.IMMUTABLE_TAG }}
+
+      - name: Summary
+        run: |
+          {
+            echo "### Seeder image"
+            echo ""
+            echo "For the private deployment repository (\`seeder.image.tag\`):"
+            echo ""
+            echo "\`\`\`"
+            echo "${IMMUTABLE_TAG}@${{ steps.build.outputs.digest }}"
+            echo "\`\`\`"
+          } >> "$GITHUB_STEP_SUMMARY"

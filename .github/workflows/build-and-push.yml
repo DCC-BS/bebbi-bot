@@ -1,0 +1,143 @@
+name: Build & Push to GHCR
+
+on:
+  workflow_dispatch:
+    inputs:
+      openwebui_version:
+        description: 'Open WebUI release tag to build on, without -slim (e.g. v0.13.5)'
+        required: true
+        type: string
+
+jobs:
+  # mise run ci: lockfile, ruff format/lint, ty, pytest.
+  test:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  # One build time for both images, so the Open WebUI image and the seeder of one dispatch carry the same stamp.
+  stamp:
+    runs-on: ubuntu-latest
+    outputs:
+      stamp: ${{ steps.stamp.outputs.stamp }}
+    steps:
+      - id: stamp
+        run: echo "stamp=$(date -u +%Y%m%d%H%M)" >> "$GITHUB_OUTPUT"
+
+  # Starts the image built from this commit with every hook in strict mode and runs seeder and janitor against it.
+  e2e:
+    uses: ./.github/workflows/image-e2e.yml
+    permissions:
+      contents: read
+    with:
+      openwebui_version: ${{ github.event.inputs.openwebui_version }}
+
+  open-webui:
+    needs: [test, e2e, stamp]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set Repository Owner Lowercase
+        run: echo "REPOSITORY_OWNER_LOWERCASE=$(echo ${{ github.repository_owner }} | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
+      # <version>-slim-<UTC build time YYYYMMDDHHMM>-<short commit>: never pushed twice, sortable by Renovate
+      # (the private deployment repository pins it with its digest). <version>-slim and latest-slim keep moving.
+      - name: Immutable image tag
+        env:
+          VERSION: ${{ github.event.inputs.openwebui_version }}
+          STAMP: ${{ needs.stamp.outputs.stamp }}
+        run: echo "IMMUTABLE_TAG=${VERSION}-slim-${STAMP}-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Create and push git tag
+        id: tag
+        run: |
+          TAG="${{ github.event.inputs.openwebui_version }}"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists, skipping"
+            echo "tag_created=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git tag -a "$TAG" -m "Build for open-webui $TAG"
+            git push origin "$TAG"
+            echo "tag_created=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # gh is preinstalled on the runner; replaces the archived actions/create-release.
+      - name: Create GitHub Release
+        if: steps.tag.outputs.tag_created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.inputs.openwebui_version }}
+        run: |
+          gh release create "$TAG" --verify-tag --title "Release $TAG" --notes-file - <<EOF
+          Built for open-webui $TAG.
+
+          Docker images pushed to GHCR:
+          - \`open-webui:$TAG-slim-<build time>-<commit>\` (built on the upstream slim image; the exact tag and digest are in the run summary)
+          - \`open-webui-seeder:<build time>-<commit>\`
+          EOF
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Slim only. The -slim suffix keeps these apart from the earlier full-image tags; see docs/image.md.
+      - name: Build and Push Open WebUI Docker Image
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: "."
+          file: ./image/Dockerfile
+          push: true
+          build-args: |
+            OPEN_WEBUI_VERSION=${{ github.event.inputs.openwebui_version }}
+            UID=1001
+            GID=1001
+            NUXT_PUBLIC_USER_DOCS_URL=${{ secrets.NUXT_PUBLIC_USER_DOCS_URL }}
+          tags: |
+            ghcr.io/${{ env.REPOSITORY_OWNER_LOWERCASE }}/open-webui:${{ env.IMMUTABLE_TAG }}
+            ghcr.io/${{ env.REPOSITORY_OWNER_LOWERCASE }}/open-webui:${{ github.event.inputs.openwebui_version }}-slim
+            ghcr.io/${{ env.REPOSITORY_OWNER_LOWERCASE }}/open-webui:latest-slim
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ env.IMMUTABLE_TAG }}
+
+      - name: Summary
+        run: |
+          {
+            echo "### Open WebUI image"
+            echo ""
+            echo "For the private deployment repository (\`open-webui.image.tag\`):"
+            echo ""
+            echo "\`\`\`"
+            echo "${IMMUTABLE_TAG}@${{ steps.build.outputs.digest }}"
+            echo "\`\`\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # Same seeder build as a merge to main, plus a tag matching the Open WebUI version.
+  seeder:
+    needs: [stamp, e2e]
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/build-seeder.yml
+    with:
+      tag: ${{ github.event.inputs.openwebui_version }}
+      stamp: ${{ needs.stamp.outputs.stamp }}

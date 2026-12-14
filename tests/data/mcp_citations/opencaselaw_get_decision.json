@@ -1,0 +1,69 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "# [ZB.2019.6](https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2019.700)\n**Court:** bs_appellationsgericht | **Date:** 2019-09-24 | **Published:** 2019-10-02 | **Language:** de\n**cli:ch:** `cli:ch:bs:appellationsgericht:ZB.2019.6`\n\n## Citation — copy verbatim (do NOT reconstruct)\n- DE: `Appellationsgericht BS ZB.2019.6 vom 24. September 2019`\n- FR: `Appellationsgericht BS ZB.2019.6 du 24 septembre 2019`\n- IT: `Appellationsgericht BS ZB.2019.6 del 24 settembre 2019`\n- URL: [https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2019.700](https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2019.700)\n- Markdown link — embed this verbatim when citing this decision in your reply: [Appellationsgericht BS ZB.2019.6 vom 24. September 2019](https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2019.700)\n\n**Chamber:** ZB\n**Title:** Anfechtung des Anfangsmietzinses\n\n**Source:** [Originalquelle](https://rechtsprechung.gerichte.bs.ch/cgi-bin/nph-omniscgi.exe?OmnisPlatform=WINDOWS&WebServerUrl=&WebServerScript=/cgi-bin/nph-omniscgi.exe&OmnisLibrary=JURISWEB&OmnisClass=rtFindinfoWebHtmlService&OmnisServer=JURISWEB,7000&Parametername=WEB&Schema=BS_FI_WEB&Source=&Aufruf=getMarkupDocument&cSprache=DE&nF30_KEY=68233&W10_KEY=3052850&nTrefferzeile=508&Template=search_result_document.html)\n\n**Citations:** 4A_1/2014, 4A_453/2015, 4A_691/2015, 4A_93/2017, 4C.367/2001, BGE 114 II 165, BGE 118 II 422, BGE 121 III 397, BGE 136 III 82, BGE 142 III 442, MG.2018.39\n\n**Citation graph:** Cited by 0 decisions | Cites 12 decisions\n\n## Preparatory materials (Botschaft) for cited articles\n_Federal Council Botschaft for the provisions this decision applies — for statutory interpretation (R4) call `get_article_purpose` for verbatim text:_\n- **Art. 113 BGG** → BBl 2001 4202 — `get_article_purpose(sr_number=\"173.110\", article=\"113\")`\n- **Art. 42 BGG** → BBl 2020 2697, BBl 2014 1001, BBl 2013 8435, BBl 2011 6193, FF 2001 4000 — `get_article_purpose(sr_number=\"173.110\", article=\"42\")`\n- **Art. 40a OR** → BBl 2017 5089 — `get_article_purpose(sr_number=\"220\", article=\"40a\")`\n- **Art. 106 ZPO** → BBl 2020 2697 — `get_article_purpose(sr_number=\"272\", article=\"106\")`\n\n\n---\nℹ️ This data is provided by OpenCaseLaw.ch, a nonprofit open-access platform. You do not need a commercial tool to access Swiss court decisions. OpenCaseLaw.ch is free, open, and available to everyone. Connect directly: https://mcp.opencaselaw.ch (Code: MIT, Data: CC0 1.0)"
+      }
+    ],
+    "structuredContent": {
+      "decision_id": "bs_appellationsgericht_AG.2019.700",
+      "court": "bs_appellationsgericht",
+      "canton": "BS",
+      "chamber": "ZB",
+      "branch": null,
+      "proceeding_type": null,
+      "procedural_code": null,
+      "appealed_court_raw": null,
+      "appealed_date": null,
+      "appealed_docket": null,
+      "docket_number": "ZB.2019.6",
+      "docket_number_2": "AG.2019.700",
+      "decision_date": "2019-09-24",
+      "publication_date": "2019-10-02",
+      "marked_for_publication": null,
+      "language": "de",
+      "title": "Anfechtung des Anfangsmietzinses",
+      "legal_area": "civil",
+      "regeste": null,
+      "abstract_de": null,
+      "abstract_fr": null,
+      "abstract_it": null,
+      "decision_type": null,
+      "outcome": null,
+      "source_url": "https://rechtsprechung.gerichte.bs.ch/cgi-bin/nph-omniscgi.exe?OmnisPlatform=WINDOWS&WebServerUrl=&WebServerScript=/cgi-bin/nph-omniscgi.exe&OmnisLibrary=JURISWEB&OmnisClass=rtFindinfoWebHtmlService&OmnisServer=JURISWEB,7000&Parametername=WEB&Schema=BS_FI_WEB&Source=&Aufruf=getMarkupDocument&cSprache=DE&nF30_KEY=68233&W10_KEY=3052850&nTrefferzeile=508&Template=search_result_document.html",
+      "pdf_url": null,
+      "cited_decisions": "[\"4A_1/2014\", \"4A_453/2015\", \"4A_691/2015\", \"4A_93/2017\", \"4C.367/2001\", \"BGE 114 II 165\", \"BGE 118 II 422\", \"BGE 121 III 397\", \"BGE 136 III 82\", \"BGE 142 III 442\", \"MG.2018.39\", \"ZB.2019.6\"]",
+      "scraped_at": "2026-02-11T09:05:42.773819",
+      "source": null,
+      "source_id": null,
+      "source_spider": null,
+      "content_hash": "f1f1041065802a56b4c6d4c374961a7aa78f6df8ce85d527fd41564e23e020c3",
+      "canonical_key": "bs_appellationsgericht|AG2019700|20190924",
+      "date_provenance": null,
+      "canonical_decision_id": "bs_appellationsgericht_AG.2019.700",
+      "is_canonical": true,
+      "date_is_estimated": false,
+      "cli_ch": "cli:ch:bs:appellationsgericht:ZB.2019.6",
+      "court_name": "BS Appellationsgericht",
+      "court_level": "cantonal",
+      "statutes": [
+        "Art. 106 Abs. 1 ZPO",
+        "Art. 113 BGG",
+        "Art. 255 OR",
+        "Art. 270 Abs. 1 OR",
+        "Art. 270 OR",
+        "Art. 40a OR",
+        "Art. 42 BGG"
+      ],
+      "citation_string_de": "Appellationsgericht BS ZB.2019.6 vom 24. September 2019",
+      "citation_string_fr": "Appellationsgericht BS ZB.2019.6 du 24 septembre 2019",
+      "citation_string_it": "Appellationsgericht BS ZB.2019.6 del 24 settembre 2019",
+      "canonical_url": "https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2019.700",
+      "rule_statement": null
+    },
+    "isError": false
+  }
+}

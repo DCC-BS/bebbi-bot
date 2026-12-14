@@ -1,0 +1,24 @@
+{
+  "type": "mcp",
+  "url": "https://mcp-grosserrat.statistik.bs.ch/mcp",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "none",
+  "key": "",
+  "info": {
+    "id": "grossrat",
+    "name": "Grosser Rat Geschäfte",
+    "description": "Fragen zu Geschäften, Vorstössen, Ratschlägen und Protokollen des Grossen Rats seit 1973."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "Gemma/Gemma-4-31B",
+    "name": "Gemma 4 (Base)",
+    "meta": {
+      "hidden": true,
+      "capabilities": {
+        "file_context": true,
+        "vision": true,
+        "file_upload": true,
+        "web_search": false,
+        "image_generation": false,
+        "code_interpreter": true,
+        "terminal": false,
+        "citations": true,
+        "status_updates": true,
+        "usage": true,
+        "builtin_tools": true,
+        "video_generation": false
+      },
+      "builtinTools": {
+        "time": true,
+        "memory": true,
+        "chats": false,
+        "users": false,
+        "notes": false,
+        "knowledge": true,
+        "files": false,
+        "subagents": true,
+        "channels": false,
+        "web_search": false,
+        "image_generation": false,
+        "code_interpreter": true,
+        "tasks": false,
+        "automations": false,
+        "calendar": false,
+        "user_input": true,
+        "skills": false,
+        "tools": false,
+        "visualizations": false,
+        "video_generation": false
+      }
+    },
+    "params": {},
+    "is_active": true,
+    "access_grants": [
+      {
+        "resource_type": "model",
+        "resource_id": "default",
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  },
+  {
+    "id": "Qwen/Qwen3.5-4B",
+    "name": "Qwen 3.5 4B (Base)",
+    "meta": {
+      "hidden": true,
+      "capabilities": {
+        "file_context": true,
+        "vision": false,
+        "file_upload": false,
+        "web_search": false,
+        "image_generation": false,
+        "code_interpreter": false,
+        "terminal": false,
+        "citations": false,
+        "status_updates": true,
+        "usage": true,
+        "builtin_tools": false,
+        "video_generation": false
+      },
+      "builtinTools": {
+        "time": false,
+        "memory": false,
+        "chats": false,
+        "users": false,
+        "notes": false,
+        "knowledge": true,
+        "files": false,
+        "subagents": false,
+        "channels": false,
+        "web_search": false,
+        "image_generation": false,
+        "code_interpreter": false,
+        "tasks": false,
+        "automations": false,
+        "calendar": false,
+        "user_input": false,
+        "skills": false,
+        "tools": false,
+        "visualizations": false,
+        "video_generation": false
+      }
+    },
+    "params": {
+      "custom_params": {
+        "chat_template_kwargs": "{\"enable_thinking\": false}"
+      }
+    },
+    "is_active": true,
+    "access_grants": [
+      {
+        "resource_type": "model",
+        "resource_id": "default",
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+]

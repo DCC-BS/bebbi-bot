@@ -1,0 +1,74 @@
+[
+  {
+    "id": "bebbi_deep_research.auto",
+    "requires_env": [
+      "DR_SERVICE_TOKEN"
+    ],
+    "base_model_id": null,
+    "name": "Deep Research",
+    "params": {},
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ],
+    "is_active": true,
+    "meta": {
+      "description": "Gründliche Recherche mit Rückfragen und Plan, als Bericht mit Quellen. Sie wählen die Quellen (Datenquellen, Web, Ihre Dateien und Wissensspeicher), die Art des Berichts und die Tiefe; die Recherche läuft über Nacht.",
+      "capabilities": {
+        "vision": false,
+        "file_upload": true,
+        "file_context": false,
+        "citations": true,
+        "video_generation": false
+      },
+      "suggestion_prompts": [
+        {
+          "content": "Which approaches exist for citizen participation platforms in European cities?"
+        },
+        {
+          "content": "Wie organisieren andere Kantone die Open-Data-Strategie?"
+        },
+        {
+          "content": "Welche Rechtsgrundlagen regeln Videoüberwachung durch Kantonsbehörden in Basel-Stadt?"
+        },
+        {
+          "content": "Welche Vorstösse zum Stadtklima hat der Grosse Rat in den letzten Jahren behandelt?"
+        },
+        {
+          "content": "Wie hat sich die Leerwohnungsziffer in Basel-Stadt seit 2015 entwickelt?"
+        },
+        {
+          "content": "Fasse die wichtigsten Aussagen der angehängten Dokumente zusammen und nenne offene Fragen."
+        }
+      ],
+      "actionIds": [
+        "bebbi_deep_research_download"
+      ],
+      "builtinTools": {
+        "time": false,
+        "user_input": false,
+        "files": false,
+        "knowledge": true,
+        "chats": false,
+        "users": false,
+        "subagents": false,
+        "memory": false,
+        "web_search": false,
+        "image_generation": false,
+        "code_interpreter": false,
+        "notes": false,
+        "channels": false,
+        "skills": false,
+        "tasks": false,
+        "automations": false,
+        "calendar": false,
+        "tools": false,
+        "visualizations": false,
+        "video_generation": false
+      }
+    }
+  }
+]

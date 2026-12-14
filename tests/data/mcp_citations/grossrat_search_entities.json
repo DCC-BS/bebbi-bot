@@ -1,0 +1,103 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"results\": [\n    {\n      \"query\": \"Eric Weber\",\n      \"match_expression\": \"\\\"Eric\\\"* OR \\\"Weber\\\"*\",\n      \"entities\": [\n        {\n          \"node_id\": \"person:15003908\",\n          \"name\": \"Weber, Eric\",\n          \"type\": \"person\",\n          \"degree\": 1970,\n          \"url\": \"https://grosserrat.bs.ch/mitglieder/15003908\",\n          \"citation_label\": \"GR · Weber, Eric\"\n        },\n        {\n          \"node_id\": \"person_name:eric-weber\",\n          \"name\": \"Eric Weber\",\n          \"type\": \"person\",\n          \"degree\": 123,\n          \"url\": \"https://grosserrat.bs.ch/media/files/ratsprotokolle/vollprotokoll_2013-03-13.pdf#search=%22Eric%20Weber%20%28fraktionslos%29%22\",\n          \"citation_label\": \"GR Vollprotokoll 2013-03-13\"\n        },\n        {\n          \"node_id\": \"person_name:weber\",\n          \"name\": \"Weber\",\n          \"type\": \"person\",\n          \"degree\": 1,\n          \"url\": \"https://grosserrat.bs.ch/media/files/ratsprotokolle/vollprotokoll_2022-01-12.pdf#search=%22Regierungsrat%20Weber%22\",\n          \"citation_label\": \"GR Vollprotokoll 2022-01-12\"\n        },\n        {\n          \"node_id\": \"person_name:thomas-weber\",\n          \"name\": \"Thomas Weber\",\n          \"type\": \"person\",\n          \"degree\": 8,\n          \"url\": \"https://grosserrat.bs.ch/media/files/ratsprotokolle/vollprotokoll_2021-09-08.pdf#search=%22die%20Regierungsr%C3%A4te/Verwaltungsr%C3%A4te%20Kaspar%20Sutter%20f%C3%BCr%22\",\n          \"citation_label\": \"GR Vollprotokoll 2021-09-08\"\n        },\n        {\n          \"node_id\": \"person_name:jonas-weber\",\n          \"name\": \"Jonas Weber\",\n          \"type\": \"person\",\n          \"degree\": 5,\n          \"url\": \"https://grosserrat.bs.ch/dokumente/100387/000000387061.pdf#search=%22Schliesslich%20ernannte%20der%20Grosse%20Rat%22\",\n          \"citation_label\": \"GR 08.5168 Jahresbericht 2007 des RR · Bericht der Finanzkommission zur Staatsrechnung 2007 des Kantons Basel-Stadt\"\n        },\n        {\n          \"node_id\": \"person_name:gerhard-weber\",\n          \"name\": \"Gerhard Weber\",\n          \"type\": \"person\",\n          \"degree\": 3,\n          \"url\": \"https://grosserrat.bs.ch/dokumente/100182/000000182089.pdf#search=%22lic.%20iur.%20Gerhard%20Weber%22\",\n          \"citation_label\": \"GR 04.8005 GR Beschluss · Bericht und Wahlvorschlag der Wahlvorbereitungskommission für die Wahl eines Strafbefehlsrichters\"\n        },\n        {\n          \"node_id\": \"person_name:rudolf-weber\",\n          \"name\": \"Rudolf Weber\",\n          \"type\": \"person\",\n          \"degree\": 3,\n          \"url\": \"https://grosserrat.bs.ch/?dnr=14.5186.01#search=%221984%20hiess%20es%2C%20Rudolf%20Weber%22\",\n          \"citation_label\": \"GR 14.5186.01 Text Schriftliche Anfrage · Schriftliche Anfrage Eric Weber betreffend wenn Pfuscher im Wahlbüro arbeiten - wie ist die Sicherheit garantiert?\"\n        },\n        {\n          \"node_id\": \"person_name:anina-weber\",\n          \"name\": \"Anina Weber\",\n          \"type\": \"person\",\n          \"degree\": 2,\n          \"url\": \"https://grosserrat.bs.ch/dokumente/100382/000000382858.pdf#search=%22An%20der%20ersten%20Sitzung%20hat%22\",\n          \"citation_label\": \"GR 14.5351.04 15.1353.02 Bericht der JSSK · Motion Sibel Arslan und Konsorten betreffend Anpassung des Wahlgesetzes (Quorum)\"\n        },\n        {\n          \"node_id\": \"person_name:esther-weber\",\n          \"name\": \"Esther Weber\",\n          \"type\": \"person\",\n          \"degree\": 2,\n          \"url\": \"https://grosserrat.bs.ch/?dnr=02.2427.02#search=%22Esther%20Weber%20und%20Konsorten%22\",\n          \"citation_label\": \"GR 02.2427.02 Ratschlag des RR · Ratschlag betreffend Strukturänderung an der Weiterbildungsschule (Änderung des Schulgesetzes vom 4. April 1929, § 36)\"\n        },\n        {\n          \"node_id\": \"person_name:frau-weber\",\n          \"name\": \"Frau Weber\",\n          \"type\": \"person\",\n          \"degree\": 1,\n          \"url\": \"https://grosserrat.bs.ch/media/files/ratsprotokolle/vollprotokoll_2016-04-13.pdf#search=%22Wir%20wurden%20vom%20Departementsvorsteher%20Regierungspr%C3%A4sident%22\",\n          \"citation_label\": \"GR Vollprotokoll 2016-04-13\"\n        }\n      ]\n    }\n  ]\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "results": [
+        {
+          "query": "Eric Weber",
+          "match_expression": "\"Eric\"* OR \"Weber\"*",
+          "entities": [
+            {
+              "node_id": "person:15003908",
+              "name": "Weber, Eric",
+              "type": "person",
+              "degree": 1970,
+              "url": "https://grosserrat.bs.ch/mitglieder/15003908",
+              "citation_label": "GR · Weber, Eric"
+            },
+            {
+              "node_id": "person_name:eric-weber",
+              "name": "Eric Weber",
+              "type": "person",
+              "degree": 123,
+              "url": "https://grosserrat.bs.ch/media/files/ratsprotokolle/vollprotokoll_2013-03-13.pdf#search=%22Eric%20Weber%20%28fraktionslos%29%22",
+              "citation_label": "GR Vollprotokoll 2013-03-13"
+            },
+            {
+              "node_id": "person_name:weber",
+              "name": "Weber",
+              "type": "person",
+              "degree": 1,
+              "url": "https://grosserrat.bs.ch/media/files/ratsprotokolle/vollprotokoll_2022-01-12.pdf#search=%22Regierungsrat%20Weber%22",
+              "citation_label": "GR Vollprotokoll 2022-01-12"
+            },
+            {
+              "node_id": "person_name:thomas-weber",
+              "name": "Thomas Weber",
+              "type": "person",
+              "degree": 8,
+              "url": "https://grosserrat.bs.ch/media/files/ratsprotokolle/vollprotokoll_2021-09-08.pdf#search=%22die%20Regierungsr%C3%A4te/Verwaltungsr%C3%A4te%20Kaspar%20Sutter%20f%C3%BCr%22",
+              "citation_label": "GR Vollprotokoll 2021-09-08"
+            },
+            {
+              "node_id": "person_name:jonas-weber",
+              "name": "Jonas Weber",
+              "type": "person",
+              "degree": 5,
+              "url": "https://grosserrat.bs.ch/dokumente/100387/000000387061.pdf#search=%22Schliesslich%20ernannte%20der%20Grosse%20Rat%22",
+              "citation_label": "GR 08.5168 Jahresbericht 2007 des RR · Bericht der Finanzkommission zur Staatsrechnung 2007 des Kantons Basel-Stadt"
+            },
+            {
+              "node_id": "person_name:gerhard-weber",
+              "name": "Gerhard Weber",
+              "type": "person",
+              "degree": 3,
+              "url": "https://grosserrat.bs.ch/dokumente/100182/000000182089.pdf#search=%22lic.%20iur.%20Gerhard%20Weber%22",
+              "citation_label": "GR 04.8005 GR Beschluss · Bericht und Wahlvorschlag der Wahlvorbereitungskommission für die Wahl eines Strafbefehlsrichters"
+            },
+            {
+              "node_id": "person_name:rudolf-weber",
+              "name": "Rudolf Weber",
+              "type": "person",
+              "degree": 3,
+              "url": "https://grosserrat.bs.ch/?dnr=14.5186.01#search=%221984%20hiess%20es%2C%20Rudolf%20Weber%22",
+              "citation_label": "GR 14.5186.01 Text Schriftliche Anfrage · Schriftliche Anfrage Eric Weber betreffend wenn Pfuscher im Wahlbüro arbeiten - wie ist die Sicherheit garantiert?"
+            },
+            {
+              "node_id": "person_name:anina-weber",
+              "name": "Anina Weber",
+              "type": "person",
+              "degree": 2,
+              "url": "https://grosserrat.bs.ch/dokumente/100382/000000382858.pdf#search=%22An%20der%20ersten%20Sitzung%20hat%22",
+              "citation_label": "GR 14.5351.04 15.1353.02 Bericht der JSSK · Motion Sibel Arslan und Konsorten betreffend Anpassung des Wahlgesetzes (Quorum)"
+            },
+            {
+              "node_id": "person_name:esther-weber",
+              "name": "Esther Weber",
+              "type": "person",
+              "degree": 2,
+              "url": "https://grosserrat.bs.ch/?dnr=02.2427.02#search=%22Esther%20Weber%20und%20Konsorten%22",
+              "citation_label": "GR 02.2427.02 Ratschlag des RR · Ratschlag betreffend Strukturänderung an der Weiterbildungsschule (Änderung des Schulgesetzes vom 4. April 1929, § 36)"
+            },
+            {
+              "node_id": "person_name:frau-weber",
+              "name": "Frau Weber",
+              "type": "person",
+              "degree": 1,
+              "url": "https://grosserrat.bs.ch/media/files/ratsprotokolle/vollprotokoll_2016-04-13.pdf#search=%22Wir%20wurden%20vom%20Departementsvorsteher%20Regierungspr%C3%A4sident%22",
+              "citation_label": "GR Vollprotokoll 2016-04-13"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "mcp",
+  "url": "https://api.geo.bs.ch/geobs-mcp/v1/mcp",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "none",
+  "key": "",
+  "headers": {
+    "X-GeoBS-Client": "bebbi-bot"
+  },
+  "info": {
+    "id": "geobs",
+    "name": "Geoportal / MapBS",
+    "description": "Fragen zu Geodaten von Basel-Stadt: Adressen, Parzellen, Gebäude, ÖREB-Auszüge und Kartenlinks."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "text": "{\n  \"from\": \"person:15003908\",\n  \"to\": \"partei:VA\",\n  \"length\": 1,\n  \"path\": [\n    {\n      \"id\": \"person:15003908\",\n      \"name\": \"Weber, Eric\",\n      \"url\": \"https://grosserrat.bs.ch/mitglieder/15003908\",\n      \"citation_label\": \"GR · Weber, Eric\"\n    },\n    {\n      \"id\": \"partei:VA\",\n      \"name\": \"VA\",\n      \"url\": \"https://data.bs.ch/explore/dataset/100307/table/?q=uni_nr%3A%2215003908%22\",\n      \"citation_label\": \"data.bs.ch 100307 · Ratsmitgliedschaften\",\n      \"entity_url\": \"https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/fraktionslos\",\n      \"predicate\": \"BELONGS_TO_PARTY\",\n      \"role\": null\n    }\n  ]\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "from": "person:15003908",
+      "to": "partei:VA",
+      "length": 1,
+      "path": [
+        {
+          "id": "person:15003908",
+          "name": "Weber, Eric",
+          "url": "https://grosserrat.bs.ch/mitglieder/15003908",
+          "citation_label": "GR · Weber, Eric"
+        },
+        {
+          "id": "partei:VA",
+          "name": "VA",
+          "url": "https://data.bs.ch/explore/dataset/100307/table/?q=uni_nr%3A%2215003908%22",
+          "citation_label": "data.bs.ch 100307 · Ratsmitgliedschaften",
+          "entity_url": "https://grosserrat.bs.ch/gremien/parteien-und-fraktionen/fraktionslos",
+          "predicate": "BELONGS_TO_PARTY",
+          "role": null
+        }
+      ]
+    }
+  }
+}

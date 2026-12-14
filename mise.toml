@@ -1,0 +1,65 @@
+[tools]
+uv = "0.12.22"
+
+[hooks]
+postinstall = { task = "install" }
+# Needs `mise activate` in the shell. The install task is skipped while its outputs are up to date.
+enter = { task = "install" }
+
+# ── Setup ───────────────────────────────────────────────────────────────────
+
+[tasks.install]
+description = "Create the virtual environment and install the pre-commit hooks"
+alias = "i"
+sources = ["pyproject.toml", "uv.lock"]
+outputs = [".venv", ".git/hooks/pre-commit"]
+run = [
+    "uv sync",
+    "uv run pre-commit install",
+]
+
+# ── Quality ─────────────────────────────────────────────────────────────────
+
+[tasks.check]
+description = "Verify lockfile, format code, lint, and type-check"
+alias = "c"
+run = [
+    "uv lock --locked",
+    "uv run ruff format",
+    "uv run ruff check --fix",
+    "uv run ty check",
+]
+
+[tasks."test:unit"]
+description = "Run the unit tests (Open WebUI hooks and seeder)"
+alias = "t"
+run = "uv run pytest"
+
+[tasks.ci-check]
+description = "Verify lockfile, format code, lint, and type-check without modifying files"
+run = [
+    "uv lock --locked",
+    "uv run ruff format --check",
+    "uv run ruff check",
+    "uv run ty check",
+]
+
+[tasks.ci]
+description = "Run all CI checks (lock, format, lint, types, tests)"
+depends = ["ci-check", "test:unit"]
+
+# ── Docker ──────────────────────────────────────────────────────────────────
+
+[tasks."docker:build"]
+description = "Build the patched slim Open WebUI image (OPEN_WEBUI_VERSION=v0.13.5 by default, without -slim)"
+run = "docker build --build-arg OPEN_WEBUI_VERSION=${OPEN_WEBUI_VERSION:-v0.13.5} -f image/Dockerfile -t open-webui:local ."
+
+[tasks."docker:build-seeder"]
+description = "Build the seeder image"
+alias = "bs"
+run = "docker build --build-context governance=image/site-packages/bebbi_bot_governance -t open-webui-seeder:local seeder/"
+
+[tasks."docker:seed"]
+description = "Seed a running Open WebUI (OWUI_BASE_URL, OWUI_API_KEY) from a local seeder build"
+depends = ["docker:build-seeder"]
+run = "docker run --rm --network host -e OWUI_BASE_URL=${OWUI_BASE_URL:-http://localhost:8080} -e OWUI_API_KEY open-webui-seeder:local"

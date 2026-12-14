@@ -1,0 +1,76 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Environments & local configs
+.env
+.env.local
+.venv/
+venv/
+ENV/
+env/
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Office edit benchmark output
+benchmarks/office_edit/results/
+benchmarks/resources/results.json
+benchmarks/skills/results/
+benchmarks/skills/stack/data/
+benchmarks/skills/stack/pylibs/
+
+# MCP citation e2e (test account, screenshots)
+tests/e2e/mcp_citations/results/
+tests/e2e/rag_citations/results/
+benchmarks/skills/stack/kbfiles/
+benchmarks/checklists/results/
+
+# Benchmark measurements: internal capacity data stays out of the public repository
+benchmarks/resources/results.json
