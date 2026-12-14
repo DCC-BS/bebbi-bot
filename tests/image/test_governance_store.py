@@ -269,7 +269,7 @@ async def test_directory_names_the_owners_unit_and_the_contacts(db):
 @pytest.mark.parametrize(
     ("stored", "expected"),
     [
-        ("Schraner, Yanick (yanick.schraner@bs.ch)", ["yanick.schraner@bs.ch"]),
+        ("Muster, Max (max.muster@bs.ch)", ["max.muster@bs.ch"]),
         (
             "Muster Anna <Anna.Muster@BS.ch>; Team <team@gemeinde.riehen.ch>",
             ["anna.muster@bs.ch", "team@gemeinde.riehen.ch"],

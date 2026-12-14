@@ -30,7 +30,7 @@ fixtures/<slug>/
 WordCraft and DeckCraft run as flatpaks. They only see paths you grant, so always use absolute paths and grant the benchmark folder:
 
 ```bash
-R=/home/yanick/code/kdkp/deployments/kdkp-open-web-ui/benchmarks/checklists
+R="$(git rev-parse --show-toplevel)/benchmarks/checklists"
 W="flatpak run --filesystem=$R --command=wordcraft-cli ai.storyteller.wordcraft"
 D="flatpak run --filesystem=$R --command=deckcraft-cli ai.storyteller.deckcraft"
 $W convert $R/fixtures/<slug>/src/main.md $R/fixtures/<slug>/<name>.docx   # markdown (headings, tables, lists, bold) to docx

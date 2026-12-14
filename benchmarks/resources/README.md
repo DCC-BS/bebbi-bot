@@ -2,7 +2,7 @@
 
 Measures what everything we add to Open WebUI costs inside the pod, so Bebbi Bot keeps working for thousands of users: wall time, CPU time, peak memory, concurrency and the longest stall of the event loop, for realistic and worst-case input. No model is called.
 
-    uv run python -m benchmarks.resources.run --out ../bebbibot-internal/benchmarks/resources/results.json      # everything: about 55 minutes in the image with 2 CPUs (the worst-case scenarios of the unfixed components run into their timeouts)
+    uv run python -m benchmarks.resources.run --out ../bebbibot-internal/benchmarks/resources/results.json --capacity-profile ../bebbibot-internal/benchmarks/resources/capacity_profile.json      # everything: about 55 minutes in the image with 2 CPUs (the worst-case scenarios of the unfixed components run into their timeouts)
     uv run python -m benchmarks.resources.run --only create_docx,dr_delivery --quick        # concurrency 1 only
     uv run pytest -m resources                                                             # the budgets as tests (quick measurement)
     RESOURCES_RESULTS=../bebbibot-internal/benchmarks/resources/results.json uv run pytest -m resources         # check a full run instead of measuring
@@ -63,7 +63,7 @@ A required limit is read from the real module (`limits()` in `components.py`): a
 
 ## Capacity model
 
-`capacity.py` turns the measurements, the deployed pod sizes and explicit load assumptions into the safe number of parallel calls per tool and pod, and the headroom at 3,000 users. What is measured and what is extrapolated is labelled in each assumption. The pod load is measured on uat (figures in the internal repository); the model side is the first limit (the KV cache, the embedding queue and the single Docling worker add latency). The tool load at peak is still unmeasured: tool metrics are not deployed. Every assumption is written to `results.json` (`assumptions`) and to the reading of each entry (`capacity[].assumption`).
+`capacity.py` turns the measurements, a deployment profile and explicit load assumptions into the safe number of parallel calls per tool and pod, and the headroom at the profile's user count. The profile (pod sizes and replicas, users, the idle working set, measured notes, and the limits of the shared model server, embedding and Docling) is a JSON file passed with `--capacity-profile` or `RESOURCES_CAPACITY_PROFILE`; without one the model uses `capacity_profile.example.json`, whose figures are placeholders. Bebbi Bot's own profile, with the figures measured on uat, is in the internal repository next to its results. Every assumption is written to `results.json` (`assumptions`) and to the reading of each entry (`capacity[].assumption`).
 
 ## In the image
 

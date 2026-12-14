@@ -197,7 +197,7 @@ def assemble(component, scenarios: list, lin: dict, branch: str, limits: dict | 
     return entry
 
 
-def reassess(source: Path, out: Path) -> int:
+def reassess(source: Path, out: Path, profile: dict) -> int:
     """Budgets and the capacity model change more often than the measurements: evaluate the stored ones again."""
     data = json.loads(source.read_text())
     entries = []
@@ -210,9 +210,9 @@ def reassess(source: Path, out: Path) -> int:
         entry["notes"] += measured
         entries.append(entry)
     data["components"] = entries
-    data["pod_profiles"] = capacity.POD_PROFILES
-    data["capacity"] = capacity.model(entries, capacity.POD_PROFILES)
-    data["assumptions"] = capacity.ASSUMPTIONS
+    data["pod_profiles"] = profile["pods"]
+    data["capacity"] = capacity.model(entries, profile)
+    data["assumptions"] = capacity.assumptions(profile)
     out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     return 0
 
@@ -277,13 +277,19 @@ def main() -> int:
     parser.add_argument(
         "--reassess", default="", help="re-evaluate a results.json against the current budgets, without measuring"
     )
+    parser.add_argument(
+        "--capacity-profile",
+        default="",
+        help=f"deployment profile JSON for the capacity model (default: ${capacity.PROFILE_ENV}, else the example)",
+    )
     args = parser.parse_args()
 
     def log(message: str) -> None:
         print(message, flush=True)
 
+    profile = capacity.load_profile(args.capacity_profile or None)
     if args.reassess:
-        return reassess(Path(args.reassess), Path(args.out))
+        return reassess(Path(args.reassess), Path(args.out), profile)
     wanted = {x for x in args.only.split(",") if x}
     branch = args.branch_of or "main"
     started = time.monotonic()
@@ -309,13 +315,12 @@ def main() -> int:
         header = {k: merged[k] for k in header}
         mine = {e["id"] for e in entries}
         entries = [e for e in merged["components"] if e["id"] not in mine] + entries
-    pods = capacity.POD_PROFILES
     data = {
         **header,
-        "pod_profiles": pods,
+        "pod_profiles": profile["pods"],
         "components": entries,
-        "capacity": capacity.model(entries, pods),
-        "assumptions": capacity.ASSUMPTIONS,
+        "capacity": capacity.model(entries, profile),
+        "assumptions": capacity.assumptions(profile),
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
