@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux sandbox</title>
+<style>
+	body { font: 14px/1.4 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1f2328 }
+	textarea { width: 100%; box-sizing: border-box; font: 13px ui-monospace, monospace }
+	pre { background: #f6f8fa; padding: .75rem; overflow: auto; white-space: pre-wrap }
+	.muted { color: #656d76 }
+</style>
+</head>
+<body>
+<h1>Linux sandbox</h1>
+<p class="muted">The VM the Open WebUI tool uses, on its own: it boots in this tab on the first command
+(Debian, bash, in <code>~/work</code>). Open WebUI's chat page loads the same
+<code>bridge.mjs</code>, and both pages share the saved files, but only one tab can use them at a time.</p>
+<form id="f">
+	<textarea id="cmd" rows="4">uname -a; python3 -c 'import numpy; print("numpy", numpy.__version__)'; ls -la</textarea>
+	<p><button>Run</button> <button type="button" id="stop">Shut down</button></p>
+</form>
+<pre id="out" class="muted">Nothing run yet.</pre>
+<script type="module">
+	import { handle, shutdown } from "./bridge.mjs";
+	const out = document.getElementById("out");
+	document.getElementById("f").onsubmit = async (e) => {
+		e.preventDefault();
+		out.textContent = "Running… (the first command boots the VM)";
+		const r = await handle({ action: "run", command: document.getElementById("cmd").value });
+		out.textContent = JSON.stringify(r, null, 2);
+	};
+	document.getElementById("stop").onclick = () => shutdown();
+</script>
+</body>
+</html>

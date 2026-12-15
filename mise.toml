@@ -59,6 +59,14 @@ description = "Build the seeder image"
 alias = "bs"
 run = "docker build --build-context governance=image/site-packages/bebbi_bot_governance -t open-webui-seeder:local seeder/"
 
+[tasks."docker:build-sandbox"]
+description = "Build the three Linux sandbox images (web, wisp, pkgproxy; docs/linux-sandbox.md). The web image takes a while."
+run = [
+    "docker build -t open-webui-sandbox-web:local sandbox/web/",
+    "docker build -t open-webui-sandbox-wisp:local sandbox/wisp/",
+    "docker build -t open-webui-sandbox-pkgproxy:local sandbox/pkgproxy/",
+]
+
 [tasks."docker:seed"]
 description = "Seed a running Open WebUI (OWUI_BASE_URL, OWUI_API_KEY) from a local seeder build"
 depends = ["docker:build-seeder"]

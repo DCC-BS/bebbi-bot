@@ -1,0 +1,9 @@
+; The sandbox: the npm registry through the site's read-only package proxy
+; (pkgproxy/; plain HTTP spares the emulated CPU a TLS handshake, the proxy
+; fetches over HTTPS, and npm checks each tarball's integrity hash).
+; Requests that are not package downloads (audit, search, publish) are
+; refused there.
+registry=http://registry.npmjs.org/
+audit=false
+fund=false
+update-notifier=false

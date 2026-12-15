@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+	A preview of a web server in the Linux sandbox: /sandbox/preview.html#<port><path>.
+	The app comes from its own origin (p<port>.<SANDBOX_PREVIEW_HOST>, answered
+	by the chat tab that runs the sandbox) and runs in a sandboxed iframe: no
+	popups, no navigating this page, and this page's Content-Security-Policy
+	(Caddyfile) lets the iframe load only preview origins. The app's own
+	responses allow loads from its origin only (sw.js). In a tab of its own, or
+	in the chat (start_server's embed, preview-host.mjs).
+-->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Sandbox preview</title>
+	<style>
+		html, body { height: 100%; margin: 0 }
+		body { display: flex; flex-direction: column; font: 13px/1.4 system-ui, sans-serif; color: #e6edf3; background: #0d1117 }
+		header { display: flex; gap: 8px; align-items: center; padding: 6px 10px; background: #161b22; border-bottom: 1px solid #30363d }
+		form { display: flex; flex: 1; gap: 6px; align-items: center; min-width: 0 }
+		.port { color: #8b949e; white-space: nowrap }
+		input { flex: 1; min-width: 0; padding: 4px 8px; border: 1px solid #30363d; border-radius: 6px; color: inherit; background: #0d1117; font: inherit }
+		button { padding: 4px 10px; border: 1px solid #30363d; border-radius: 6px; color: inherit; background: #21262d; font: inherit; cursor: pointer }
+		button:hover, .tab:hover { background: #30363d }
+		.tab { padding: 4px 9px; border: 1px solid #30363d; border-radius: 6px; color: inherit; background: #21262d; text-decoration: none }
+		.tab[hidden] { display: none }
+		.note { color: #8b949e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40% }
+		iframe { flex: 1; width: 100%; border: 0; background: #fff }
+		.error { padding: 24px }
+	</style>
+	<script src="./preview-config.js"></script>
+	<script src="./preview.js" defer></script>
+</head>
+<body>
+	<header>
+		<form id="nav">
+			<span class="port" id="port" title="The port in the sandbox"></span>
+			<input id="path" aria-label="Path" spellcheck="false" autocomplete="off">
+			<button type="submit">Go</button>
+		</form>
+		<button type="button" id="reload" title="Load the page again">Reload</button>
+		<a class="tab" id="tab" target="_blank" rel="noopener" title="Open this preview in a new tab" hidden>↗</a>
+		<span class="note" title="The app runs in your browser, served by the Linux sandbox in the chat tab that started it. It can only load from the sandbox.">
+			Served by the Linux sandbox in your chat tab
+		</span>
+	</header>
+	<iframe id="app" title="Preview" sandbox="allow-scripts allow-same-origin allow-forms allow-modals" referrerpolicy="same-origin"></iframe>
+</body>
+</html>

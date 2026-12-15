@@ -17,5 +17,16 @@ Third-party software bundled into the built image:
 - `micropip` (Pyodide package overlay): MPL-2.0
 - Heroicons `document-arrow-down.svg` (`image/static/kdkp/`): MIT, (c) Tailwind Labs, Inc.
 
+Third-party software in the Linux sandbox images (`sandbox/`, docs/linux-sandbox.md), which the web image
+serves to users' browsers:
+
+- [unkernel](https://github.com/pithings/unkernel) (npm package `unkernel`, the kernel bundle `unkernel.wasm` and the
+  Debian distro build): `MIT AND GPL-2.0-only` (the Linux kernel is GPL-2.0-only). `sandbox/web/preview/__sandbox/sw.js`,
+  `ws.js` and parts of `sandbox/web/www/preview-host.mjs` are adapted from unkernel's web preview (MIT,
+  (c) 2026 Pooya Parsa). The Debian 13 image (`sandbox.erofs`) contains Debian packages under their own licenses
+  (GPL among them); their sources are on snapshot.debian.org at the snapshot the image pins.
+- `@mercuryworkshop/wisp-js` (`sandbox/wisp/`): LGPL-3.0-or-later.
+- Caddy (`caddy:2`, `sandbox/web/`): Apache-2.0. Node.js (`node:24-alpine`): MIT.
+
 `governance_ui/` depends on Nuxt, Vue and friends under MIT/Apache-2.0/ISC (see
 `governance_ui/bun.lock`) and on `@dcc-bs/common-ui.bs.js`, built by DCC-BS.
