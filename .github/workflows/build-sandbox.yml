@@ -13,11 +13,12 @@ on:
         description: 'unkernel release the web image is built from (sandbox/web/Dockerfile UNKERNEL_REF; change UNKERNEL_WASM_SHA256 with it)'
         required: false
         type: string
+  # Only sandbox/ changes: the workflow file alone reaches main before sandbox/ does (to allow manual runs on a branch
+  # with --ref), and a build then would have nothing to build.
   push:
     branches: [main]
     paths:
       - 'sandbox/**'
-      - '.github/workflows/build-sandbox.yml'
 
 # Least privilege by default; the image job asks for packages: write itself.
 permissions:
