@@ -105,6 +105,11 @@ RUN --mount=type=bind,source=image/site-packages,target=/tmp/kdkp-site-packages 
 # reports requests the Airlock WAF blocked (docs/waf-reports.md).
 COPY image/static/ /app/build/static/
 
+# The immutable build tag (BUILD_TAG, passed by build-and-push.yml; empty in local builds). loader.js shows it as
+# a badge in the UI, so a rolled-out deployment is recognizable (docs/image.md, "Build tag badge").
+ARG BUILD_TAG=""
+RUN printf '{"build": "%s"}\n' "$BUILD_TAG" > /app/build/static/kdkp/build-tag.json
+
 # No baked-in proxy env: HTTP_PROXY, HTTPS_PROXY, no_proxy and NO_PROXY are deployment configuration
 # (the deployment values, apps/ki-app-openweb-ui/values.yaml; docs/image.md "What slim needs from the deployment").
 

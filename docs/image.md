@@ -52,6 +52,15 @@ When updating the base Open WebUI image, verify:
 * **Locked dependencies.** Since 0.13.4 upstream installs from lock files with hashes (`backend/requirements*.txt`); we edit none. Our `pip install` lines in `image/Dockerfile` run after and must add packages only: at 0.13.4 `pip list` of the built image against `ghcr.io/open-webui/open-webui:v0.13.4-slim` shows 18 added packages (python-docx, openpyxl, python-pptx, weasyprint and their dependencies, mdit-py-plugins, latex2mathml, mathml2omml, pypdfium2) and no changed or removed one; `pip check` is clean. Compare the two `pip list --format=freeze` outputs on every upgrade.
 * **Round trip.** Upload a file against an S3 endpoint, delete the local copy under `/app/backend/data/uploads/`, and download it again through `/api/v1/files/{id}/content`. (v0.13.5 on the built image with SeaweedFS as S3, as v0.13.4 and v0.13.3: `tests/e2e/image/e2e_files.py` uploads an xlsx, finds the object in the bucket, deletes `uploads/*`, downloads the same bytes, deletes the file and the object is gone; the S3 endpoint requires signed requests and the script checks that a wrong secret key fails.)
 
+## Build tag badge
+
+`build-and-push.yml` passes the immutable tag (`<version>-slim-<stamp>-<short commit>`) into the
+build as `BUILD_TAG`; the Dockerfile writes it to `/app/build/static/kdkp/build-tag.json`, and
+`loader.js` shows it as a small badge at the bottom-left of every page (nothing renders when the
+file is missing or empty, so local builds and the e2e image show no badge). If the badge is
+visible, the pod runs an image built by this workflow — the quickest way to see that a new
+deployment is actually rolled out.
+
 ## Hooks and the image e2e check
 
 The hooks in `image/site-packages/` are listed in one table, `HOOKS` in `sitecustomize.py`: name, the Open WebUI

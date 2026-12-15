@@ -1,6 +1,6 @@
 // Open WebUI loads /static/loader.js on every page (app.html). Upstream ships an empty one; image/Dockerfile copies
-// this file over it. It holds three independent parts: download buttons for files in chats, the lines that load the
-// feedback button, and (at the end) reports of requests the Airlock WAF blocked.
+// this file over it. It holds four independent parts: download buttons for files in chats, the lines that load the
+// feedback button, (at the end) reports of requests the Airlock WAF blocked, and the build tag badge.
 
 // Download buttons for files in chats (docs/file-downloads.md).
 //
@@ -311,4 +311,21 @@
 		);
 		return result;
 	};
+
+	// Build tag badge (docs/image.md, "Build tag badge"): the Docker build writes kdkp/build-tag.json with the
+	// immutable image tag; the badge shows it, so a rolled-out deployment is recognizable in the UI. Local builds
+	// write no file, the fetch 404s and no badge appears.
+	fetch('/static/kdkp/build-tag.json')
+		.then((response) => (response.ok ? response.json() : null))
+		.then((info) => {
+			if (!info || !info.build) return;
+			const badge = document.createElement('div');
+			badge.textContent = info.build;
+			badge.title = 'Bebbi Bot Build';
+			badge.style.cssText =
+				'position:fixed;left:6px;bottom:6px;z-index:20;font-size:10px;line-height:1.4;padding:2px 6px;' +
+				'border-radius:6px;color:#9ca3af;user-select:text';
+			document.body.append(badge);
+		})
+		.catch(() => {});
 })();

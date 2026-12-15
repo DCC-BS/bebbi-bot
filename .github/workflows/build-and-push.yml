@@ -110,6 +110,7 @@ jobs:
             UID=1001
             GID=1001
             NUXT_PUBLIC_USER_DOCS_URL=${{ secrets.NUXT_PUBLIC_USER_DOCS_URL }}
+            BUILD_TAG=${{ env.IMMUTABLE_TAG }}
           tags: |
             ghcr.io/${{ env.REPOSITORY_OWNER_LOWERCASE }}/open-webui:${{ env.IMMUTABLE_TAG }}
             ghcr.io/${{ env.REPOSITORY_OWNER_LOWERCASE }}/open-webui:${{ github.event.inputs.openwebui_version }}-slim
