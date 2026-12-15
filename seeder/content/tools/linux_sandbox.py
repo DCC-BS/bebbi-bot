@@ -179,6 +179,11 @@ class Tools:
         port started last, so for a frontend with a separate backend start the backend first
         and the frontend last: the page's requests to http://localhost:<backend port> reach
         the backend.
+        The preview loads only from the app's own server: a Content Security Policy blocks
+        every other origin, and the sandbox reaches no CDN. Never link scripts, styles or
+        fonts from CDNs (unpkg, jsDelivr, cdnjs, esm.sh, Google Fonts), not even as a first
+        try: `npm install` the libraries and serve them yourself, bundled (Vite) or copied
+        from node_modules into the served directory and linked with relative paths.
         :param port: The TCP port the server listens on, e.g. 3000.
         :param command: The bash command that starts the server (runs in ~/work), or "" for a server that already runs.
         :param path: The page to open first, e.g. "/" or "/about".

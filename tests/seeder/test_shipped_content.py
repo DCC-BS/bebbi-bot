@@ -105,6 +105,9 @@ def test_linux_sandbox_is_gated_on_its_services():
     # The sandbox replaces Pyodide's code interpreter on this model; both on would offer two ways to run code.
     assert model["meta"]["builtinTools"]["code_interpreter"] is False
     assert "requires_env" not in seed.model_payload(model)
+    # Previews load only from the app's own server (CSP) and the sandbox reaches no CDN: the model must not try CDN links.
+    assert "CDN" in model["params"]["system"]
+    assert "CDN" in (CONTENT / "tools" / "linux_sandbox.py").read_text()
 
 
 def test_shipped_models_stay_a_noop_against_a_server_that_adds_nulls():
