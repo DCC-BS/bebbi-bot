@@ -19,6 +19,10 @@ on:
       - 'sandbox/**'
       - '.github/workflows/build-sandbox.yml'
 
+# Least privilege by default; the image job asks for packages: write itself.
+permissions:
+  contents: read
+
 jobs:
   # One build time for the three images, so one run's images carry the same tag.
   stamp:

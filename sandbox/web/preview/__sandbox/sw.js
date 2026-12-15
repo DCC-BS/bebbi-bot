@@ -232,13 +232,20 @@ function wantsShim(req, status, headers) {
  * (it then parses into <head>, and a doctype after it would mean quirks
  * mode), else at the start, after a UTF-8 BOM. -1: wait for more bytes.
  */
+// Whitespace and HTML comments before the doctype. A comment's body cannot
+// contain "-->", so each character matches one way only: no backtracking
+// blow-up on input like "<!----><!----><!--..." (CodeQL js/redos).
+const LEAD = String.raw`(?:\s|<!--(?:[^-]|-(?!->))*-->)*`;
+const DOCTYPE_AT_START = new RegExp(`^${LEAD}<!doctype[^>]*>`, "i");
+const LEADING = new RegExp(`^${LEAD}`);
+
 function shimOffset(b, end) {
 	const s = String.fromCharCode(...b.subarray(0, Math.min(b.length, SNIFF_BYTES)));
 	const bom = s.startsWith("\xEF\xBB\xBF") ? 3 : 0;
-	const m = /^(?:\s|<!--[\s\S]*?-->)*<!doctype[^>]*>/i.exec(s.slice(bom));
+	const m = DOCTYPE_AT_START.exec(s.slice(bom));
 	if (m) return bom + m[0].length;
 	if (end || b.length >= SNIFF_BYTES) return bom;
-	const rest = s.slice(bom).replace(/^(?:\s|<!--[\s\S]*?-->)*/, "");
+	const rest = s.slice(bom).replace(LEADING, "");
 	const open = rest.startsWith("<!--") || (rest.length < 9 ? "<!doctype".startsWith(rest.toLowerCase()) : /^<!doctype/i.test(rest));
 	return open ? -1 : bom;
 }
