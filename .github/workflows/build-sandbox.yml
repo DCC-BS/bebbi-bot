@@ -1,0 +1,117 @@
+name: Build & Push Linux sandbox images to GHCR
+
+# The three images of the Linux sandbox (docs/linux-sandbox.md), built from sandbox/:
+#   open-webui-sandbox-web       Caddy: the VM's files at /sandbox/ (bridge, unkernel kernel, Debian image) and the preview relay
+#   open-webui-sandbox-wisp      the guest's only network: TCP to the allowed names, all to the package proxy
+#   open-webui-sandbox-pkgproxy  the read-only package proxy (apt, pip, npm, git clone)
+# The web image builds the Debian image by booting it in unkernel; that takes a while (about 20 to 40 minutes).
+
+on:
+  workflow_dispatch:
+    inputs:
+      unkernel_ref:
+        description: 'unkernel release the web image is built from (sandbox/web/Dockerfile UNKERNEL_REF; change UNKERNEL_WASM_SHA256 with it)'
+        required: false
+        type: string
+  # Only sandbox/ changes: the workflow file alone reaches main before sandbox/ does (to allow manual runs on a branch
+  # with --ref), and a build then would have nothing to build.
+  push:
+    branches: [main]
+    paths:
+      - 'sandbox/**'
+
+# Least privilege by default; the image job asks for packages: write itself.
+permissions:
+  contents: read
+
+jobs:
+  # One build time for the three images, so one run's images carry the same tag.
+  stamp:
+    runs-on: ubuntu-latest
+    outputs:
+      stamp: ${{ steps.stamp.outputs.stamp }}
+    steps:
+      - id: stamp
+        run: echo "stamp=$(date -u +%Y%m%d%H%M)" >> "$GITHUB_OUTPUT"
+
+  image:
+    needs: stamp
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [web, wisp, pkgproxy]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # <UTC build time YYYYMMDDHHMM>-<short commit>: never pushed twice, sortable by Renovate (the deployment
+      # repository pins it with its digest, linuxSandbox.<component>.image.tag). sha-<short commit> and latest for humans.
+      - name: Compute image tags
+        env:
+          STAMP: ${{ needs.stamp.outputs.stamp }}
+          COMPONENT: ${{ matrix.component }}
+        run: |
+          IMAGE="ghcr.io/$(echo ${{ github.repository_owner }} | tr '[:upper:]' '[:lower:]')/open-webui-sandbox-${COMPONENT}"
+          IMMUTABLE_TAG="${STAMP}-${GITHUB_SHA::7}"
+          echo "IMMUTABLE_TAG=$IMMUTABLE_TAG" >> "$GITHUB_ENV"
+          {
+            echo "TAGS<<EOF"
+            echo "$IMAGE:$IMMUTABLE_TAG"
+            echo "$IMAGE:sha-${GITHUB_SHA::7}"
+            echo "$IMAGE:latest"
+            echo "EOF"
+          } >> "$GITHUB_ENV"
+
+      - name: Build arguments
+        env:
+          UNKERNEL_REF: ${{ inputs.unkernel_ref }}
+        run: |
+          {
+            echo "BUILD_ARGS<<EOF"
+            if [ -n "$UNKERNEL_REF" ]; then echo "UNKERNEL_REF=$UNKERNEL_REF"; fi
+            echo "EOF"
+          } >> "$GITHUB_ENV"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and Push
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ./sandbox/${{ matrix.component }}
+          file: ./sandbox/${{ matrix.component }}/Dockerfile
+          push: true
+          build-args: ${{ env.BUILD_ARGS }}
+          tags: ${{ env.TAGS }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ env.IMMUTABLE_TAG }}
+
+      - name: Summary
+        env:
+          COMPONENT: ${{ matrix.component }}
+        run: |
+          {
+            echo "### Linux sandbox: ${COMPONENT}"
+            echo ""
+            echo "For the deployment repository (\`linuxSandbox.${COMPONENT}.image.tag\`):"
+            echo ""
+            echo "\`\`\`"
+            echo "${IMMUTABLE_TAG}@${{ steps.build.outputs.digest }}"
+            echo "\`\`\`"
+          } >> "$GITHUB_STEP_SUMMARY"
