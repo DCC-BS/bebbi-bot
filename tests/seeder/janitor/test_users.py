@@ -1,7 +1,7 @@
 """Tests for kdkp_seeder/janitor/users.py."""
 
 import pytest
-from kdkp_seeder.janitor import users
+from kdkp_seeder.janitor import config, users
 
 from tests.seeder.conftest import http_error
 
@@ -40,3 +40,25 @@ def test_other_resources_are_not_deleted_by_sql_when_the_api_refuses(monkeypatch
     monkeypatch.setattr(users, "_delete_skill_sql", lambda *a, **k: pytest.fail("SQL fallback is only for skills"))
 
     assert users._delete_resource("conn", "tool", "DELETE", "/api/v1/tools/id/{id}/delete", "t1") == 1
+
+
+def test_resources_of_deleted_users_are_logged_with_id_and_owner(monkeypatch, capsys):
+    rows = {
+        "prompt": [("p-seeded", "/email", "gone-1"), ("p-own", "/meins", "gone-1")],
+        "file": [("f-kb", "f-kb", "gone-2"), ("f-own", "f-own", "gone-2")],
+    }
+    monkeypatch.setattr(config, "DRY_RUN", True)
+    monkeypatch.setattr(config, "MAX_DELETE", 10)
+    monkeypatch.setattr(users, "seeded_ids", lambda: {"prompt": {"/email", "email"}})
+    monkeypatch.setattr(users, "_table_columns", lambda conn: {table: {"id", "user_id"} for table in rows})
+    monkeypatch.setattr(users, "_orphaned_resources", lambda conn, table, cols, kb: (rows[table], {"f-kb"}))
+    monkeypatch.setattr(users, "_delete_user_rows", lambda conn, columns: None)
+
+    assert users.clean_deleted_users(conn=None) == 0
+
+    assert capsys.readouterr().out.splitlines() == [
+        "deleted users: keep prompt p-seeded owner gone-1 (declared by the seeder as '/email')",
+        "deleted users: delete prompt p-own owner gone-1 [dry run]",
+        "deleted users: keep file f-kb owner gone-2 (used by a knowledge base)",
+        "deleted users: delete file f-own owner gone-2 [dry run]",
+    ]

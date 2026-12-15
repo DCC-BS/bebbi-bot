@@ -31,13 +31,14 @@ benchmarks/  docs/
 
 | Page                                                   | Covers                                                                                             |
 | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
-| [docs/image.md](docs/image.md)                         | Slim base image, Pyodide package overlay, base model picker patch                                  |
+| [docs/image.md](docs/image.md)                         | Slim base image, Docling limits, Firecrawl wait for late content, log redaction, Pyodide package overlay, base model picker patch |
 | [docs/office-documents.md](docs/office-documents.md)   | Word, PowerPoint and PDF in the Basel-Stadt layout (`kdkp_office`)                                 |
 | [docs/checklists.md](docs/checklists.md)               | Checking uploaded drafts against a checklist (skills `checkliste-*`, prompt `/checkliste-pruefen`) |
 | [docs/file-downloads.md](docs/file-downloads.md)       | Download buttons in file chips and the file preview (`image/static/loader.js`)                     |
 | [docs/feedback.md](docs/feedback.md)                   | Feedback button: form (`image/static/kdkp/feedback.js`) and route that creates GitHub issues       |
 | [docs/tool-metrics.md](docs/tool-metrics.md)           | Tool call metrics (`kdkp_metrics`)                                                                 |
 | [docs/csp.md](docs/csp.md)                             | Content Security Policy: report endpoint and rollout                                               |
+| [docs/waf-reports.md](docs/waf-reports.md)             | Requests the Airlock WAF blocked: browser reports with Airlock's request id, log line, counter, alert |
 | [docs/entra-group-sync.md](docs/entra-group-sync.md)   | Entra ID transitive group sync at login                                                            |
 | [docs/governance.md](docs/governance.md)               | Governance manager: declarations, directory, role requests, janitor mails                          |
 | [docs/deep-research.md](docs/deep-research.md)         | Bebbi Deep Research integration and delivery endpoint                                              |

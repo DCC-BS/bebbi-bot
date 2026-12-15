@@ -55,13 +55,14 @@ def test_attach_emits_the_chip_and_the_status_with_the_callers_verb(owui, verb):
     assert events[1]["data"] == {"description": f"Bericht.pdf {verb}", "done": True}
 
 
-def test_attach_in_a_temporary_chat_only_emits(owui):
+@pytest.mark.parametrize("chat_id", ["temporary:abc:0b5d7c1e-6c0f-4f0e-9a51-0d3c3b1f2a77", "local:abc"])
+def test_attach_in_a_temporary_chat_only_emits(owui, chat_id):
     events = []
 
     async def emitter(event):
         events.append(event)
 
-    asyncio.run(chat_files.attach("f1", "a.xlsx", "ct", 3, "local:abc", "m1", emitter))
+    asyncio.run(chat_files.attach("f1", "a.xlsx", "ct", 3, chat_id, "m1", emitter))
     assert owui.chats.messages == {}
     assert [f["id"] for f in events[0]["data"]["files"]] == ["f1"]
 

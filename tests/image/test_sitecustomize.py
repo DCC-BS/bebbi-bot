@@ -35,8 +35,10 @@ def _load(**env: str) -> dict:
 
 def test_defaults_register_the_hooks_that_are_on_by_default():
     assert _load()["registered"] == {
+        "open_webui.utils.logger": ["_install_log_redaction"],
         "open_webui.config": ["_install_pyodide_prompt"],
         "open_webui.retrieval.loaders.main": ["_install_docling_limits", "_install_rag_char_limit"],
+        "open_webui.retrieval.web.firecrawl": ["_install_firecrawl_wait"],
         "open_webui.utils.middleware": [
             "_install_mcp_citations",
             "_install_mcp_instructions",
@@ -46,7 +48,7 @@ def test_defaults_register_the_hooks_that_are_on_by_default():
         "open_webui.utils.mcp.client": ["_install_mcp_http_retry"],
         "open_webui.utils.subagents": ["_install_subagent_sources"],
         "open_webui.retrieval.utils": ["_install_tool_candidates"],
-        "open_webui.main": ["_install_tether_block", "_install_governance"],
+        "open_webui.main": ["_install_waf_report", "_install_tether_block", "_install_governance"],
         "open_webui.utils.oauth": ["_install_governance_org_capture"],
     }
 
@@ -60,19 +62,24 @@ def test_flags_switch_hooks_on_and_off():
         DCC_ENABLE_RAG_CITATIONS="off",
         DCC_ENABLE_KNOWLEDGE_TOOL_CANDIDATES="0",
         DCC_ENABLE_KNOWLEDGE_REMINDER="0",
+        DCC_ENABLE_LOG_REDACTION="false",
+        DCC_ENABLE_FIRECRAWL_WAIT="false",
         BEBBI_BOT_ENABLE_GOVERNANCE="False",
     )["registered"]
+    assert "open_webui.utils.logger" not in registered
     assert registered["open_webui.utils.oauth"] == ["_install_entra_group_sync"]
     assert registered["open_webui.main"] == [
         "_install_dr_delivery",
         "_install_csp_report",
         "_install_user_feedback",
+        "_install_waf_report",
         "_install_tether_block",
         "_install_migrate_governance_schema",
     ]
     assert registered["open_webui.utils.middleware"] == ["_install_mcp_citations", "_install_mcp_instructions"]
     assert "open_webui.utils.subagents" not in registered
     assert "open_webui.retrieval.utils" not in registered
+    assert "open_webui.retrieval.web.firecrawl" not in registered
 
 
 def test_pii_tool_approval_is_off_by_default_and_switched_on_by_its_flag():

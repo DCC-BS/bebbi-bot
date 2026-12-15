@@ -9,12 +9,13 @@ from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import InMemoryMetricReader
 
 import kdkp_metrics as tool_metrics
-from kdkp_metrics import tool_call
+from kdkp_metrics import count_event, tool_call
 
 
 @pytest.fixture(autouse=True)
 def _fresh_instruments(monkeypatch):
     monkeypatch.setattr(tool_metrics, "_instruments", None)
+    monkeypatch.setattr(tool_metrics, "_event_counters", {})
 
 
 @pytest.fixture
@@ -128,6 +129,28 @@ def test_duration_buckets_cover_a_minute(reader):
         pass
     ((_, hist),) = _points(reader)["kdkp.tool.duration"]
     assert hist.explicit_bounds[-1] >= 60_000  # SDK default tops out at 10 s, where a slow conversion would vanish
+
+
+def test_event_counter_has_no_attributes_and_can_start_at_zero(reader):
+    count_event("kdkp.waf.blocks", "Requests the WAF blocked.", 0)
+    ((attrs, point),) = _points(reader)["kdkp.waf.blocks"]
+    assert (attrs, point.value) == ({}, 0)
+    count_event("kdkp.waf.blocks", "Requests the WAF blocked.")
+    count_event("kdkp.waf.blocks", "Requests the WAF blocked.")
+    ((attrs, point),) = _points(reader)["kdkp.waf.blocks"]
+    assert (attrs, point.value) == ({}, 2)
+
+
+def test_event_counter_without_otel_and_with_a_failing_exporter(monkeypatch):
+    count_event("kdkp.waf.blocks", "Requests the WAF blocked.")  # proxy provider: nothing is created
+    assert tool_metrics._event_counters == {}
+
+    class Broken:
+        def add(self, *a, **k):
+            raise RuntimeError("exporter down")
+
+    monkeypatch.setattr(tool_metrics, "_event_counters", {"kdkp.waf.blocks": Broken()})
+    count_event("kdkp.waf.blocks", "Requests the WAF blocked.")
 
 
 def test_a_failing_exporter_never_breaks_the_tool(monkeypatch):

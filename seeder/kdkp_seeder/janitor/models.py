@@ -245,7 +245,7 @@ def enforce_models(_conn=None) -> int:
         meta, changes = enforce_policy(model.get("meta"), inherited, inherited_tools)
         if not changes:
             continue
-        print(f"model {mid} ({model.get('name')}): {', '.join(changes)}{_dry()}", flush=True)
+        print(f"model {mid} owner {model.get('user_id')}: {', '.join(changes)}{_dry()}", flush=True)
         if config.DRY_RUN:
             continue
         # No access_grants in the body: the update endpoint then leaves sharing untouched.

@@ -101,8 +101,8 @@ RUN --mount=type=bind,source=image/site-packages,target=/tmp/kdkp-site-packages 
 # /app/build/static/kdkp/x is served at /static/kdkp/x. Holds the icon of the Deep Research Word action
 # (docs/deep-research.md): a URL, because a data-URI icon rides in every chat request and trips the Airlock WAF.
 # loader.js replaces upstream's empty one, which app.html loads on every page: it loads kdkp/feedback.js (the
-# feedback button, docs/feedback.md) and adds the download buttons for files in
-# chats (docs/file-downloads.md).
+# feedback button, docs/feedback.md), adds the download buttons for files in chats (docs/file-downloads.md) and
+# reports requests the Airlock WAF blocked (docs/waf-reports.md).
 COPY image/static/ /app/build/static/
 
 # No baked-in proxy env: HTTP_PROXY, HTTPS_PROXY, no_proxy and NO_PROXY are deployment configuration

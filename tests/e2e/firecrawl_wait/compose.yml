@@ -1,0 +1,85 @@
+# The cluster's Firecrawl stack (the private deployment repository, apps/ki-app-openweb-ui/templates/firecrawl*.yaml) for a laptop:
+# the same images, commands and settings, without the corporate proxy. Run by hand, see live.py. The image pins are
+# those of values.yaml on 2026-12-14; take the current ones from there before you trust a result.
+#
+#   docker compose -f tests/e2e/firecrawl_wait/compose.yml up -d          # API on 127.0.0.1:13002
+#   FIRECRAWL_GO_MARKDOWN=true docker compose -f ... up -d api            # with USE_GO_MARKDOWN_PARSER
+name: firecrawl-wait
+x-firecrawl: &firecrawl
+  image: ghcr.io/firecrawl/firecrawl:2.11.743
+  depends_on:
+    redis: {condition: service_started}
+    nuq-postgres: {condition: service_started}
+    playwright: {condition: service_started}
+    rabbitmq: {condition: service_healthy}
+  environment: &env
+    REDIS_URL: redis://redis:6379
+    REDIS_RATE_LIMIT_URL: redis://redis:6379
+    NUQ_RABBITMQ_URL: amqp://rabbitmq:5672
+    PLAYWRIGHT_MICROSERVICE_URL: http://playwright:3000/scrape
+    FIRECRAWL_APP_HOST: api
+    FIRECRAWL_APP_PORT: "3002"
+    USE_DB_AUTHENTICATION: "false"
+    IS_KUBERNETES: "true"
+    ENV: production
+    LOGGING_LEVEL: ${FIRECRAWL_LOG_LEVEL:-info}
+    HOST: 0.0.0.0
+    NUM_WORKERS_PER_QUEUE: "8"
+    NUQ_WORKER_COUNT: "1"
+    PORT: "3002"
+    WORKER_PORT: "3005"
+    NUQ_WORKER_PORT: "3006"
+    NUQ_PREFETCH_WORKER_PORT: "3011"
+    CRAWL_CONCURRENT_REQUESTS: "10"
+    MAX_CONCURRENT_JOBS: "5"
+    BROWSER_POOL_SIZE: "5"
+    NUQ_DATABASE_URL: postgresql://postgres:local@nuq-postgres:5432/postgres
+    NUQ_DATABASE_URL_LISTEN: postgresql://postgres:local@nuq-postgres:5432/postgres
+    BULL_AUTH_KEY: local
+    USE_GO_MARKDOWN_PARSER: ${FIRECRAWL_GO_MARKDOWN:-false}
+services:
+  redis:
+    image: redis:8.10-alpine
+    command: ["redis-server", "--bind", "0.0.0.0", "--loglevel", "warning"]
+  rabbitmq:
+    image: rabbitmq:4.3.6-management-alpine
+    configs: [{source: rabbitmq, target: /etc/rabbitmq/rabbitmq.conf}]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 5s
+      retries: 20
+  nuq-postgres:
+    image: ghcr.io/firecrawl/nuq-postgres@sha256:d719b36160eac2fcbe16dc7e7360ddb9c82c40ea5da183d07bf4a755c6a0b2ae
+    command: ["postgres", "-c", "cron.log_statement=off", "-c", "cron.log_run=off", "-c", "log_checkpoints=off"]
+    environment: {POSTGRES_USER: postgres, POSTGRES_DB: postgres, POSTGRES_PASSWORD: local}
+  playwright:
+    image: ghcr.io/firecrawl/playwright-service@sha256:227ce3d8059173925a5a0697c63a1e947662cca934a609151651f578774edd5d
+    command: ["node", "dist/api.js"]
+    environment: {PORT: "3000", MAX_CONCURRENT_PAGES: "10"}
+    shm_size: 1g
+    cpus: 0.5  # the limits of values.yaml: the wait a page needs depends on them
+    mem_limit: 1g
+  api:
+    <<: *firecrawl
+    command: ["node", "--max-old-space-size=1536", "dist/src/index.js"]
+    environment: {<<: *env, FLY_PROCESS_GROUP: app, NUQ_POD_NAME: api-0}
+    ports: ["127.0.0.1:13002:3002"]
+    cpus: 0.5
+  worker:
+    <<: *firecrawl
+    command: ["node", "--max-old-space-size=768", "dist/src/services/queue-worker.js"]
+    environment: {<<: *env, FLY_PROCESS_GROUP: worker, NUQ_POD_NAME: worker-0}
+  nuq-worker:
+    <<: *firecrawl
+    command: ["node", "--max-old-space-size=768", "dist/src/services/worker/nuq-worker.js"]
+    environment: {<<: *env, FLY_PROCESS_GROUP: nuq-worker, NUQ_POD_NAME: nuq-worker-0}
+  nuq-prefetch-worker:
+    <<: *firecrawl
+    command: ["node", "--max-old-space-size=512", "dist/src/services/worker/nuq-prefetch-worker.js"]
+    environment: {<<: *env, FLY_PROCESS_GROUP: nuq-prefetch-worker, NUQ_PREFETCH_REPLICAS: "1", NUQ_POD_NAME: prefetch-0}
+configs:
+  rabbitmq:
+    content: |
+      loopback_users = none
+      log.console = true
+      log.console.level = warning

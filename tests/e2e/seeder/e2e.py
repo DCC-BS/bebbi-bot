@@ -502,10 +502,11 @@ def janitor_cmd():  # noqa: C901 - one long scenario, locals shared by the steps
         (f_abandoned, "abandoned upload"),
         (f_temp, "temporary chat upload"),
         (f"file-{ghost}", "orphan embedding"),
-        (orphan_key, "orphan S3 object"),
+        (f"s3: {ghost}_ ", "orphan S3 object"),
         (bad, "policy violator"),
     ):
         check(needle in dry, f"dry run reports {what}")
+    check(orphan_key not in dry, "dry run logs the S3 key without the file name")
     check(f_kept_chat not in dry.split("report:")[0], "dry run leaves the referenced file alone")
     check(f_history_only not in dry.split("report:")[0], "file used only by a model version is not dangling")
     check(f_note_new not in dry.split("report:")[0], "file attached to a note page is not dangling (dry run)")

@@ -154,16 +154,18 @@ def _table_columns(conn) -> dict[str, set[str]]:
 
 def _orphaned_resources(
     conn, table: str, cols: set[str], knowledge_columns: set[str]
-) -> tuple[list[tuple[str, str, str, str]], set[str]]:
-    """(id, label, seeder key, owner) of `table` rows owned by deleted users, and the ids a knowledge base uses."""
+) -> tuple[list[tuple[str, str, str]], set[str]]:
+    """(id, seeder key, owner) of `table` rows owned by deleted users, and the ids a knowledge base uses.
+
+    No name, title or file name: the rows are logged, and those are personal data.
+    """
     from psycopg import sql
 
-    label = next((c for c in LABEL_COLUMNS if c in cols), "id")
     key = "command" if table == "prompt" else "id"
     with conn.cursor() as cur:
         cur.execute(
-            sql.SQL("SELECT id, {}::text, {}::text, user_id FROM {} WHERE {}").format(
-                sql.Identifier(label), sql.Identifier(key), sql.Identifier(table), owner_gone(table)
+            sql.SQL("SELECT id, {}::text, user_id FROM {} WHERE {}").format(
+                sql.Identifier(key), sql.Identifier(table), owner_gone(table)
             )
         )
         rows = cur.fetchall()
@@ -309,21 +311,20 @@ def clean_deleted_users(conn) -> int:
         if not {"id", "user_id"} <= cols:
             continue
         rows, protected = _orphaned_resources(conn, table, cols, columns.get("knowledge", set()))
-        for rid, name, seed_key, owner in rows:
-            reason = (
-                "declared by the seeder"
-                if seed_key in seeded.get(table, ())
-                else "used by a knowledge base"
-                if rid in protected
-                else None
-            )
+        for rid, seed_key, owner in rows:
+            reason = None
+            if seed_key in seeded.get(table, ()):
+                # A prompt is declared by its command, which content/ holds: the one label that is not the user's.
+                reason = "declared by the seeder" + (f" as {seed_key!r}" if seed_key != rid else "")
+            elif rid in protected:
+                reason = "used by a knowledge base"
             if reason:
-                print(f"deleted users: keep {table} {rid} {name!r} ({reason})", flush=True)
+                print(f"deleted users: keep {table} {rid} owner {owner} ({reason})", flush=True)
                 continue
             if budget <= 0:
                 break
             budget -= 1
-            print(f"deleted users: delete {table} {rid} {name!r}{_dry()}", flush=True)
+            print(f"deleted users: delete {table} {rid} owner {owner}{_dry()}", flush=True)
             if not config.DRY_RUN:
                 rc |= _delete_resource(conn, table, method, path, rid, owner)
         if budget <= 0:
@@ -336,9 +337,9 @@ def clean_deleted_users(conn) -> int:
 # --- Report: data of deleted users ------------------------------------------------
 # Open WebUI's user deletion removes chats, group memberships, API key and login
 # only. Everything else the user owned stays, and some of it may be shared with or
-# used by others, so for now it is only reported, with enough detail to decide.
+# used by others, so for now it is only reported, with enough detail to decide. Without names, titles and file
+# names, which are personal data: the id finds the row.
 REPORT_DETAIL_LIMIT = 20
-LABEL_COLUMNS = ("name", "title", "filename", "command")
 # Top-level resources: details include sharing and where else they are referenced.
 # Other tables with a user_id are links or memberships and are only counted.
 RESOURCE_TABLES = frozenset({
@@ -433,15 +434,13 @@ def report_deleted_user_data(conn) -> int:
                 continue
             shown = []
             if table in RESOURCE_TABLES:
-                label = next((c for c in LABEL_COLUMNS if c in cols), None)
                 fields = [
                     sql.SQL("{}::text").format(sql.Identifier("id")) if "id" in cols else sql.SQL("NULL"),
-                    sql.SQL("{}::text").format(sql.Identifier(label)) if label else sql.SQL("NULL"),
                     sql.Identifier("created_at") if "created_at" in cols else sql.SQL("NULL"),
                     sql.Identifier("user_id"),
                 ]
                 cur.execute(
-                    sql.SQL("SELECT {} FROM {} WHERE {} ORDER BY 3 LIMIT {}").format(
+                    sql.SQL("SELECT {} FROM {} WHERE {} ORDER BY 2 LIMIT {}").format(
                         sql.SQL(", ").join(fields), sql.Identifier(table), gone, sql.Literal(REPORT_DETAIL_LIMIT)
                     )
                 )
@@ -477,7 +476,7 @@ def _print_report(found: list[tuple[str, int, int, list]], grants: dict[str, lis
     for table, count, owners, shown in found:
         kind = "membership" if table in MEMBERSHIP_TABLES else "version" if table in HISTORY_TABLES else "row"
         print(f"report: {table}: {count} {kind}(s) of {owners} deleted user(s)", flush=True)
-        for rid, name, created, owner in shown:
+        for rid, created, owner in shown:
             # Own row (id, a path containing the id) is not a reference; a child folder is.
             if refs is None:
                 referenced = "?"
@@ -487,7 +486,7 @@ def _print_report(found: list[tuple[str, int, int, list]], grants: dict[str, lis
                 )
                 referenced = ", ".join(where) or "nothing"
             print(
-                f"report:   {table} {rid} {name!r} created {_epoch_date(created)} owner {owner}"
+                f"report:   {table} {rid} created {_epoch_date(created)} owner {owner}"
                 f" | {summarize_grants(grants.get(rid))}"
                 f" | referenced by: {referenced}",
                 flush=True,

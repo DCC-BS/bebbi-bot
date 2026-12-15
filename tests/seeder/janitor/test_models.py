@@ -288,6 +288,16 @@ def test_enforce_models_dry_run_changes_nothing(enforce_calls):
     assert fake.posted == []
 
 
+def test_enforce_models_logs_id_and_owner_not_the_model_name(enforce_calls, capsys):
+    enforce_calls([_user_model(builtinTools={"notes": True})], dry_run=True)
+
+    models.enforce_models()
+
+    out = capsys.readouterr().out
+    assert out.startswith("model u-model owner x: ") and "builtinTools.notes=false" in out
+    assert "Mine" not in out
+
+
 def test_enforce_models_skips_base_and_seeded_models(enforce_calls, monkeypatch):
     rows = [
         {"id": "provider/base", "name": "B", "base_model_id": None, "meta": {}, "params": {}},

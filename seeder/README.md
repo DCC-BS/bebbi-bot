@@ -500,7 +500,7 @@ All document functions live in one tool, `files_tool` («Dateien und Dokumente»
 * **All or nothing.** If any edit fails, no file is written and the model gets the failing edits back by number.
 * **Self-check before delivery.** Word: rejecting every tracked change in the edited file must give back the original text (catches a change without tracked-change marks, like `validate.py --author` in Anthropic's docx skill), and the saved file must reopen and read the same. After a `rewrite`, the paragraph must read as the requested text (with the changes accepted); otherwise the edit fails. PowerPoint and Excel: the saved file must reopen and hold the written text or values.
 * **Feedback loop.** The result shows every changed paragraph before and after (Word: with the changes accepted, numbered as `read_docx` numbers the new file) or every changed cell as `old → new`, plus the new file's name. It does not contain the new version; the next edit needs a fresh `read_*`. PowerPoint warns when a text box that does not autofit now holds over 25% more text. The model corrects mistakes with another `edit_*` call on the copy. The same before/after list is stored as the file's preview text.
-* **One copy per upload and chat, so editing does not fill S3.** A copy carries `kdkp_edit: {root, chat_id, version}` in its file meta (`root` is the user's upload). The first edit in a chat creates the copy; every later edit, in the same reply or a later turn, overwrites it: same file id, same storage key, updated `meta` and preview. Earlier download links in the chat show the latest version. Once a chat has a copy, `read_*`, `render_*` and `edit_*` on the upload's name work on the copy (with a note to the model), so several edits in one reply build on each other. Read before edit holds for every edit: the `edit_*` result does not contain the new version, so the next edit needs a fresh `read_*`, whose paragraph numbers match the copy (an inserted paragraph shifts them). An edit with an older version is refused, and a lock per copy plus the version check inside it handles parallel tool calls (`CopyConflict`), so no change is lost. A file name the model gives only matches files of this chat: the chat's uploads and its own copies, never a file of the same name from another chat (in a test Gemma invented a name that matched a file from an earlier chat). A Word revert to the original wording removes both tracked-change marks. Temporary chats (`local:`) keep no copies, and a new chat starts its own copy. `create_docx`, `create_pptx` and `create_xlsx` refuse while a file of their type is attached (unless the model passes `new_document=true`): Gemma 4 otherwise sometimes rebuilt the upload from its extracted text, losing layout and tracked changes.
+* **One copy per upload and chat, so editing does not fill S3.** A copy carries `kdkp_edit: {root, chat_id, version}` in its file meta (`root` is the user's upload). The first edit in a chat creates the copy; every later edit, in the same reply or a later turn, overwrites it: same file id, same storage key, updated `meta` and preview. Earlier download links in the chat show the latest version. Once a chat has a copy, `read_*`, `render_*` and `edit_*` on the upload's name work on the copy (with a note to the model), so several edits in one reply build on each other. Read before edit holds for every edit: the `edit_*` result does not contain the new version, so the next edit needs a fresh `read_*`, whose paragraph numbers match the copy (an inserted paragraph shifts them). An edit with an older version is refused, and a lock per copy plus the version check inside it handles parallel tool calls (`CopyConflict`), so no change is lost. A file name the model gives only matches files of this chat: the chat's uploads and its own copies, never a file of the same name from another chat (in a test Gemma invented a name that matched a file from an earlier chat). A Word revert to the original wording removes both tracked-change marks. Temporary chats (`temporary:`, before 0.13 `local:`) keep no copies, and a new chat starts its own copy. `create_docx`, `create_pptx` and `create_xlsx` refuse while a file of their type is attached (unless the model passes `new_document=true`): Gemma 4 otherwise sometimes rebuilt the upload from its extracted text, losing layout and tracked changes.
 
 Format specifics:
 
@@ -697,6 +697,24 @@ changes nothing while `DRY_RUN` is true. The steps, in order:
 8. Orphaned S3 objects.
 9. Report of what deleted users still own.
 10. Audit log: rows older than `AUDIT_RETENTION_DAYS` are pruned.
+
+### What the log names
+
+The pod log is shipped to a shared log store, so it names a thing by id, never by name, title or file name (a CV's
+file name or a note's title is personal data):
+
+| Step | Line |
+|---|---|
+| Model policy | `model <id> owner <user id>: <changes>` |
+| Data of deleted users | `deleted users: delete <table> <id> owner <user id>`, `deleted users: keep <table> <id> owner <user id> (<why>)` |
+| Dangling files | `file <id> created <date> owner <user id>` |
+| Orphaned S3 objects | `s3: <prefix><file id>_`: the key without the file name that follows |
+| Report | `report:   <table> <id> created <date> owner <user id> \| <sharing> \| referenced by: <table.column, …>` |
+
+One label is printed: the command of a prompt kept because `content/` declares it (`declared by the seeder as
+'/email'`). Ids of models, tools, skills and functions are slugs their owner chose; they are logged, as in the audit
+log. To review a dry run, look a line's id up in the database while the row exists, for example
+`SELECT filename, created_at FROM file WHERE id = '<id>'`.
 
 ### Audit log
 
@@ -992,14 +1010,14 @@ Kept, and listed in the report:
 
 A deleted user's knowledge base is deleted even if another user's model uses it;
 the model then simply loses that knowledge. The report at the end of each run lists
-what deleted users still own, with sharing and the tables still referencing it.
+what deleted users still own (id, creation date, owner), with sharing and the tables still referencing it.
 
 ### Orphaned S3 objects
 
 Lists the bucket (Open WebUI's `S3_*` settings, under `S3_KEY_PREFIX`) and deletes
 objects named like an Open WebUI upload, `<file id>_<name>`, whose file row is gone
 and that are older than `MIN_AGE_HOURS`. Any other key is never touched, so the
-bucket can hold other data. The IT BS root CAs for `s3-*.bs.ch` come from the tenant trust bundle Kubernetes mounts (ConfigMap `pki-ca-bundle`).
+bucket can hold other data. The log shows a key up to `<file id>_`; that prefix finds the object in the bucket. The IT BS root CAs for `s3-*.bs.ch` come from the tenant trust bundle Kubernetes mounts (ConfigMap `pki-ca-bundle`).
 
 ### Model policy
 

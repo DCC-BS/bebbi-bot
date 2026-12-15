@@ -60,7 +60,7 @@ def test_an_uppercase_file_id_across_a_piece_boundary_keeps_the_file(conn, small
 
     rows = files.find_dangling(conn, min_age_hours=0)
 
-    assert [r[0] for r in rows] == [LOOSE]
+    assert rows == [(LOOSE, 0, "u1")]  # id, created_at, owner: the file name stays in the database
 
 
 def test_extracted_text_in_file_data_is_no_reference(conn, monkeypatch):
@@ -177,7 +177,9 @@ def test_the_report_counts_everything_and_details_the_first_rows(conn, capsys, m
     assert "report:   ... 5 more" in out
     assert lines["note-0000"].endswith("referenced by: chat.title")
     assert lines["note-0001"].endswith("referenced by: nothing")
-    assert "report:   prompt prompt-0001 '/p'" in out
+    assert "report:   prompt prompt-0001 created ? owner gone | not shared | referenced by: nothing" in out
+    assert "'N0'" not in out and "/p" not in out  # no title, no command
+    assert "note-0019" in lines and "note-0020" not in lines  # the oldest rows
     assert len(calls) == 1 and "prompt-0001" in calls[0] and "note-0000" in calls[0]  # one lookup for all tables
 
 
@@ -196,7 +198,7 @@ def test_a_timed_out_reference_lookup_still_reports_the_rows(conn, capsys, monke
 
     out = capsys.readouterr().out
     assert "ERROR report: reference lookup stopped (canceling statement due to statement timeout)" in out
-    assert "report:   note note-0001 'N' created ? owner gone | not shared | referenced by: ?" in out
+    assert "report:   note note-0001 created ? owner gone | not shared | referenced by: ?" in out
 
 
 def test_resources_a_live_knowledge_base_uses_are_kept(conn):
@@ -210,7 +212,8 @@ def test_resources_a_live_knowledge_base_uses_are_kept(conn):
 
     rows, protected = users._orphaned_resources(conn, "note", columns["note"], columns["knowledge"])
 
-    assert sorted(r[0] for r in rows) == ["note-free-1", "note-used-1"]
+    # id, seeder key, owner: the title stays in the database
+    assert sorted(rows) == [("note-free-1", "note-free-1", "gone"), ("note-used-1", "note-used-1", "gone")]
     assert protected == {"note-used-1"}
 
 

@@ -14,13 +14,18 @@ def s3_key_prefix(prefix: str) -> str:
     return prefix.rstrip("/") + "/" if prefix else ""
 
 
+def _upload_key(key_prefix: str) -> re.Pattern:
+    """Matches the start of an Open WebUI upload key, <prefix><file id>_; group 1 is the file id."""
+    return re.compile(re.escape(key_prefix) + "(" + UUID_RE + ")_", re.IGNORECASE)
+
+
 def s3_orphans(objects, file_ids: set[str], key_prefix: str, cutoff: float) -> list[str]:
     """Keys of Open WebUI uploads (<prefix><file id>_<name>) without a file row, older than `cutoff`. Pure.
 
     Anything not named like an Open WebUI upload is never returned, so other data in
     the bucket is safe.
     """
-    pattern = re.compile(re.escape(key_prefix) + "(" + UUID_RE + ")_", re.IGNORECASE)
+    pattern = _upload_key(key_prefix)
     orphans = []
     for key, last_modified in objects:
         m = pattern.match(key)
@@ -32,6 +37,12 @@ def s3_orphans(objects, file_ids: set[str], key_prefix: str, cutoff: float) -> l
 def _file_id(key: str, key_prefix: str) -> str:
     """The file id in an upload key <prefix><file id>_<name> (keys s3_orphans returned). Pure."""
     return key[len(key_prefix) :].split("_", 1)[0].lower()
+
+
+def _without_name(key: str | None, key_prefix: str) -> str:
+    """An upload key for the log, cut after <prefix><file id>_: the rest is the uploaded file's name. Pure."""
+    m = _upload_key(key_prefix).match(key or "")
+    return m.group(0) if m else "(no upload key)"
 
 
 def clean_s3(conn) -> int:
@@ -66,7 +77,7 @@ def clean_s3(conn) -> int:
     orphans = s3_orphans(objects, file_ids, key_prefix, time.time() - config.MIN_AGE_HOURS * 3600)
     print(f"s3: {len(orphans)} orphaned object(s) of {len(objects)} in {bucket}", flush=True)
     for key in orphans[: config.MAX_DELETE]:
-        print(f"s3: {key}{_dry()}", flush=True)
+        print(f"s3: {_without_name(key, key_prefix)}{_dry()}", flush=True)
     if config.DRY_RUN or not orphans:
         return 0
     rc = 0
@@ -76,7 +87,10 @@ def clean_s3(conn) -> int:
         result = client.delete_objects(Bucket=bucket, Delete={"Objects": [{"Key": k} for k in keys], "Quiet": True})
         failed = set()
         for err in result.get("Errors", []):
-            print(f"ERROR s3 {err.get('Key')}: {err.get('Code')} {err.get('Message')}", flush=True)
+            print(
+                f"ERROR s3 {_without_name(err.get('Key'), key_prefix)}: {err.get('Code')} {err.get('Message')}",
+                flush=True,
+            )
             failed.add(err.get("Key"))
             rc = 1
         # The file id only: the rest of the key is the uploaded file's name.

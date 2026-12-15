@@ -68,9 +68,10 @@ def test_parallel_edits_of_the_same_copy_one_wins(owui):
     assert len(owui.storage.objects) == 1
 
 
-def test_temporary_chats_do_not_track_copies(owui):
-    _store(b"a", "upload", "x", chat="local:abc")
-    _store(b"b", "upload", "x", chat="local:abc")
+@pytest.mark.parametrize("chat_id", ["temporary:abc:0b5d7c1e-6c0f-4f0e-9a51-0d3c3b1f2a77", "local:abc"])
+def test_temporary_chats_do_not_track_copies(owui, chat_id):
+    _store(b"a", "upload", "x", chat=chat_id)
+    _store(b"b", "upload", "x", chat=chat_id)
     assert len(owui.storage.objects) == 2  # nothing persists beyond the reply in a temporary chat
 
 

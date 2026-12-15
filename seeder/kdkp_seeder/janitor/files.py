@@ -11,18 +11,21 @@ from kdkp_seeder.janitor.db import FILE_SKIP_TABLES, UUID_TOKENS, prune_referenc
 from kdkp_seeder.owui_api import call
 
 
-def find_dangling(conn, min_age_hours: float) -> list[tuple[str, str, int, str]]:
-    """Return (id, filename, created_at, user_id) of unreferenced files older than `min_age_hours`, oldest first."""
+def find_dangling(conn, min_age_hours: float) -> list[tuple[str, int, str]]:
+    """Return (id, created_at, user_id) of unreferenced files older than `min_age_hours`, oldest first.
+
+    Not the file name: it is personal data and the rows end up in the pod log.
+    """
     cutoff = int(time.time() - min_age_hours * 3600)
     with conn.cursor() as cur:
         cur.execute(
             "CREATE TEMP TABLE candidate_file ON COMMIT DROP AS"
-            " SELECT id, filename, created_at, user_id FROM file WHERE created_at < %s",
+            " SELECT id, created_at, user_id FROM file WHERE created_at < %s",
             (cutoff,),
         )
         cur.execute("ALTER TABLE candidate_file ADD PRIMARY KEY (id)")
         prune_referenced(cur, "candidate_file", "id", UUID_TOKENS, FILE_SKIP_TABLES, label="files")
-        cur.execute("SELECT id, filename, created_at, user_id FROM candidate_file ORDER BY created_at")
+        cur.execute("SELECT id, created_at, user_id FROM candidate_file ORDER BY created_at")
         rows = cur.fetchall()
     conn.commit()
     return rows
@@ -63,9 +66,9 @@ def clean_files(conn) -> int:
     if len(dangling) > config.MAX_DELETE:
         print(f"files: deleting the oldest {config.MAX_DELETE} this run (MAX_DELETE)", flush=True)
     rc = 0
-    for fid, filename, created_at, owner in dangling[: config.MAX_DELETE]:
+    for fid, created_at, owner in dangling[: config.MAX_DELETE]:
         created = time.strftime("%Y-%m-%d", time.gmtime(created_at))
-        print(f"file {fid} {filename!r} created {created}{_dry()}", flush=True)
+        print(f"file {fid} created {created} owner {owner}{_dry()}", flush=True)
         if config.DRY_RUN:
             continue
         rc |= delete_file_api(

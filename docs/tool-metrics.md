@@ -12,6 +12,7 @@ importing it does not load python-docx, python-pptx and lxml.
 | `openwebui_kdkp_tool_calls_total` | `tool`, `outcome` (`ok`, `refused_limit`, `busy`, `error`, `cancelled`) |
 | `openwebui_kdkp_tool_duration_milliseconds_{bucket,sum,count}` | `tool` |
 | `openwebui_kdkp_tool_slot_wait_milliseconds_{bucket,sum,count}` | `tool` |
+| `openwebui_kdkp_waf_blocks_total` | none. Requests the Airlock WAF blocked ([waf-reports.md](waf-reports.md)); `count_event`, not a tool call |
 
 Never add a user, file or chat id as a label. The pattern for a tool (tested in `tests/image/test_tool_metrics.py`, `TOOL_SOURCE`):
 

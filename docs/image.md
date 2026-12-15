@@ -98,7 +98,42 @@ The build fails when Tether moves: `image/build/check-tether.py` (a `RUN` of `im
 
 ## Docling conversions
 
-Since 0.13.5 upstream's `DoclingLoader.load` converts through docling-serve's task API (`/v1/convert/file/async`, `/v1/status/poll`, `/v1/result`), as our `docling_async` hook did until 0.13.4; we dropped that hook (decision of 2026-12-04, `bebbibot-internal/docs/upgrades/v0.13.5.md`). Every request is short, so the 300 s cap of the Airlock WAF / Tyk chain does not end long conversions. Upstream's loader has no wait limit (it polls every 2 s until the status leaves `pending`/`started`), no request timeout and no tolerance for a failed poll, so a conversion docling-serve never finishes, or a docling-serve that accepts a connection and never answers, would hold one thread of the shared pool until the pod restarts. The small hook `image/site-packages/docling_limits.py` bounds exactly that and nothing else. It wraps `DoclingLoader.load` and, only while it runs (thread-local), replaces the module's `requests` by a shim that (1) fails the upload with `Error calling Docling: conversion did not finish within <n>s, giving up` once the overall limit has passed, (2) adds a `(connect, read)` timeout to every request (the read timeout never exceeds the time left), and (3) repeats a poll that got 502/503/504 or a connection error or timeout up to `DCC_DOCLING_POLL_RETRIES` times, 3 s apart. `load` itself is not copied, so changes upstream keep working; the tests run against a verbatim copy and `tests/e2e/image/pinned_source.py` fails when the image's `load` differs from it. There is no concurrency cap (decision of 2026-12-04). Page numbers are upstream's (JSON body items, `page` in the document metadata). Settings: `DCC_ENABLE_DOCLING_LIMITS` (default True), `DCC_DOCLING_MAX_WAIT` (1800 s), `DCC_DOCLING_CONNECT_TIMEOUT` (10 s), `DCC_DOCLING_REQUEST_TIMEOUT` (120 s), `DCC_DOCLING_POLL_RETRIES` (2). `DCC_ENABLE_DOCLING_ASYNC`, `DCC_DOCLING_MAX_CONCURRENT` and `DCC_DOCLING_QUEUE_TIMEOUT` no longer exist.
+Since 0.13.5 upstream's `DoclingLoader.load` converts through docling-serve's task API (`POST /v1/convert/file/async`, then `GET /v1/status/poll/<id>` every 2 s, then `GET /v1/result/<id>`), as our `docling_async` hook did until 0.13.4; we dropped that hook (decision of 2026-12-04, `bebbibot-internal/docs/upgrades/v0.13.5.md`). Every request is short, so the 300 s cap of the Airlock WAF / Tyk chain does not end long conversions. Upstream's loader has no wait limit, no request timeout and no tolerance for a failed request, so a conversion docling-serve never finishes, or a docling-serve that accepts a connection and never answers, would hold one thread of the shared pool until the pod restarts. It also puts the whole body of an error answer into the file's error, and the WAF answers with an HTML page.
+
+The hook `image/site-packages/docling_limits.py` bounds that. It wraps `DoclingLoader.load` and, only while it runs (thread-local), replaces the module's `requests` by a shim. `load` itself is not copied, so changes upstream keep working; the tests run against a verbatim copy and `tests/e2e/image/pinned_source.py` fails when the image's `load` differs from it. Page numbers are upstream's (JSON body items, `page` in the document metadata).
+
+* **Wait limit.** Once `DCC_DOCLING_MAX_WAIT` seconds have passed since `load` started (waiting for a slot of the cap included), the next request ends the upload.
+* **Timeouts.** Every request gets a `(connect, read)` timeout; the read timeout never exceeds the time left.
+* **Repeats.** A poll or result request is repeated when it got 502/503/504, a connection error, no answer in time, or a success status with a body that is not JSON (upstream would fail with `Expecting value: line 1 column 1 (char 0)`). It is repeated for as long as it has been failing for less than `DCC_DOCLING_RETRY_WINDOW` seconds (300) and the wait limit allows. The pause before a repeat doubles from 3 s to 30 s (3, 6, 12, 24, 30, 30, ...) and is shortened at random by up to half, so the files of a bulk upload do not all come back at the same moment; 300 s are about 15 repeats. The window starts anew with every request, so a conversion whose polls fail now and then runs until the wait limit. Reason: on uat on 2026-12-07 the gateway answered a part of the Docling requests of one bulk upload with 503 for ten minutes; with the two repeats 3 s apart that the hook had then, about 115 files failed.
+* **Submit.** The submit is repeated in the same way, but only on 503 and on a failed connection, where no conversion can have started. docling-serve gives every submit it accepts a new task id and knows no duplicates, so a second submit of a file whose first one was accepted would convert the file twice; the first result would stay unread in Redis for four hours (`DOCLING_SERVE_ENG_RQ_RESULTS_TTL`). It answers 503 itself, with `Server is busy, please try again shortly.` and `Retry-After: 1`, when its Redis gate has no free slot within 0.25 s (5 s for a poll), and it creates the task only inside the gate (docling-serve v1.39.0 `app.py`, docling-jobkit `orchestrators/rq/orchestrator.py` `enqueue`). After 502, 504, a read timeout or a body that is not JSON the task may exist, so those end the upload. The knowledge base is safe in every case: `load` reads only the task whose id it was given, so a file gets its chunks once. `requests` reads the uploaded file to its end when it builds the body, so the hook puts the file back to where it stood before each repeat; a file it cannot put back is not sent again.
+* **Errors.** A request that fails for good ends the upload with one of the texts below. Open WebUI stores it as the file's error and shows it to the user. Of an error body only the `detail` of a JSON answer is kept (200 characters at most). Every repeat is logged (`[DoclingLimits] Docling poll answered 503, repeat 3 in 9.4s`), and so is the end with the first 120 characters of the body: `[DoclingLimits] Docling poll answered 503, giving up after 14 repeats in 287s, the answer starts with '<!DOCTYPE html> …'`. Errors that upstream's `load` raises itself (a conversion docling-serve reports as failed or skipped) keep upstream's English text.
+* **Concurrency cap, off by default.** With `DCC_DOCLING_MAX_CONCURRENT` above 0, at most that many `load` calls of one process (one pod) talk to docling-serve at once. The others wait for a slot, inside the same wait limit; a file that gets none in time fails without being sent. See [the cap](#the-cap-on-parallel-docling-conversions) below.
+
+| Cause | Text |
+|---|---|
+| Wait limit reached | `Die Dokumentkonvertierung (Docling) wurde innert <n> s nicht fertig. Bitte die Datei später erneut hochladen.` |
+| 502/503/504 | `Die Dokumentkonvertierung (Docling) ist überlastet oder nicht erreichbar (HTTP 503). Bitte die Datei später erneut hochladen.` |
+| No connection | `Die Dokumentkonvertierung (Docling) ist nicht erreichbar. Bitte die Datei später erneut hochladen.` |
+| No answer within the read timeout | `Die Dokumentkonvertierung (Docling) hat innert <n> s nicht geantwortet. Bitte die Datei später erneut hochladen.` |
+| Body is not JSON | `Die Dokumentkonvertierung (Docling) hat eine ungültige Antwort geliefert (kein JSON). Bitte die Datei später erneut hochladen.` |
+| Any other status from 400 | `Die Dokumentkonvertierung (Docling) meldet einen Fehler (HTTP 422 Unprocessable Entity): <detail>` |
+| No free slot of the cap within the wait limit | `Die Dokumentkonvertierung (Docling) ist ausgelastet: innert <n> s wurde kein Platz frei. Bitte die Datei später erneut hochladen.` |
+
+Settings: `DCC_ENABLE_DOCLING_LIMITS` (default True), `DCC_DOCLING_MAX_WAIT` (1800 s), `DCC_DOCLING_CONNECT_TIMEOUT` (10 s), `DCC_DOCLING_REQUEST_TIMEOUT` (120 s), `DCC_DOCLING_RETRY_WINDOW` (300 s; 0 turns repeats off), `DCC_DOCLING_MAX_CONCURRENT` (0: no cap). `DCC_DOCLING_POLL_RETRIES` (a number of repeats, until 2026-12), `DCC_ENABLE_DOCLING_ASYNC` and `DCC_DOCLING_QUEUE_TIMEOUT` no longer exist.
+
+### The cap on parallel Docling conversions
+
+The decision of 2026-12-04 was a wait limit and no cap. Its ground was threads: a stuck conversion holds a thread of `THREAD_POOL_SIZE`, and the wait limit ends that. A cap does not help there, because a `load` that waits for a slot holds its thread just like one that polls. That still holds.
+
+The 503 answers of 2026-12-07 are a different matter: load on the gateway and on docling-serve. Every running `load` sends one upload, a poll every 2 s on a new TLS connection, and one result download. A bulk upload of 115 files is 115 conversions at once and about 57 polls per second, against one docling-serve API pod with 1 CPU that answers 503 itself when its Redis gate is full. Repeats (above) get the files through such a phase; a cap would make the phase less likely: with 8 per pod, uat (4 pods) has at most 32 conversions and 16 polls per second at Docling.
+
+The cap is in the image but off, because the cause is not reproduced. Embedding requests through the same gateway got 503 in the same minutes, which points at the gateway or the WAF as much as at docling-serve, and whether fewer parallel conversions would have avoided the answers is not known. To find out: set `DCC_DOCLING_MAX_CONCURRENT=8` on one stage, repeat a bulk upload of about 100 files and compare the 503 answers at the gateway with a run without it.
+
+What the cap costs and what it does not do:
+
+* It moves the queue from docling-serve into the pod. Docling converts as fast as before, so a file takes as long as before; a chat upload waits behind a bulk import on the same pod instead of behind it in docling-serve's queue.
+* Waiting for a slot counts towards `DCC_DOCLING_MAX_WAIT`, so a thread is held no longer than today. A bulk import with more files than Docling converts within the wait limit loses the files at the end either way. With the cap they fail before they are sent, so docling-serve does not convert files nobody waits for.
+* It counts per process. Uploads of one user are spread over the pods, so the stage's limit is the cap times the pods.
 
 Since 0.13.4 uploads into a knowledge base wait on a semaphore of `THREAD_POOL_SIZE // 2` (64 with our 128; `routers/files.py` `_knowledge_processing_semaphore`, only for `knowledge_id` uploads processed in the background). Up to 64 conversions of such uploads wait on Docling at once; uploads beyond 64 queue at the semaphore without a time limit.
 
@@ -128,6 +163,156 @@ Extraction and splitting are cheap; the cost is downstream. Embedding is buffere
 pgvector's native hybrid search: it loads the whole collection and builds BM25 in the pod on every query
 (`retrieval/utils.py` `query_doc_with_hybrid_search`). A file's chunks cost that on every question for as long as it
 stays in the knowledge base.
+
+## File names in the log
+
+Open WebUI stores an upload as `<file id>_<original file name>` (`routers/files.py`), locally under `UPLOAD_DIR` and
+in S3 under the same key, and writes that path into log lines. The names are personal data (CVs, certificates,
+protocol titles) and the pod log goes to a shared OpenSearch. On UAT one week (2026-12-07 to 12-14) had 790 warnings
+`File /app/backend/owui-data/uploads/<id>_<name> not found in local storage.`: the S3 provider's `delete_file` deletes
+the object and then always calls `LocalStorageProvider.delete_file` (`storage/provider.py`), which warns when the pod
+has no local copy. With four pods and one volume each that is the usual case, and most of the lines come at 03:00,
+when the janitor deletes files. The delete itself works.
+
+`log_redaction.py` (`DCC_ENABLE_LOG_REDACTION`, on) sets a patcher on Open WebUI's loguru logger
+(`open_webui.utils.logger.logger`). Every record passes it before a sink formats it, also the records of the standard
+`logging` module, which upstream's `InterceptHandler` hands to loguru. The patcher replaces what follows `<uuid>_` by
+`[file name removed]`, in the message and in the texts of the logged exception and of the exceptions it chains to
+(`error.message` and `error.stacktrace` of the JSON format):
+
+```
+File /app/backend/owui-data/uploads/0b7a2f0e-58a3-4c1c-9d6e-3f2a1b4c5d6e_[file name removed]
+Error calling Docling: conversion status skipped - File format not allowed: 0b7a2f0e-58a3-4c1c-9d6e-3f2a1b4c5d6e_[file name removed]
+```
+
+The file id stays; `GET /api/v1/files/<id>` or the `file` table gives the name to whoever may see it. A name can hold
+spaces, dots and quotes, so nothing says where it ends: the rest of the line goes with it (` not found in local
+storage.` above), up to the next `<uuid>_` on the same line. Anything else of the form `<uuid>_...` is cut the same
+way. The exception object is not changed, only the record: the text a user sees on a failed upload
+(`file.data.error`) still names the file. The hook was chosen over patching `delete_file` because the names reach the
+log from many calls, most of them `log.exception(e)` with a path in the error text; the warning itself stays, without
+the name.
+
+Log calls of v0.13.5 that write an upload's path or name:
+
+| Where | Level | Covered |
+|---|---|---|
+| `storage/provider.py:87` `File <path> not found in local storage.` | WARNING | yes |
+| `storage/provider.py:101`, `routers/retrieval.py:3056` `Failed to delete <path>` (admin reset of the upload directory) | ERROR | yes |
+| `routers/files.py:119` `Failed to clean up local cache for <path>` | WARNING | yes |
+| `routers/files.py:407`, `418` `log.exception(e)` of a failed upload (`OSError` with the path) | ERROR | yes |
+| `routers/files.py:510`, `626`, `790`, `895`, `944`, `1089` and `routers/retrieval.py:1644`, `1896` (`index_file`), `3181` log the error of processing, reading or deleting a file; Docling's errors name the file as `<id>_<name>` (`retrieval/loaders/main.py` sends `os.path.basename(file_path)`) | ERROR | yes, where the text has the `<id>_<name>` form |
+| `routers/files.py:934` `file_path: <path>`, `retrieval/loaders/main.py:504` `Falling back to latin-1 encoding for <path>` | INFO | yes |
+| `routers/knowledge.py:455` `Error processing file <name> (ID: <id>)` (admin action "reindex knowledge files") | ERROR | no: the name stands alone |
+| `routers/pipelines.py:222` `upload_pipeline: ... filename=<name>` (an admin uploads a pipeline; we run none) | INFO | no |
+| uvicorn's access line of `GET /api/v1/files/<id>/content/<file name>` (no client of ours requests this route) | INFO | no |
+| `retrieval/loaders/mineru.py`, `paddleocr_vl.py`, `datalab_marker.py` (engines we do not use) | INFO to ERROR | no |
+
+Not covered either: an error text of a library that quotes the bare name; lines logged before `main.py` calls
+`start_logger()` (imports and migrations go through `env.py`'s own handler, and none of them names an upload); the
+values of local variables that loguru prints under a traceback in the text format with `LOGURU_DIAGNOSE=True`
+(`LOG_FORMAT=json`, which the deployment sets, prints none). The janitor is a different image with its own
+log, which names things by id only ([seeder/README.md](../seeder/README.md), "What the log names").
+
+Our hooks log no file name. Test and UAT run at `GLOBAL_LOG_LEVEL=WARNING`, so the INFO rows appear only where the
+level is INFO.
+
+**Checked at v0.13.5** in the image with `LOG_FORMAT=json`: after `start_logger()`,
+`LocalStorageProvider.delete_file("s3://owui/<id>_<name>")` logs the first line above with caller
+`open_webui.storage.provider:delete_file:87`, and a `log.exception` of a Docling error raised from a
+`FileNotFoundError` has no name in `msg`, `error.message` or `error.stacktrace`; with
+`DCC_ENABLE_LOG_REDACTION=False` all three carry it. On an upgrade: `utils/logger.py` must still export the loguru
+`logger` and `start_logger` (the installer fails otherwise) and must not call `logger.configure(patcher=...)` itself,
+which would replace ours; `tests/image/test_log_redaction.py` runs copies of `InterceptHandler` and `_json_sink`, so
+compare them with upstream's.
+
+## Pages that fill in their text late (Firecrawl)
+
+Our Firecrawl renders a page with its Playwright service, which reads the HTML at the `load` event. A single-page app
+has no text at that moment. `https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/<nr>` answers with a 2,294 byte
+Angular shell and fetches the law by XHR afterwards; `bl.clex.ch` runs the same software. Firecrawl answers such a
+scrape with 500 `SCRAPE_ALL_ENGINES_FAILED` after about 0.7 s. Upstream's client (`retrieval/web/firecrawl.py`) takes
+every 500 for temporary and sends the identical request two more times, 1 s and 2 s apart. In the UAT logs of the week
+of 2026-12-07, 51 of 66 failed scrapes were law pages of these two sites.
+
+`image/site-packages/firecrawl_wait.py` wraps `request_firecrawl_json` and changes what happens after that one answer.
+The first scrape goes out as upstream sends it. If Firecrawl answers 500 `SCRAPE_ALL_ENGINES_FAILED`, the hook sends
+the scrape once more with `waitFor`, and if that fails the same way, or gets no answer within the client timeout, the
+scrape ends with an error that the loader logs. Other status codes, connection errors, a timeout of the first scrape
+and `/v2/search` stay upstream's. The function itself is not copied; the tests run on a verbatim copy and
+`tests/e2e/image/pinned_source.py` fails when the image's function differs from it.
+
+`waitFor` reaches the Playwright service as `wait_after_load`, a fixed pause between `load` and reading the HTML. The
+self-hosted engine has no better signal: `actions` need fire-engine, the service's `check_selector` is not passed on,
+and `waitUntil` is fixed to `load` (Firecrawl 2.11.743, `scrapeURL/engines/playwright/index.ts` and
+`apps/playwright-service-ts/api.ts`). Firecrawl refuses a `waitFor` above half of the scrape's `timeout` with 400, so
+the hook caps it there (22.5 s with `FIRECRAWL_TIMEOUT=45`).
+
+A wait on every scrape would add its length to every page load, so only the failed scrape pays. Both seeded web tools
+(`web_search_rewrite_tool`, `fetch_url_tool`) and the built-in `fetch_url` load pages through `get_content_from_url`,
+which ends in this client, so they had the same gap and need no change of their own.
+
+Settings: `DCC_ENABLE_FIRECRAWL_WAIT` (default True), `DCC_FIRECRAWL_WAIT_FOR_MS` (default 5000, at most 60000; 0
+sends no second scrape and only stops the repeats).
+
+### Measured
+
+Against the pinned Firecrawl images with the cluster's limits (Playwright service and API at 0.5 CPU), without the
+corporate proxy, with SG 772.110 as the page:
+
+| | Requests | Time | Result |
+|---|---|---|---|
+| Without the hook | 3 identical | 5.1 to 5.4 s | no text |
+| With the hook, wait 5000 ms | 2 | 7.3 s | 74,065 characters |
+| An ordinary page (bs.ch), with or without the hook | 1 | 1.4 s | unchanged |
+| A page that stays empty, with the hook | 2 | about 7 s | no text |
+
+How long the wait has to be:
+
+| `waitFor` | One scrape at a time | Three scrapes at once |
+|---|---|---|
+| 250 ms | menu only (1,636 characters), returned as a success | |
+| 500 ms | menu only in 1 of 3 runs | |
+| 1000 ms | complete in 3 of 3 runs | menu only for 2 of 6 pages |
+| 2000 ms | complete | complete, 6 of 6 |
+| 3000 ms | complete | complete, 6 of 6; five more of six at once were complete too |
+
+A wait that is too short is worse than none. The page then has its menu and not its text, Firecrawl has something to
+convert and returns the menu with status 200, and neither the hook nor the model can tell. That is why the default is
+5000 ms and not the 1000 ms that was enough on an idle machine: the cluster adds the proxy and other users' scrapes.
+Compared with a desktop browser (Claude's built-in browser, 2026-12-14): for `bl.clex.ch` SGS 100 the browser shows
+68,354 letters and digits and 437 § marks, the hook's Markdown has 68,173 and 437, and 59 of 59 text samples from the
+browser are in the Markdown and 40 of 40 the other way round.
+
+`www.lexfind.ch` is in the same logs (3 scrapes) and is a different case that the wait does not solve. Its law pages
+(`/fe/de/tol/<id>/versions/<version>/de`) show the law in a PDF viewer, one page at a time. The browser has page 1 of
+14 after about 10 s (2,378 characters, § 1 to 3) and no more after scrolling. Firecrawl returned, in five loads through
+the hook, the page header without law text twice (1,766 characters, a success at the first scrape), page 1 twice and
+nothing once. The whole law is the PDF the page links to, `https://www.lexfind.ch/tolv/<version>/de`: Firecrawl
+converts it in under a second without a wait (SG 772.100: 34,024 characters, § 1 to 40).
+
+### Firecrawl needs `USE_GO_MARKDOWN_PARSER`
+
+Without that variable firecrawl-api converts HTML to Markdown with Turndown, in JavaScript on its event loop. The
+rendered Schulgesetz (SG 410.100, 1.57 MB of HTML) kept it busy for 147 s on four cores and for 283 to 304 s at 0.5
+CPU. Firecrawl then answered 408, and every other scrape waited that long: a bs.ch scrape sent 5 s later took 304 s.
+Pages up to 924 KB (SG 730.100) converted in under 2 s, so it is this page's structure and not only its size. Before
+this hook the law pages failed before any conversion; with it, a question about a large law can stop web loading for
+everyone for minutes. The hook does not repeat the scrape with the wait after a timeout, which keeps that to one
+conversion instead of three: through the hook the Schulgesetz ended after 55.8 s (the client timeout) with two
+requests and no text.
+
+With `USE_GO_MARKDOWN_PARSER=true` in the `firecrawl-config` ConfigMap (private deployment repository) the same page arrives in
+4.8 s with 344,714 characters, the conversion takes 0.4 s and a scrape running next to it is not held up. The Go
+converter writes slightly different Markdown (bs.ch 17,450 instead of 18,469 characters, SG 772.110 72,268 instead of
+74,065). Set it in the same change that deploys an image with this hook.
+
+### Checking it again
+
+`tests/e2e/firecrawl_wait/compose.yml` is the cluster's Firecrawl stack for a laptop, and `live.py` next to it runs
+Open WebUI's own loader against it inside an Open WebUI image, with the hook on or off (the commands are in its
+docstring). Run it after a Firecrawl or Playwright service bump: the answer the hook reacts to (`code` in the 500
+body) and the handling of `waitFor` are Firecrawl's.
 
 ## Pyodide package overlay
 

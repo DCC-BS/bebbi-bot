@@ -83,7 +83,8 @@ jobs:
           # install on first use (retrieval.loaders.main and utils.subagents are imported lazily).
           for hook in _install_pyodide_prompt _install_governance_org_capture _install_tool_candidates \
                       _install_mcp_http_retry _install_mcp_citations _install_mcp_instructions _install_rag_citations \
-                      _install_dr_delivery _install_user_feedback _install_tether_block _install_governance; do
+                      _install_dr_delivery _install_user_feedback _install_waf_report _install_tether_block \
+                      _install_governance _install_log_redaction _install_firecrawl_wait; do
             grep -q "\[PostImport\] hook $hook .* installed" owui.log || { echo "::error::$hook did not install"; exit 1; }
           done
 
@@ -108,6 +109,13 @@ jobs:
         run: |
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:18131/api/v1/dcc/feedback)
           test "$code" = 401 || { echo "::error::feedback route answered $code, expected 401"; exit 1; }
+
+      # The same for the route loader.js reports blocked requests to (docs/waf-reports.md).
+      - name: WAF report route is in place
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' \
+            -d '{"method":"POST","path":"/api/v1/files/"}' http://127.0.0.1:18131/api/v1/dcc/waf-report)
+          test "$code" = 401 || { echo "::error::WAF report route answered $code, expected 401"; exit 1; }
 
       # Tether (any user attaching their own computer as a terminal) is blocked by the tether_block hook.
       - name: Tether is refused

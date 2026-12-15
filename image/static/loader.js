@@ -1,7 +1,10 @@
+// Open WebUI loads /static/loader.js on every page (app.html). Upstream ships an empty one; image/Dockerfile copies
+// this file over it. It holds three independent parts: download buttons for files in chats, the lines that load the
+// feedback button, and (at the end) reports of requests the Airlock WAF blocked.
+
 // Download buttons for files in chats (docs/file-downloads.md).
 //
-// Open WebUI loads /static/loader.js on every page (app.html). Upstream ships an empty one; image/Dockerfile copies
-// this file over it. Open WebUI's file chip opens a preview, and the download link there is the file name, which
+// Open WebUI's file chip opens a preview, and the download link there is the file name, which
 // users do not find. This script adds:
 //   - a download button inside each file chip of an assistant message (files our tools attach to the reply), and
 //   - a "Herunterladen" button in the header of the file preview.
@@ -223,4 +226,89 @@
 	script.src = '/static/kdkp/feedback.js';
 	script.defer = true;
 	document.head.appendChild(script);
+})();
+
+// Reports of requests the Airlock WAF blocked (docs/waf-reports.md).
+//
+// A request the WAF blocks never reaches Open WebUI, so none of our logs shows it. The browser sees the answer:
+// always HTTP 400 with an HTML error page that ends in "Your request ID was: <id>". Open WebUI answers its own 400
+// with JSON. A blocked API call is reported to waf_report.py (image/site-packages), which logs the method, the path
+// without ids and Airlock's request id, the key the WAF team looks a block up by. Never a body or a query.
+// The page's own call is passed through untouched: same promise, and the body is read from a copy.
+(() => {
+	'use strict';
+
+	const REPORT_ROUTE = '/api/v1/dcc/waf-report';
+	const API = /^\/(api|ollama|openai)\//;
+	const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+	const HTML_TYPE = /^text\/html\b/i;
+	const REQUEST_ID = /Your request ID was:\s*([A-Za-z0-9@_-]{8,64})/;
+	const MAX_PAGE = 50000; // characters of the error page searched for the id (the page is about 4000)
+	const REPEAT_MS = 5 * 60 * 1000; // the same method and path again: at most once in this time
+	const MAX_REPORTS = 20; // per page load
+
+	const nativeFetch = window.fetch;
+	if (typeof nativeFetch !== 'function') return;
+
+	const sent = new Map();
+	let count = 0;
+	let off = false;
+
+	const send = (report) => {
+		const headers = { 'Content-Type': 'application/json' };
+		try {
+			if (localStorage.token) headers.Authorization = `Bearer ${localStorage.token}`;
+		} catch {
+			// no storage: the session cookie signs the report
+		}
+		nativeFetch(REPORT_ROUTE, {
+			method: 'POST',
+			headers,
+			body: JSON.stringify(report),
+			credentials: 'same-origin',
+			keepalive: true,
+		})
+			.then((response) => {
+				// Route switched off (DCC_ENABLE_WAF_REPORTS), signed out, or the report itself blocked: stop.
+				if (!response.ok) off = true;
+			})
+			.catch(() => {});
+	};
+
+	const inspect = (input, init, response) => {
+		if (off || count >= MAX_REPORTS || response.status !== 400) return;
+		if (!HTML_TYPE.test(response.headers.get('content-type') || '')) return;
+		const target = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);
+		const url = new URL(target, location.href);
+		if (url.origin !== location.origin || !API.test(url.pathname) || url.pathname === REPORT_ROUTE) return;
+		const method = String(init?.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
+		const path = url.pathname.replace(UUID, '{id}');
+		const key = `${method} ${path}`;
+		const now = Date.now();
+		if (sent.has(key) && now - sent.get(key) < REPEAT_MS) return;
+		sent.set(key, now);
+		count += 1;
+		// Copy before the page reads the body; the page's response stays unread.
+		response
+			.clone()
+			.text()
+			.then((page) => page.slice(0, MAX_PAGE).match(REQUEST_ID)?.[1] || '')
+			.catch(() => '')
+			.then((requestId) => send({ method, path, requestId }));
+	};
+
+	window.fetch = function (input, init) {
+		const result = nativeFetch.apply(this, arguments);
+		result.then(
+			(response) => {
+				try {
+					inspect(input, init, response);
+				} catch (error) {
+					console.debug('[kdkp] waf report:', error);
+				}
+			},
+			() => {},
+		);
+		return result;
+	};
 })();
