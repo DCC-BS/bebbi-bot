@@ -33,9 +33,15 @@ COPY kdkp_seeder/ /app/kdkp_seeder/
 # The governance manager's settings and due status (policy.py, org.py), mail texts and mail building (mail_texts.py,
 # mail.py) from the Open WebUI image's hook, so the janitor's mails and report follow the page. Passed in as a named
 # build context:
-#   docker build --build-context governance=image/site-packages/bebbi_bot_governance seeder/
+#   docker build --build-context governance=image/site-packages/bebbi_bot_governance --build-context repo=. seeder/
 COPY --from=governance __init__.py org.py policy.py mail.py mail_texts.py /app/bebbi_bot_governance/
 COPY content/ /content/
+
+# License texts (NOTICE), from the repository root as the named build context `repo`: content/configs/tasks.json holds
+# prompt templates adapted from Open WebUI, so the image carries the Open WebUI license next to ours and the notices.
+COPY --from=repo LICENSES/ /licenses/
+COPY --from=repo LICENSE /licenses/bebbi-bot-LICENSE
+COPY --from=repo NOTICE /licenses/NOTICE
 
 USER ${UID}:${GID}
 

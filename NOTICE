@@ -14,8 +14,8 @@ under the Open WebUI License, a BSD 3-Clause license with an added branding clau
 `LICENSES/Open-WebUI.txt` is the license of the Open WebUI version named in `image/Dockerfile`
 (`OPEN_WEBUI_VERSION`), and `LICENSES/Open-WebUI-LICENSE_HISTORY.txt` is the license history it
 refers to. Replace both with upstream's files when that version changes. Any redistribution must
-keep them. The upstream image holds no copy of its license, so the image build copies both files,
-this file and `LICENSE` to `/licenses/` of the image.
+keep them. The upstream image holds no copy of its license, so the builds of both images (Open WebUI and
+seeder) copy both files, this file and `LICENSE` to `/licenses/`.
 
 The license forbids altering, removing, obscuring or replacing "Open WebUI" branding in a
 deployment or distribution with more than 50 users, unless the copyright holder has permitted it in

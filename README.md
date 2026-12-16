@@ -91,4 +91,4 @@ ty checks the shipped code only (`[tool.ty.src]` in `pyproject.toml`). The tests
 
 ## License
 
-Our code is under the MIT License ([LICENSE](LICENSE)). Open WebUI, which the image builds on, is under the Open WebUI License: a BSD 3-Clause license with a clause that forbids changing its branding in deployments with more than 50 users. [NOTICE](NOTICE) lists the parts of this repository that are Open WebUI code and the third-party software in the image; the license texts are in [LICENSES/](LICENSES/) and in `/licenses/` of the image.
+Our code is under the MIT License ([LICENSE](LICENSE)). Open WebUI, which the image builds on, is under the Open WebUI License: a BSD 3-Clause license with a clause that forbids changing its branding in deployments with more than 50 users. [NOTICE](NOTICE) lists the parts of this repository that are Open WebUI code and the third-party software in the image; the license texts are in [LICENSES/](LICENSES/) and in `/licenses/` of both images.

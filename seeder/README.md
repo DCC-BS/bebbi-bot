@@ -598,7 +598,7 @@ Build and run it locally:
 
 ```bash
 docker build \
-  --build-context governance=image/site-packages/bebbi_bot_governance -t open-webui-seeder seeder/
+  --build-context governance=image/site-packages/bebbi_bot_governance --build-context repo=. -t open-webui-seeder seeder/
 docker run --rm -e OWUI_BASE_URL=http://host.docker.internal:8080 -e OWUI_API_KEY=sk-... open-webui-seeder
 ```
 
