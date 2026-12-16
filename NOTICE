@@ -1,17 +1,39 @@
 # Notices
 
+The code of this project is licensed under the MIT License (`LICENSE`), with the exceptions listed
+under "Open WebUI code in this repository".
+
+## Open WebUI
+
 This project builds on [Open WebUI](https://github.com/open-webui/open-webui)
 (`ghcr.io/open-webui/open-webui:<version>-slim`, see `image/Dockerfile`). Open WebUI is licensed
-under the BSD 3-Clause "Open WebUI variant" (SPDX: `BSD-3-Clause-OpenWebUI`):
+under the Open WebUI License, a BSD 3-Clause license with an added branding clause:
 
-    Copyright (c) 2023– Open WebUI Inc. / Timothy Jaeryang Baek
+    Copyright (c) 2023- Open WebUI Inc. [Created by Timothy Jaeryang Baek]
 
-The upstream license text ships with the base image and must be preserved in any redistribution.
-It forbids altering or removing "Open WebUI" branding without a separate enterprise agreement;
-this project keeps upstream branding and changes upstream only through import hooks and static
-files.
+`LICENSES/Open-WebUI.txt` is the license of the Open WebUI version named in `image/Dockerfile`
+(`OPEN_WEBUI_VERSION`), and `LICENSES/Open-WebUI-LICENSE_HISTORY.txt` is the license history it
+refers to. Replace both with upstream's files when that version changes. Any redistribution must
+keep them. The upstream image holds no copy of its license, so the image build copies both files,
+this file and `LICENSE` to `/licenses/` of the image.
 
-Third-party software bundled into the built image:
+The license forbids altering, removing, obscuring or replacing "Open WebUI" branding in a
+deployment or distribution with more than 50 users, unless the copyright holder has permitted it in
+writing or in an enterprise license. This project keeps upstream branding and changes upstream only
+through import hooks and static files.
+
+### Open WebUI code in this repository
+
+These parts are taken from Open WebUI and stay under the Open WebUI License:
+
+- Functions copied from Open WebUI, which the hooks are tested against. Each copy names its
+  upstream file and version. They are in `tests/image/`: `test_citation_numbering.py`,
+  `test_docling_limits.py`, `test_firecrawl_wait.py`, `test_knowledge_reminder.py`,
+  `test_mcp_citations.py`, `test_rag_citations.py` and `test_tool_result_flow.py`.
+- The task prompt templates in `seeder/content/configs/tasks.json`, which are German adaptations of
+  Open WebUI's default templates (`config.py`).
+
+## Third-party software in the built image
 
 - `fpdf2` (Pyodide package overlay, `image/build/pyodide/`): LGPL-3.0-or-later
 - `micropip` (Pyodide package overlay): MPL-2.0
