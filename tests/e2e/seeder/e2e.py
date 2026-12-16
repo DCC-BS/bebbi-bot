@@ -827,7 +827,7 @@ def retention_cmd():
     check(f"Alter Chat {tag}" not in text, "notice names chats by link, not by title")
     check(f"/c/{c_fresh}" not in text, "notice leaves the fresh chat out")
     check(f"/c/{sub_child}" not in text and f"/c/{sub_orphan}" not in text, "notice leaves hidden internal chats out")
-    check("https://chat.test" in text, "notice links Bebbi Bot")
+    check(any(line.strip() == "Bebbi Bot: https://chat.test" for line in text.splitlines()), "notice links Bebbi Bot")
     for cid, what in ((c_old, "old"), (c_soon, "soon"), (c_reused, "reused"), (d_old, "Dave's old")):
         check(exists("chat", cid), f"{what} chat kept on the day of the notice")
     check(exists("chat", sub_child), "internal child of a kept chat kept")

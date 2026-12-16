@@ -139,7 +139,7 @@ def test_word_file_does_not_carry_the_template_authors_name():
 def test_word_links_are_real_hyperlinks():
     doc = _docx("Siehe [bs.ch](https://www.bs.ch).")
     assert _with_text(doc)[0]._p.find(qn("w:hyperlink")) is not None
-    assert "https://www.bs.ch" in [r.target_ref for r in doc.part.rels.values() if r.is_external]
+    assert [r.target_ref for r in doc.part.rels.values() if r.is_external] == ["https://www.bs.ch"]
 
 
 # ── PowerPoint ──────────────────────────────────────────────────────────────
