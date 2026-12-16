@@ -15,7 +15,7 @@ jobs:
   # The shared DCC-BS workflow: installs the tools of mise.toml, then runs `mise run ci-check` (lockfile, ruff
   # format/lint, ty) and `mise run test:unit` (pytest). Same tasks as locally. It has no service containers, so the
   # janitor's SQL tests are skipped here and run in the postgres job.
-  ci:
+  checks:
     uses: DCC-BS/ci-workflows/.github/workflows/ci.yml@b6c9846f65bc8c1bf5b5e847c09b34f4fea36d1c # v10.0.9
     permissions:
       contents: read
@@ -114,3 +114,21 @@ jobs:
       # External links: the repository variables exported above, else the nuxt.config.ts defaults.
       - name: Build
         run: mise run build
+
+  # The check that the ruleset of main requires by name ("ci"). A job that calls a workflow reports as
+  # "<job> / <job of the called workflow>", a name the shared workflow owns, so this job stands for all jobs above
+  # under a name of ours. It runs after a failure too: a skipped required check would count as passed.
+  ci:
+    if: always()
+    needs: [checks, postgres, governance-ui]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Every CI job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
