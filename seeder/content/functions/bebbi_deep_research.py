@@ -14,7 +14,7 @@ valves: {"SERVICE_URL": "${DR_SERVICE_URL}", "SERVICE_TOKEN": "${DR_SERVICE_TOKE
 # lines: `global`, `requires_env` (seeded only once DR_SERVICE_TOKEN and DR_SERVICE_URL are set), `valves`
 # (SERVICE_URL from DR_SERVICE_URL, SERVICE_TOKEN from DR_SERVICE_TOKEN, both env of the seeder Job) and
 # `icon_url` (an image the Open WebUI image serves; a data URI rides in every chat request and trips the Airlock WAF).
-# source: DCC-BS/bebbi-deep-research@9d6f9d2a6db7887cf7d942667d88249ae8d1f42a pipe/deep_research.py
+# source: DCC-BS/bebbi-deep-research@7f8747efe7ca801c66fac36aaa2dbacc3a1624fd pipe/deep_research.py
 
 # Open WebUI pipe function (manifold): one model "Deep Research" (id auto); the research preset (Recht, Grosser Rat,
 # ...) is chosen per task. The valve PRESET_MODELS also lists one model per preset, which skips the choice.
@@ -992,7 +992,7 @@ class Pipe:
             task_text = _decode(found.group(1)).get("task", "") if found else ""
             task_text = task_text if isinstance(task_text, str) else ""
             # plan state: the title of the plan (rendered escaped, see _plain)
-            plan_title = re.search(r"\*\*Rechercheplan: ((?:\\.|[^*])+?)\*\*", prompt)
+            plan_title = re.search(r"\*\*Rechercheplan: ((?:\\.|[^*\\])+?)\*\*", prompt)
             shown = re.sub(r"\\(.)", r"\1", plan_title.group(1)) if plan_title else ""
             title = " ".join((task_text or shown).split())[:50] or "Deep Research"
             return json.dumps({"title": title}, ensure_ascii=False)
