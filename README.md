@@ -1,6 +1,6 @@
 # Bebbi Bot
 
-Docker layer around Open WebUI (https://github.com/open-webui/open-webui). CA certificates are not baked in: Kubernetes mounts the tenant trust bundle (ConfigMap `pki-ca-bundle`).
+Docker layer around Open WebUI (https://github.com/open-webui/open-webui).
 
 The repo builds two images:
 
