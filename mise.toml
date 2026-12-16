@@ -57,7 +57,7 @@ run = "docker build --build-arg OPEN_WEBUI_VERSION=${OPEN_WEBUI_VERSION:-v0.13.5
 [tasks."docker:build-seeder"]
 description = "Build the seeder image"
 alias = "bs"
-run = "docker build --build-context governance=image/site-packages/bebbi_bot_governance -t open-webui-seeder:local seeder/"
+run = "docker build --build-context governance=image/site-packages/bebbi_bot_governance --build-context repo=. -t open-webui-seeder:local seeder/"
 
 [tasks."docker:seed"]
 description = "Seed a running Open WebUI (OWUI_BASE_URL, OWUI_API_KEY) from a local seeder build"

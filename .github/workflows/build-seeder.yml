@@ -85,6 +85,7 @@ jobs:
           file: ./seeder/Dockerfile
           build-contexts: |
             governance=./image/site-packages/bebbi_bot_governance
+            repo=.
           push: true
           tags: ${{ env.TAGS }}
           labels: |

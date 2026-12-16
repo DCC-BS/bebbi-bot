@@ -113,6 +113,13 @@ RUN printf '{"build": "%s"}\n' "$BUILD_TAG" > /app/build/static/kdkp/build-tag.j
 # No baked-in proxy env: HTTP_PROXY, HTTPS_PROXY, no_proxy and NO_PROXY are deployment configuration
 # (the deployment values, apps/ki-app-openweb-ui/values.yaml; docs/image.md "What slim needs from the deployment").
 
+# License texts (NOTICE): upstream's image holds no copy of the Open WebUI license, and the license asks a
+# redistribution in binary form to reproduce it. LICENSES/ holds upstream's license and its license history;
+# ours and the notices go next to them.
+COPY LICENSES/ /licenses/
+COPY LICENSE /licenses/bebbi-bot-LICENSE
+COPY NOTICE /licenses/NOTICE
+
 RUN groupadd --gid ${GID} owui_group 2>/dev/null || true && \
     useradd --uid ${UID} --gid ${GID} --no-create-home --shell /sbin/nologin owui_user 2>/dev/null || true
 

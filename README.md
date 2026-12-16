@@ -88,3 +88,7 @@ Deploy the job service image of the same version (private deployment repository)
 CI (`.github/workflows/ci.yml`) installs a pinned mise and runs `mise run ci` on every pull request and push to `main`. Both image builds call it first. It does not use `DCC-BS/ci-workflows` or `jdx/mise-action`, because the enterprise policy only allows workflows and actions from our own GitHub organizations and an allowlist.
 
 ty checks the shipped code only (`[tool.ty.src]` in `pyproject.toml`). The tests stub Open WebUI modules at runtime, and the plugins under `seeder/content/` only import inside Open WebUI.
+
+## License
+
+Our code is under the MIT License ([LICENSE](LICENSE)). Open WebUI, which the image builds on, is under the Open WebUI License: a BSD 3-Clause license with a clause that forbids changing its branding in deployments with more than 50 users. [NOTICE](NOTICE) lists the parts of this repository that are Open WebUI code and the third-party software in the image; the license texts are in [LICENSES/](LICENSES/) and in `/licenses/` of both images.
