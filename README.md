@@ -85,7 +85,7 @@ mise tasks            # everything else
 
 Deploy the job service image of the same version (private deployment repository) at the same time if the release changed the service contract.
 
-CI (`.github/workflows/ci.yml`) installs a pinned mise and runs `mise run ci` on every pull request and push to `main`. Both image builds call it first. It does not use `DCC-BS/ci-workflows` or `jdx/mise-action`, because the enterprise policy only allows workflows and actions from our own GitHub organizations and an allowlist.
+CI (`.github/workflows/ci.yml`) runs on every pull request and push to `main`, and both image builds call it first. It calls the shared workflow of [DCC-BS/ci-workflows](https://github.com/DCC-BS/ci-workflows), which installs the tools of `mise.toml` and runs `mise run ci-check` and `mise run test:unit`. A second job runs what needs a Postgres (the janitor's SQL tests), the slow tests and the checks of the Deep Research copies.
 
 ty checks the shipped code only (`[tool.ty.src]` in `pyproject.toml`). The tests stub Open WebUI modules at runtime, and the plugins under `seeder/content/` only import inside Open WebUI.
 

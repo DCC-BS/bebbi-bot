@@ -29,7 +29,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      MISE_VERSION: v2026.9.18
       COMPOSE: docker compose -p owui-seeder -f tests/e2e/seeder/compose.yml -f tests/e2e/seeder/compose.image.yml
       OWUI_IMAGE_UNDER_TEST: open-webui:ci
       DR_SERVICE_TOKEN: e2e-token  # seeds the Deep Research functions and model too (requires_env)
@@ -38,18 +37,15 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install mise
-        run: |
-          curl -fsSL https://mise.run | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          # uv and python are called directly below, not through `mise run`.
-          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
+      - name: Setup mise
+        uses: DCC-BS/ci-workflows/actions/setup-mise@b6c9846f65bc8c1bf5b5e847c09b34f4fea36d1c # v10.0.9
 
-      - name: Install tools
+      # uv and python are called directly below, not through `mise run`.
+      - name: Tools on the PATH
         run: |
-          mise trust
-          mise install
-          uv --version
+          mise bin-paths >> "$GITHUB_PATH"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
+          mise exec -- uv --version
 
       - name: Build the image
         env:
