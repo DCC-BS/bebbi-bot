@@ -46,7 +46,7 @@ benchmarks/  docs/
 | [docs/pii-tool-approval.md](docs/pii-tool-approval.md) | Confirmation dialog before tool calls with personal data (GLiNER)                                  |
 | [docs/rag-citations.md](docs/rag-citations.md)         | Citations for knowledge, files, web search and sub-agents; retrieval evals                         |
 | [seeder/README.md](seeder/README.md)                   | Seeder, reindex and janitor (seeder image)                                                         |
-| internal repo                                          | Open WebUI upgrade dossiers (`docs/upgrades/` in the internal `bebbibot-internal` repository)      |
+| [owui-upgrade skill](.claude/skills/owui-upgrade/SKILL.md) | Open WebUI upgrades: the `/owui-upgrade` skill. Its dossiers, the full benchmark runs and our capacity figures are in the private `DCC-BS/ai-model-evaluation-results` repository (`open-webui/`) |
 
 ## Development
 

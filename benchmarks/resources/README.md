@@ -2,12 +2,12 @@
 
 Measures what everything we add to Open WebUI costs inside the pod, so Bebbi Bot keeps working for thousands of users: wall time, CPU time, peak memory, concurrency and the longest stall of the event loop, for realistic and worst-case input. No model is called.
 
-    uv run python -m benchmarks.resources.run --out ../bebbibot-internal/benchmarks/resources/results.json --capacity-profile ../bebbibot-internal/benchmarks/resources/capacity_profile.json      # everything: about 55 minutes in the image with 2 CPUs (the worst-case scenarios of the unfixed components run into their timeouts)
+    uv run python -m benchmarks.resources.run --out "$AI_EVAL_RESULTS_DIR/open-webui/resources/results.json" --capacity-profile "$AI_EVAL_RESULTS_DIR/open-webui/resources/capacity_profile.json"      # everything: about 55 minutes in the image with 2 CPUs (the worst-case scenarios of the unfixed components run into their timeouts)
     uv run python -m benchmarks.resources.run --only create_docx,dr_delivery --quick        # concurrency 1 only
     uv run pytest -m resources                                                             # the budgets as tests (quick measurement)
-    RESOURCES_RESULTS=../bebbibot-internal/benchmarks/resources/results.json uv run pytest -m resources         # check a full run instead of measuring
+    RESOURCES_RESULTS="$AI_EVAL_RESULTS_DIR/open-webui/resources/results.json" uv run pytest -m resources         # check a full run instead of measuring
 
-The `resources` tests are excluded from a plain `uv run pytest` (they take minutes).
+The `resources` tests are excluded from a plain `uv run pytest` (they take minutes). `AI_EVAL_RESULTS_DIR` is a checkout of the private `DCC-BS/ai-model-evaluation-results` repository, which keeps our full run and our deployment profile; any other path works for a run of your own.
 
 ## What is measured
 
@@ -63,7 +63,7 @@ A required limit is read from the real module (`limits()` in `components.py`): a
 
 ## Capacity model
 
-`capacity.py` turns the measurements, a deployment profile and explicit load assumptions into the safe number of parallel calls per tool and pod, and the headroom at the profile's user count. The profile (pod sizes and replicas, users, the idle working set, measured notes, and the limits of the shared model server, embedding and Docling) is a JSON file passed with `--capacity-profile` or `RESOURCES_CAPACITY_PROFILE`; without one the model uses `capacity_profile.example.json`, whose figures are placeholders. Bebbi Bot's own profile, with the figures measured on uat, is in the internal repository next to its results. Every assumption is written to `results.json` (`assumptions`) and to the reading of each entry (`capacity[].assumption`).
+`capacity.py` turns the measurements, a deployment profile and explicit load assumptions into the safe number of parallel calls per tool and pod, and the headroom at the profile's user count. The profile (pod sizes and replicas, users, the idle working set, measured notes, and the limits of the shared model server, embedding and Docling) is a JSON file passed with `--capacity-profile` or `RESOURCES_CAPACITY_PROFILE`; without one the model uses `capacity_profile.example.json`, whose figures are placeholders. Bebbi Bot's own profile, with the figures measured on uat, is in the private results repository next to its results (`open-webui/resources/`). Every assumption is written to `results.json` (`assumptions`) and to the reading of each entry (`capacity[].assumption`).
 
 ## In the image
 
@@ -80,4 +80,4 @@ The harness uses only the standard library and the packages the tools themselves
 
 `KDKP_ROOT=<worktree> uv run python -m benchmarks.resources.run --branch-of <branch> --only create_pdf --merge benchmarks/resources/results.json --out benchmarks/resources/results.json` measures a branch's tools and `kdkp_office` and adds the entries as `<id>@<branch>` (the branch needs its own environment, e.g. `UV_PROJECT_ENVIRONMENT`, when it adds dependencies).
 
-The committed `results.json` is the image run above (`open-webui:resources`, built from this branch, `--cpus 2 --memory 8g` = the uat pod) on an AMD Ryzen 9 7950X; the `@fix/...` entries were measured on the same host outside the image (the PDF branch needs WeasyPrint, which the image does not have). The harness replaces `_fetch`/`_open` of the edit tools; it still runs `kdkp_office.chat_files.check_archive` for the Word and PowerPoint tools, which `load_file(checked=True)` calls after reading the bytes.
+Our full run (`results.json` in the private results repository) is the image run above (`open-webui:resources`, built from this branch, `--cpus 2 --memory 8g` = the uat pod) on an AMD Ryzen 9 7950X; the `@fix/...` entries were measured on the same host outside the image (the PDF branch needs WeasyPrint, which the image does not have). The harness replaces `_fetch`/`_open` of the edit tools; it still runs `kdkp_office.chat_files.check_archive` for the Word and PowerPoint tools, which `load_file(checked=True)` calls after reading the bytes.
