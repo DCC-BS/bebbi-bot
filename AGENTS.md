@@ -36,4 +36,4 @@ Its SQL targets Open WebUI's private schema. Run new SQL once against the e2e st
 
 A merge to `main` that touches `seeder/` builds the seeder image; the Open WebUI image is built by hand (Actions → Build & Push to GHCR, with the upstream tag). Both push an immutable tag (`<version>-slim-<YYYYMMDDHHMM>-<sha7>` / `<YYYYMMDDHHMM>-<sha7>`). The run summary prints the `tag@sha256` line that goes into the private deployment repository ([docs/image.md](docs/image.md)).
 
-Open WebUI upgrades: the `/owui-upgrade` skill in the internal sibling repository `bebbibot-internal` (`.claude/skills/owui-upgrade`).
+Open WebUI upgrades: the `/owui-upgrade` skill (`.claude/skills/owui-upgrade`).
