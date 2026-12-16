@@ -468,8 +468,12 @@ class Gateway:
                 """Stand-in for the external document extractor: text of a .docx/.pptx/.xlsx without any library."""
                 data = self.rfile.read(int(self.headers.get("Content-Length") or 0))
                 if self.path.startswith("/__upload/"):
-                    os.makedirs(UPLOADS, exist_ok=True)
-                    with open(os.path.join(UPLOADS, os.path.basename(self.path)), "wb") as f:
+                    root = os.path.realpath(UPLOADS)
+                    target = os.path.realpath(os.path.join(root, os.path.basename(self.path)))
+                    if not target.startswith(root + os.sep):
+                        return self._json({"error": "bad file name"}, 400)
+                    os.makedirs(root, exist_ok=True)
+                    with open(target, "wb") as f:
                         f.write(data)
                     return self._json({"ok": True})
                 if not self.path.rstrip("/").endswith("/process"):
