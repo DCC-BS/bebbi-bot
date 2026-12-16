@@ -19,6 +19,7 @@ jobs:
   # One build time for both images, so the Open WebUI image and the seeder of one dispatch carry the same stamp.
   stamp:
     runs-on: ubuntu-latest
+    permissions: {}
     outputs:
       stamp: ${{ steps.stamp.outputs.stamp }}
     steps:
