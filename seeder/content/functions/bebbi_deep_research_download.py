@@ -15,7 +15,7 @@ icon_url: /static/kdkp/document-arrow-down.svg
 # lines: `global`, `requires_env` (seeded only once DR_SERVICE_TOKEN and DR_SERVICE_URL are set), `valves`
 # (SERVICE_URL from DR_SERVICE_URL, SERVICE_TOKEN from DR_SERVICE_TOKEN, both env of the seeder Job) and
 # `icon_url` (an image the Open WebUI image serves; a data URI rides in every chat request and trips the Airlock WAF).
-# source: DCC-BS/bebbi-deep-research@9d6f9d2a6db7887cf7d942667d88249ae8d1f42a pipe/deep_research_download.py
+# source: DCC-BS/bebbi-deep-research@7f8747efe7ca801c66fac36aaa2dbacc3a1624fd pipe/deep_research_download.py
 
 # Open WebUI action function, companion of pipe/deep_research.py. A report that the job service delivers later (night
 # run) is written into the chat by the service; a file uploaded with the service's admin key would belong to the admin and give

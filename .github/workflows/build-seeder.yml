@@ -34,6 +34,7 @@ jobs:
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
+      pull-requests: write  # asked for by the shared CI job that ci.yml calls
 
   seeder:
     needs: test
@@ -85,6 +86,7 @@ jobs:
           file: ./seeder/Dockerfile
           build-contexts: |
             governance=./image/site-packages/bebbi_bot_governance
+            repo=.
           push: true
           tags: ${{ env.TAGS }}
           labels: |

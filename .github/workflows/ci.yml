@@ -12,11 +12,21 @@ permissions:
   contents: read
 
 jobs:
-  # mise run ci: lockfile, ruff format/lint, ty, pytest. Same tasks as locally.
-  # mise is installed with its official installer instead of jdx/mise-action:
-  # the enterprise policy blocks third-party and cross-org actions and workflows.
-  ci:
+  # The shared DCC-BS workflow: installs the tools of mise.toml, then runs `mise run ci-check` (lockfile, ruff
+  # format/lint, ty) and `mise run test:unit` (pytest). Same tasks as locally. It has no service containers, so the
+  # janitor's SQL tests are skipped here and run in the postgres job.
+  checks:
+    uses: DCC-BS/ci-workflows/.github/workflows/ci.yml@b6c9846f65bc8c1bf5b5e847c09b34f4fea36d1c # v10.0.9
+    permissions:
+      contents: read
+      # The shared job asks for it (its Playwright summary, which this repository does not use).
+      pull-requests: write
+
+  # What needs more than the shared job offers: a Postgres for the janitor's SQL tests, the slow tests and the
+  # checks of the Deep Research copies.
+  postgres:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # Throwaway Postgres for the janitor's SQL tests (tests/seeder/janitor/test_*_pg.py; skipped without it).
     services:
       postgres:
@@ -27,25 +37,17 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
     env:
-      MISE_VERSION: v2026.9.18
       JANITOR_TEST_DATABASE_URL: postgresql://postgres:x@127.0.0.1:55451/postgres
     steps:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install mise
-        run: |
-          curl -fsSL https://mise.run | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      # mise install runs the install task (postinstall hook): uv sync + pre-commit install.
+      - name: Setup mise
+        uses: DCC-BS/ci-workflows/actions/setup-mise@b6c9846f65bc8c1bf5b5e847c09b34f4fea36d1c # v10.0.9
 
-      - name: Install tools
-        # postinstall runs the install task: uv sync + pre-commit install.
-        run: |
-          mise trust
-          mise install
-
-      - name: Check and test
-        run: mise run ci
+      - name: Janitor tests on Postgres
+        run: mise exec -- uv run pytest tests/seeder/janitor
 
       # The default selection (-m 'not slow') leaves these out, among them the janitor's large-value regressions of
       # the Nov 2026 incident (a 300M-character value, metas larger than a real piece): about a minute.
@@ -69,7 +71,6 @@ jobs:
   governance-ui:
     runs-on: ubuntu-latest
     env:
-      MISE_VERSION: v2026.9.18
       # Only governance_ui/mise.toml: the root config would install uv and run its own install hook.
       MISE_CEILING_PATHS: ${{ github.workspace }}
     defaults:
@@ -79,16 +80,13 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install mise
-        run: |
-          curl -fsSL https://mise.run | sh
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Setup mise
+        uses: DCC-BS/ci-workflows/actions/setup-mise@b6c9846f65bc8c1bf5b5e847c09b34f4fea36d1c # v10.0.9
+        with:
+          working-directory: governance_ui
 
-      - name: Install tools and dependencies
-        run: |
-          mise trust
-          mise install
-          mise run deps
+      - name: Install dependencies
+        run: mise run deps
 
       # External links of the page (defaults in governance_ui/nuxt.config.ts): the repository variables
       # (Settings → Secrets and variables → Actions → Variables) override them. An empty NUXT_PUBLIC_*
@@ -116,3 +114,21 @@ jobs:
       # External links: the repository variables exported above, else the nuxt.config.ts defaults.
       - name: Build
         run: mise run build
+
+  # The check that the ruleset of main requires by name ("ci"). A job that calls a workflow reports as
+  # "<job> / <job of the called workflow>", a name the shared workflow owns, so this job stands for all jobs above
+  # under a name of ours. It runs after a failure too: a skipped required check would count as passed.
+  ci:
+    if: always()
+    needs: [checks, postgres, governance-ui]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Every CI job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done

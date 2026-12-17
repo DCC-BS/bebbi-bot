@@ -598,7 +598,7 @@ Build and run it locally:
 
 ```bash
 docker build \
-  --build-context governance=image/site-packages/bebbi_bot_governance -t open-webui-seeder seeder/
+  --build-context governance=image/site-packages/bebbi_bot_governance --build-context repo=. -t open-webui-seeder seeder/
 docker run --rm -e OWUI_BASE_URL=http://host.docker.internal:8080 -e OWUI_API_KEY=sk-... open-webui-seeder
 ```
 
@@ -1110,7 +1110,7 @@ history does not grow.
   through the API. The step `clean_comment_orphans` (`retention.py`) sweeps what a deletion left behind: comments,
   reactions and notifications of a chat, skill or automation that is gone, and `chat_view_state` rows of a gone chat
   (batches of 1000, at most `MAX_DELETE` per table and run, counted only in a dry run).
-* 0.13.5 (checked 2026-12-04, see `bebbibot-internal/docs/upgrades/v0.13.5.md`): migration `5e7a2c9d4b13` moves every chat's `history.messages` out of
+* 0.13.5 (checked 2026-12-04, see `ai-model-evaluation-results/open-webui/upgrades/v0.13.5.md`): migration `5e7a2c9d4b13` moves every chat's `history.messages` out of
   `chat.chat` into `chat_message` rows (`content`, `files`, `sources`, `embeds`, `meta`, `output`, `data`: JSON columns). The file and
   vector scans read every text and JSON column, so a file or knowledge id named in a message still keeps its file; the
   `chat.chat` blob no longer holds any. `chat_message` is still deleted with its chat (`CHAT_CHILD_TABLES`).

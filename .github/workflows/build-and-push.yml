@@ -14,10 +14,12 @@ jobs:
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
+      pull-requests: write  # asked for by the shared CI job that ci.yml calls
 
   # One build time for both images, so the Open WebUI image and the seeder of one dispatch carry the same stamp.
   stamp:
     runs-on: ubuntu-latest
+    permissions: {}
     outputs:
       stamp: ${{ steps.stamp.outputs.stamp }}
     steps:
@@ -138,6 +140,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      pull-requests: write  # build-seeder.yml calls ci.yml, whose shared CI job asks for it
     uses: ./.github/workflows/build-seeder.yml
     with:
       tag: ${{ github.event.inputs.openwebui_version }}

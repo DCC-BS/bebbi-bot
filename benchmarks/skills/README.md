@@ -416,7 +416,7 @@ Long-document Q&A, quotes and the 3-turn chat 12/12 via `grep_files` (3 s per an
 
 ## Open WebUI 0.13.4 (2026-11-20, reduced scope)
 
-`open-webui:v0.13.4-kdkp-local` (image id `4425a8c0895c`, the rebuild of 2026-11-20 ~14:50; all runs below were made on it; a first pass of the mock smoke runs on `ff0e8a39b538` gave the same results). Scope (dossier `bebbibot-internal/docs/upgrades/v0.13.4.md`, decision «reduced skills»): only the slices 0.13.4 touched, each against its 0.13.3 number, at least 3 runs: files tool eval, `disp-fact`, `office_compare --variants own-files`, citations e2e (single and multi-turn), compaction on a long chat, end of the tool loop on vLLM.
+`open-webui:v0.13.4-kdkp-local` (image id `4425a8c0895c`, the rebuild of 2026-11-20 ~14:50; all runs below were made on it; a first pass of the mock smoke runs on `ff0e8a39b538` gave the same results). Scope (dossier `ai-model-evaluation-results/open-webui/upgrades/v0.13.4.md`, decision «reduced skills»): only the slices 0.13.4 touched, each against its 0.13.3 number, at least 3 runs: files tool eval, `disp-fact`, `office_compare --variants own-files`, citations e2e (single and multi-turn), compaction on a long chat, end of the tool loop on vLLM.
 
 ### Live results (Gemma 4 31B NVFP4, vLLM, 2026-11-20, image `4425a8c0895c`)
 

@@ -1,7 +1,7 @@
 """Resource budgets of everything we add to Open WebUI (marker `resources`).
 
     uv run pytest -m resources                    # measures every component quickly (concurrency 1)
-    RESOURCES_RESULTS=../bebbibot-internal/benchmarks/resources/results.json uv run pytest -m resources   # check a full run instead
+    RESOURCES_RESULTS=<results.json of a full run> uv run pytest -m resources   # check a full run instead
 
 Each component has a budget file in benchmarks/resources/budgets/. A check fails when a measured
 value is over its budget or a required limit (input cap, concurrency slots, timeout) is missing.
@@ -54,9 +54,7 @@ def test_budget(component_id, check, request):
         )
     result = {c.name: c for c in budget.evaluate(_entry(component_id), budget.load(component_id))}[check]
     if check == "scaling" and result.detail.startswith("not measured"):
-        pytest.skip(
-            "scaling needs the full run (concurrency 4 and 8): RESOURCES_RESULTS=../bebbibot-internal/benchmarks/resources/results.json"
-        )
+        pytest.skip("scaling needs the full run (concurrency 4 and 8): RESOURCES_RESULTS=<results.json of a full run>")
     assert result.passed, result.detail
 
 
