@@ -1,0 +1,122 @@
+# Two sites:
+#   SITE_ADDRESS          the sandbox's files (/sandbox/), and Open WebUI for everything else
+#                         (in Kubernetes the gateway sends only /sandbox here; docs/linux-sandbox.md)
+#   PREVIEW_SITE_ADDRESS  the preview origins p<port>.<SANDBOX_PREVIEW_HOST>, or the one
+#                         preview origin of SANDBOX_PREVIEW_ORIGINS: only a relay to the chat tab
+#                         (sandbox/web/preview/)
+#
+# The other services, as this container reaches them (host:port, plain HTTP):
+#   OPEN_WEBUI_UPSTREAM      Open WebUI: the login check of /sandbox/wisp and /sandbox/pkg
+#   SANDBOX_WISP_UPSTREAM    the Wisp server (sandbox/wisp/)
+#   SANDBOX_PKG_UPSTREAM     the package proxy's control port (sandbox/pkgproxy/, /ca.crt)
+
+# The preview settings, for the bridge, the preview page and the relay.
+(preview_config) {
+	header Content-Type "text/javascript; charset=utf-8"
+	header Cache-Control "no-cache"
+	respond `self.SANDBOX_CHAT_ORIGIN = "{$SANDBOX_CHAT_ORIGIN}";
+self.SANDBOX_PREVIEW_SCHEME = "{$SANDBOX_PREVIEW_SCHEME}";
+self.SANDBOX_PREVIEW_HOST = "{$SANDBOX_PREVIEW_HOST}";
+self.SANDBOX_PREVIEW_ORIGINS = "{$SANDBOX_PREVIEW_ORIGINS}";
+` 200
+}
+
+{$SITE_ADDRESS} {
+	# Liveness and readiness of this container (Kubernetes probes); not under /sandbox/, so the
+	# gateway never routes it.
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	# The guest's network (sandbox/www/bridge.mjs): its Wisp connection goes to
+	# the Wisp server (wisp/), which connects only the package proxy's allowed
+	# names, and only to the package proxy (pkgproxy/), which allows only reads.
+	# /sandbox/pkg/ is the proxy's CA certificate, which the bridge installs in
+	# the guest. Both only for users logged in to Open WebUI (its token cookie,
+	# checked by Open WebUI), so the site is not an open download proxy. The
+	# cookie and any Authorization header stop here.
+	@sandbox_net path /sandbox/wisp /sandbox/wisp/ /sandbox/pkg/*
+	handle @sandbox_net {
+		forward_auth {$OPEN_WEBUI_UPSTREAM} {
+			uri /api/v1/auths/
+			# The check is a plain GET, also for the WebSocket upgrade.
+			header_up -Connection
+			header_up -Upgrade
+			header_up -Sec-WebSocket-*
+		}
+		@wisp path /sandbox/wisp /sandbox/wisp/
+		reverse_proxy @wisp {$SANDBOX_WISP_UPSTREAM:wisp:8080} {
+			header_up -Cookie
+			header_up -Authorization
+		}
+		reverse_proxy {$SANDBOX_PKG_UPSTREAM:pkgproxy:8080} {
+			header_up -Cookie
+			header_up -Authorization
+		}
+	}
+
+	# The Linux sandbox's files, on Open WebUI's own origin so the chat page can
+	# import bridge.mjs. The browser reads sandbox.erofs lazily with range
+	# requests (file_server answers them). Nothing here is cross-origin isolated:
+	# the VM gets one CPU, and Open WebUI keeps working as usual.
+	redir /sandbox /sandbox/
+	handle /sandbox/preview-config.js {
+		import preview_config
+	}
+	handle /sandbox/* {
+		root * /srv
+		# Revalidate (ETag) instead of caching blindly, so a rebuilt image or
+		# bridge is picked up at the next page load.
+		header Cache-Control "no-cache"
+		# The preview page (preview.html): the app from the sandbox in a
+		# sandboxed iframe that may show preview origins only. In a tab of its
+		# own, or in the chat page (start_server's embed).
+		header /sandbox/preview.html {
+			Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; frame-src {$SANDBOX_PREVIEW_SCHEME}://*.{$SANDBOX_PREVIEW_HOST} {$SANDBOX_PREVIEW_ORIGINS}; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+			Referrer-Policy "no-referrer"
+		}
+		# The holder of the chat page's preview relays: they may load preview
+		# origins only (a relay shares its origin with the app it serves).
+		header /sandbox/relays.html {
+			Content-Security-Policy "default-src 'none'; frame-src {$SANDBOX_PREVIEW_SCHEME}://*.{$SANDBOX_PREVIEW_HOST} {$SANDBOX_PREVIEW_ORIGINS}; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+			Referrer-Policy "no-referrer"
+		}
+		file_server
+	}
+
+	# Everything else is Open WebUI (its Socket.IO websockets included).
+	handle {
+		reverse_proxy {$OPEN_WEBUI_UPSTREAM}
+	}
+}
+
+# Previews of web servers in the guest (sandbox/www/preview-host.mjs). Each
+# guest port is its own origin, p<port>.<SANDBOX_PREVIEW_HOST> (or one origin
+# of SANDBOX_PREVIEW_ORIGINS shows them one at a time), whose
+# service worker relays every request to the chat tab that runs the
+# sandbox; the server here only serves that relay. Nothing reaches Open
+# WebUI or the guest's network from here.
+{$PREVIEW_SITE_ADDRESS} {
+	handle /__sandbox/healthz {
+		respond "ok" 200
+	}
+	handle /__sandbox/config.js {
+		import preview_config
+	}
+	handle /__sandbox/* {
+		root * /srv/preview
+		header Cache-Control "no-cache"
+		header /__sandbox/sw.js Service-Worker-Allowed "/"
+		# Only the chat page may embed the relay.
+		header /__sandbox/relay.html Content-Security-Policy "default-src 'none'; script-src 'self'; frame-ancestors {$SANDBOX_CHAT_ORIGIN}"
+		file_server
+	}
+	# Anything else is answered by the service worker; without it (no chat
+	# tab started a server for this port yet), this.
+	handle {
+		header Content-Type "text/plain; charset=utf-8"
+		header Content-Security-Policy "default-src 'none'; frame-ancestors {$SANDBOX_CHAT_ORIGIN}"
+		header Cache-Control "no-store"
+		respond "No preview here yet. Previews of the Linux sandbox open from a chat whose model started a server (start_server); open that chat, or ask the model to start the server again." 404
+	}
+}

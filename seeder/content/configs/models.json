@@ -3,7 +3,8 @@
     "bebbi-bot",
     "web-suche",
     "bebbi-bot-thinking",
-    "websuche-thinking"
+    "websuche-thinking",
+    "linux-sandbox"
   ],
   "DEFAULT_PINNED_MODELS": "bebbi-bot,web-suche,bebbi-bot-thinking,websuche-thinking"
 }

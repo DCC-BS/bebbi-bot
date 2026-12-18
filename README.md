@@ -2,10 +2,11 @@
 
 Docker layer around Open WebUI (https://github.com/open-webui/open-webui).
 
-The repo builds two images:
+The repo builds these images:
 
 - `ghcr.io/dcc-bs/open-webui:<version>-slim`. The patched Open WebUI image (this README), built on upstream's slim image. Built by `.github/workflows/build-and-push.yml` on manual dispatch with a plain Open WebUI release tag such as `v0.13.5`, which also builds the seeder. See [docs/image.md](docs/image.md#slim-base-image).
 - `ghcr.io/dcc-bs/open-webui-seeder`. The ArgoCD PostSync Job that pushes our functions, tools, skills, prompts, models, tool servers and admin config into Open WebUI. The same image runs the daily janitor CronJob, which deletes dangling files and expired chats, sends the governance manager's reminders and enforces the model policy. Built by `.github/workflows/build-seeder.yml` on every merge to `main` that touches `seeder/`, or on manual dispatch. See [seeder/README.md](seeder/README.md).
+- `ghcr.io/dcc-bs/open-webui-sandbox-{web,wisp,pkgproxy}`. The services of the Linux sandbox: the files of a Linux VM that runs in the user's browser, its network and a read-only package proxy. Built by `.github/workflows/build-sandbox.yml` from `sandbox/` on every merge to `main` that touches it, or on manual dispatch. See [docs/linux-sandbox.md](docs/linux-sandbox.md).
 
 ## Repository layout
 
@@ -16,6 +17,7 @@ image/                  Open WebUI image
 └── site-packages/      copied as it is into the image's site-packages: sitecustomize.py installs the hooks,
                         kdkp_office/ and kdkp_metrics.py serve the seeded tools, bebbi_bot_governance/ the governance page
 governance_ui/          governance page (Nuxt), built by image/Dockerfile
+sandbox/                Linux sandbox images: web/ (Caddy: VM files, preview relay), wisp/ (the VM's network), pkgproxy/
 seeder/                 seeder image: entry points seed.py, janitor.py, reindex.py; their code in kdkp_seeder/
                         (owui_api, seeding, reindex, janitor/ one module per step); content/ (plugins, models, prompts, configs)
 assets/                 icons
@@ -45,6 +47,7 @@ benchmarks/  docs/
 | [docs/mcp.md](docs/mcp.md)                             | MCP citation badges, own instructions, retries                                                     |
 | [docs/pii-tool-approval.md](docs/pii-tool-approval.md) | Confirmation dialog before tool calls with personal data (GLiNER)                                  |
 | [docs/rag-citations.md](docs/rag-citations.md)         | Citations for knowledge, files, web search and sub-agents; retrieval evals                         |
+| [docs/linux-sandbox.md](docs/linux-sandbox.md)         | Linux sandbox in the user's browser (unkernel): tool, model, services, deployment; [architecture change](docs/linux-sandbox-architecture.md) |
 | [seeder/README.md](seeder/README.md)                   | Seeder, reindex and janitor (seeder image)                                                         |
 | [owui-upgrade skill](.claude/skills/owui-upgrade/SKILL.md) | Open WebUI upgrades: the `/owui-upgrade` skill. Its dossiers, the full benchmark runs and our capacity figures are in the private `DCC-BS/ai-model-evaluation-results` repository (`open-webui/`) |
 
@@ -58,6 +61,7 @@ mise run check        # lock check, ruff format + fix, ty
 mise run test:unit    # pytest (Open WebUI hooks and seeder)
 mise run ci           # what CI runs, without modifying files
 mise run docker:build-seeder
+mise run docker:build-sandbox  # the three Linux sandbox images (the web image boots Debian in unkernel: slow)
 mise run docker:build # the Open WebUI image as open-webui:local; run it locally: docs/deep-research.md#local-stack-with-this-image
 mise tasks            # everything else
 ```

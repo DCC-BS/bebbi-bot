@@ -12,7 +12,13 @@ REPO = Path(__file__).resolve().parents[2]
 CONTENT = REPO / "seeder" / "content"
 UPSTREAM_UI_CONTROLS = REPO / "tests" / "data" / "ui_visibility_controls.txt"
 
-CHAT_MODEL_FILES = ["default.json", "default_thinking.json", "websuche.json", "websuche_thinking.json"]
+CHAT_MODEL_FILES = [
+    "default.json",
+    "default_thinking.json",
+    "websuche.json",
+    "websuche_thinking.json",
+    "linux_sandbox.json",
+]
 REPETITION_GUARD = {"max_pattern_size": 2, "min_pattern_size": 1, "min_count": 500}
 SAMPLING_KEYS = {
     "temperature",
@@ -87,6 +93,23 @@ def test_deep_research_content_is_gated_and_action_is_model_scoped():
     assert "bebbi_deep_research_download" in dr_meta["actionIds"]
 
 
+def test_linux_sandbox_is_gated_on_its_services():
+    # The tool needs the sandbox's services behind /sandbox/ (docs/linux-sandbox.md): the deployment sets
+    # LINUX_SANDBOX_ENABLED on the seeder Job only where they run, so neither the tool nor its model appears without them.
+    fields, _ = seed.parse((CONTENT / "tools" / "linux_sandbox.py").read_text(), "python")
+    assert fields.get("requires_env") == "LINUX_SANDBOX_ENABLED"
+    model = json.loads((CONTENT / "models" / "linux_sandbox.json").read_text())[0]
+    assert model["requires_env"] == ["LINUX_SANDBOX_ENABLED"]
+    assert "linux_sandbox" in model["meta"]["toolIds"]
+    assert model["params"]["function_calling"] == "native"
+    # The sandbox replaces Pyodide's code interpreter on this model; both on would offer two ways to run code.
+    assert model["meta"]["builtinTools"]["code_interpreter"] is False
+    assert "requires_env" not in seed.model_payload(model)
+    # Previews load only from the app's own server (CSP) and the sandbox reaches no CDN: the model must not try CDN links.
+    assert "CDN" in model["params"]["system"]
+    assert "CDN" in (CONTENT / "tools" / "linux_sandbox.py").read_text()
+
+
 def test_shipped_models_stay_a_noop_against_a_server_that_adds_nulls():
     for cfg in _seeded_models():
         payload = seed.model_payload(cfg)
@@ -114,7 +137,13 @@ def test_seeded_models_decide_every_builtin_category_and_capabilities():
 def test_seeded_chat_models_read_files_only_through_files_tool():
     all_models = _seeded_models()
     chat = [m for m in all_models if m.get("base_model_id")]
-    assert {m["id"] for m in chat} == {"bebbi-bot", "web-suche", "bebbi-bot-thinking", "websuche-thinking"}
+    assert {m["id"] for m in chat} == {
+        "bebbi-bot",
+        "web-suche",
+        "bebbi-bot-thinking",
+        "websuche-thinking",
+        "linux-sandbox",
+    }
     for model in chat:
         meta = model["meta"]
         assert meta["capabilities"]["file_context"] is False, model["id"]
