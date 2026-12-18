@@ -1,6 +1,6 @@
 [tools]
 bun = "1.4.4"
-node = "24.21.0"
+node = "26.14.0"
 
 # Same task names as the DCC Nuxt template; the Dockerfile and CI call these.
 [tasks.deps]
