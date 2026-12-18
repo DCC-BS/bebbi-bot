@@ -1,0 +1,28 @@
+{
+  "type": "mcp",
+  "url": "${BS_TRANSLATOR_MCP_URL}",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "bearer",
+  "key": "${BS_TRANSLATOR_MCP_KEY}",
+  "requires_env": [
+    "BS_TRANSLATOR_MCP_URL",
+    "BS_TRANSLATOR_MCP_KEY"
+  ],
+  "info": {
+    "id": "bs-translator",
+    "name": "BS Übersetzer",
+    "description": "Übersetzt Texte mit dem BS Übersetzer der Verwaltung Basel-Stadt in über 50 Sprachen. Das Ergebnis erscheint als Karte mit Kopieren-Knopf und Link in die App."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

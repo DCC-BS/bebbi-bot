@@ -249,6 +249,8 @@ those.
   the Job gets it from the Key Vault secret `openweb-ui-mcp-datenkatalog`
   (the private deployment repository). The value ends up in Open WebUI's tool server config,
   where admins can read it.
+- `url` takes the same `"${NAME}"` form, for a server whose address differs per stage (our own apps,
+  e.g. `bs-translator.json`). Give it `requires_env` too, or the seeder stops with an error when `NAME` is unset.
 - `info.id` is required and must be stable. Models reference it as `server:<id>`
   in `meta.toolIds`.
 - `config.access_grants` controls visibility, and omitted or empty means

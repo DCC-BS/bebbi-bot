@@ -313,6 +313,17 @@ def test_tool_server_secrets_come_from_the_environment(monkeypatch):
     assert (p["key"], p["headers"]) == ("", {"X-Client": "bebbi-bot"})
 
 
+def test_tool_server_url_comes_from_the_environment(monkeypatch):
+    raw = {"url": "${EXAMPLE_URL}", "type": "mcp", "requires_env": ["EXAMPLE_URL"], "info": {"id": "example"}}
+    monkeypatch.setenv("EXAMPLE_URL", "https://app.example.ch/api/integration/mcp")
+    assert seed.tool_server_payload(raw)["url"] == "https://app.example.ch/api/integration/mcp"
+    assert raw["url"] == "${EXAMPLE_URL}"  # input untouched
+
+    monkeypatch.delenv("EXAMPLE_URL")
+    with pytest.raises(ValueError, match="example"):
+        seed.tool_server_payload(raw)  # requires_env normally skips the server before this
+
+
 def test_merge_tool_servers():
     srv = _server()
     assert seed.merge_tool_servers([], [srv]) == ([srv], True)

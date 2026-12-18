@@ -53,7 +53,8 @@
       "filterIds": [],
       "toolIds": [
         "fetch_url_tool",
-        "files_tool"
+        "files_tool",
+        "server:mcp:bs-translator"
       ],
       "skillIds": [],
       "defaultFeatureIds": [
