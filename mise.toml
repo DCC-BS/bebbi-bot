@@ -1,4 +1,5 @@
 [tools]
+"github:dmno-dev/varlock" = "1.26.0"
 uv = "0.12.22"
 
 [hooks]
@@ -71,3 +72,25 @@ run = [
 description = "Seed a running Open WebUI (OWUI_BASE_URL, OWUI_API_KEY) from a local seeder build"
 depends = ["docker:build-seeder"]
 run = "docker run --rm --network host -e OWUI_BASE_URL=${OWUI_BASE_URL:-http://localhost:8080} -e OWUI_API_KEY open-webui-seeder:local"
+
+# ── Local stack (compose.local.yml; settings in .env.schema, resolved by varlock) ───────────────────────────────
+
+[tasks.up]
+description = "Start the whole local stack (Open WebUI, Postgres, Redis, Linux sandbox), seed it, and print the URL"
+run = [
+    "varlock run -- docker compose -f compose.local.yml --profile sandbox up -d --build --wait",
+    "varlock run -- scripts/local_seed.sh",
+    "varlock run -- sh -c 'echo \"Open WebUI: $WEBUI_URL  (login: $OWUI_EMAIL)\"'",
+]
+
+[tasks.seed]
+description = "Seed the running local stack again (plugins, models, prompts, config)"
+run = "varlock run -- scripts/local_seed.sh"
+
+[tasks.down]
+description = "Stop the local stack and delete its data"
+run = "varlock run -- docker compose -f compose.local.yml --profile \"*\" down -v"
+
+[tasks.logs]
+description = "Follow the logs of the local stack"
+run = "varlock run -- docker compose -f compose.local.yml --profile sandbox logs -f"
