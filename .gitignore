@@ -43,6 +43,7 @@ cover/
 # Environments & local configs
 .env
 .env.local
+.env.entra-test
 .venv/
 venv/
 ENV/
