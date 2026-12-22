@@ -3,8 +3,10 @@
 # tenant the Azure CLI is signed in to, plus one test user. Meant for a TEST tenant: refuses to
 # run unless ENTRA_TENANT_OK names the signed-in tenant id.
 #
-#   az login --tenant <test tenant>
-#   ENTRA_TENANT_OK=<tenant id> scripts/entra_test_tenant.sh
+#   mise run entra:test-setup          (installs the Azure CLI for this task only)
+#
+# Signs you in with `az login` when needed (ENTRA_TENANT=<id or domain> picks the tenant), then asks
+# you to confirm the tenant. Non-interactive runs set ENTRA_TENANT_OK=<tenant id> instead.
 #
 # Safe to run again: apps are found by name, scope ids are derived from the app id, secrets and the
 # test user are created once. The ids and secrets land in .env.entra-test (git-ignored, mode 600).
@@ -17,10 +19,20 @@ GRAPH="https://graph.microsoft.com/v1.0"
 
 az() { command az "$@" 2> >(grep -v -E "SyntaxWarning|^\s+\"\"\"|using brackets|^WARNING: (Preview|Please run|The command requires)" >&2); }
 
+if ! az account show -o none 2>/dev/null; then
+  az login ${ENTRA_TENANT:+--tenant "$ENTRA_TENANT"} -o none
+fi
 TENANT="$(az account show --query tenantId -o tsv)"
 if [ "${ENTRA_TENANT_OK:-}" != "$TENANT" ]; then
-  echo "Signed in to tenant $TENANT. Set ENTRA_TENANT_OK=$TENANT to confirm that this is a test tenant." >&2
-  exit 1
+  echo "Signed in to tenant $TENANT ($(az account show --query user.name -o tsv))." >&2
+  if [ -t 0 ]; then
+    echo "This creates app registrations and a test user there. Use a TEST tenant, never production." >&2
+    read -r -p "Type the tenant id to continue: " answer
+    [ "$answer" = "$TENANT" ] || { echo "Aborted." >&2; exit 1; }
+  else
+    echo "Set ENTRA_TENANT_OK=$TENANT to confirm that this is a test tenant." >&2
+    exit 1
+  fi
 fi
 DOMAIN="$(az rest --method get --url "$GRAPH/domains" --query "value[?isDefault].id | [0]" -o tsv)"
 
@@ -40,7 +52,7 @@ ensure_app() {
 obj_of() { az ad app show --id "$1" --query id -o tsv; }
 # stable per app and scope: a name-based (SHA-1) UUID, so a rerun patches the same ids
 scope_id() {
-  node -e 'const h=require("crypto").createHash("sha1").update(process.argv[1]).digest();h[6]=(h[6]&15)|80;h[8]=(h[8]&63)|128;const x=h.subarray(0,16).toString("hex");console.log([x.slice(0,8),x.slice(8,12),x.slice(12,16),x.slice(16,20),x.slice(20,32)].join("-"))' "$1.$2"
+  uv run --no-project --quiet python -I -c 'import hashlib,sys;h=bytearray(hashlib.sha1(sys.argv[1].encode()).digest()[:16]);h[6]=(h[6]&15)|80;h[8]=(h[8]&63)|128;x=h.hex();print("-".join([x[:8],x[8:12],x[12:16],x[16:20],x[20:]]))' "$1.$2"
 }
 patch_app() { az rest --method PATCH --url "$GRAPH/applications/$1" --headers "Content-Type=application/json" --body "$2" -o none; }
 scope_json() { # id value title description

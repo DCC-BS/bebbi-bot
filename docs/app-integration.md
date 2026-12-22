@@ -111,3 +111,14 @@ still works, the card is gone.
    `compose.local.yml`'s network a host port is not always open, so run the translator in a container on that network.
 3. In a chat, switch on **BS Übersetzer** (or use a seeded model) and ask for a translation. A real model is needed to
    choose the tool.
+
+## Testing against a test Entra tenant
+
+Do not try the login chain in the production tenant. `mise run entra:test-setup` builds the same registrations in a tenant you may change:
+
+1. Run it. mise installs the Azure CLI for this task only (it is not in `[tools]`), and the script runs `az login` if you are not signed in (`ENTRA_TENANT=<id or domain>` picks the tenant).
+2. It shows the signed-in tenant and asks you to type its id. Use a test tenant, such as a free developer tenant or a personal directory. For unattended runs set `ENTRA_TENANT_OK=<tenant id>` instead.
+3. It creates the three registrations (`bebbi-test-textmate-backend`, `-textmate-frontend`, `-openwebui`), their scopes, pre-authorizations, secrets, admin consent and one test user.
+4. Ids and secrets land in `.env.entra-test` (git-ignored, mode 600). Run it again at any time: existing apps, scopes and secrets are kept.
+
+The file's variables feed the Microsoft login of a local Open WebUI and the `NUXT_INTEGRATION_*` settings of TextMate.
