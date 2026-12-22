@@ -1,10 +1,11 @@
 # Our apps in the chat (`seeder/content/tool-servers/`)
 
 Bebbi Bot uses the DCC web apps for what they do better than a plain model answer: a translation goes through the BS
-Übersetzer, and the result shows as a card in the chat. Only the translator is connected so far.
+Übersetzer, a request to correct or shorten a text goes through TextMate, and the result shows as a card in the chat. These two
+are connected so far.
 
-An app opts in by exposing an MCP endpoint (its own repository documents the contract: for the translator
-`docs/ai-assistant-integration.md` in `bs-translator-frontend`). Here, an app is one file in `tool-servers/`. No code in
+An app opts in by exposing an MCP endpoint (its own repository documents the contract: `docs/ai-assistant-integration.md` in
+`bs-translator-frontend` and in `text-mate-frontend`). Here, an app is one file in `tool-servers/`. No code in
 the image changes.
 
 ```
@@ -21,7 +22,8 @@ The assistant reaches the **frontend only**; the backends stay unreachable from 
 | File | Role |
 | --- | --- |
 | `seeder/content/tool-servers/bs-translator.json` | The connection: `type: mcp`, `url` and `key` from the Job's environment, public read grant |
-| `seeder/content/models/default.json`, `default_thinking.json` | `meta.toolIds` has `server:mcp:bs-translator`, so the model uses it without the user switching it on |
+| `seeder/content/tool-servers/textmate.json` | Same, but `auth_type: system_oauth`: no key, the user's own login token goes along ([below](#textmate-acting-as-the-user)) |
+| `seeder/content/models/default.json`, `default_thinking.json` | `meta.toolIds` has `server:mcp:bs-translator` and `server:mcp:textmate`, so the model uses it without the user switching it on |
 | `seeder/kdkp_seeder/seed_pure.py` | `url` of a tool server takes `"${NAME}"` like `key` does (addresses of our apps differ per stage) |
 
 ## Switch it on for a stage
@@ -33,6 +35,7 @@ model that names a missing server in `toolIds` just does not get it. So a stage 
 | --- | --- |
 | `BS_TRANSLATOR_MCP_URL` | `https://<translator frontend>/api/integration/mcp` |
 | `BS_TRANSLATOR_MCP_KEY` | the translator's `NUXT_INTEGRATION_API_KEY` (a Key Vault secret in the private deployment repository, like `DATENKATALOG_MCP_ACCESS_KEY`) |
+| `TEXTMATE_MCP_URL` | `https://<TextMate frontend>/api/integration/mcp` (no key; see the Entra steps below first) |
 
 The key ends up in Open WebUI's tool server config, where admins can read it, as for the other keyed servers. Without the
 key on the translator side the endpoint answers 404.
@@ -55,10 +58,34 @@ key on the translator side the endpoint answers 404.
   with names raises its dialog before it goes to the translator. The translator is our own service, so the dialog may
   be unwanted: `DCC_PII_SKIP_TOOLS=bs-translator_` in the deployment values turns it off for this server. Decision for
   data protection, not made here.
-- **One key, no user.** The translator sees one caller and cannot tell who asked. Apps whose backend validates Entra
-  tokens (TextMate) need a way to pass the user first.
+- **One key, no user (translator).** The translator sees one caller and cannot tell who asked. TextMate acts as the user, see below.
 - **Text only.** Files are not passed to the apps yet.
 - **No citations.** The server is not in `DCC_MCP_CITATION_SERVERS`; the card is the result.
+
+## TextMate: acting as the user
+
+TextMate's backend accepts only a signed-in user's Entra token, so its connection has no key: `auth_type: system_oauth` makes
+Open WebUI send the user's own login access token (it refreshes it; v0.13.5 `utils/tools.py`). The TextMate frontend
+exchanges it on behalf of the user for a token the backend accepts, so usage, prompts and audit see the real person.
+
+```
+Open WebUI ──(user's token, audience: TextMate frontend)──► /api/integration/mcp ──OBO──► backend /quick-action
+```
+
+Nothing works until the Entra side is set up; the steps and the reason for each are in
+`docs/ai-assistant-integration.md` of `text-mate-frontend`. In short:
+
+1. TextMate frontend app registration: expose `api://<frontend>/access_as_user`, pre-authorize Open WebUI's login app.
+2. Open WebUI's login app: add that delegated permission, admin consent.
+3. Open WebUI (deployment values): `MICROSOFT_OAUTH_SCOPE="openid email profile api://<frontend>/access_as_user"`. The login
+   token's audience is then TextMate, and only one audience is possible per token. A second app behind the same login needs
+   one shared API registration first.
+4. Seeder Job: `TEXTMATE_MCP_URL`; TextMate frontend: `NUXT_INTEGRATION_CLIENT_ID`, `_CLIENT_SECRET`, `_TENANT_ID`,
+   `_API_CLIENT_ID`.
+
+Without a login token (a user who signed in with a password, an API key) the endpoint answers 401 and the tool is not
+available to that user. Open WebUI also fetches the profile picture from Microsoft Graph with the login token; with a TextMate
+token that request fails and the user keeps the default picture. Not verified on a real tenant yet.
 
 ## Add another app
 

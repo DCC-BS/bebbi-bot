@@ -54,7 +54,8 @@
       "toolIds": [
         "fetch_url_tool",
         "files_tool",
-        "server:mcp:bs-translator"
+        "server:mcp:bs-translator",
+        "server:mcp:textmate"
       ],
       "skillIds": [],
       "defaultFeatureIds": [
