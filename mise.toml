@@ -49,6 +49,14 @@ run = [
 description = "Run all CI checks (lock, format, lint, types, tests)"
 depends = ["ci-check", "test:unit"]
 
+# ── Entra test tenant (docs/app-integration.md) ──────────────────────────────
+
+# The Azure CLI is not in [tools]: it is installed for this task only, so nobody downloads it unless they run it.
+[tasks."entra:test-setup"]
+description = "Create the Entra test registrations and a test user in a TEST tenant (az login), write .env.entra-test"
+tools = { azure = "2.94.1" }
+run = "scripts/entra_test_tenant.sh"
+
 # ── Docker ──────────────────────────────────────────────────────────────────
 
 [tasks."docker:build"]
