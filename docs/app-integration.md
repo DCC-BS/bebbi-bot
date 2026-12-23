@@ -89,8 +89,9 @@ token that request fails and the user keeps the default picture. Not verified on
 
 ## Add another app
 
-1. The app gets the endpoint of its contract (copy the translator's `server/api/integration/mcp.ts` and
-   `server/utils/integration/`).
+1. The app extends the `app-integration` layer of DCC-BS/nuxt-layers, which holds the endpoint, the caller checks (API
+   key or the user's Entra token with its signature), the on-behalf-of exchange and the result card; the app writes its
+   tools. The layer's README has a complete example, and the translator and TextMate are two.
 2. Copy `bs-translator.json`: new `info.id` (it becomes the tool name prefix), the two environment variables, the
    description in German.
 3. Add `server:mcp:<id>` to the models' `toolIds` if the model should use it without a switch. Each app adds to the
