@@ -11,7 +11,7 @@ the image changes.
 ```
 user: "Übersetze das ins Französische"
   └─► model picks bs-translator_translate_text
-        └─► Open WebUI ── MCP, Bearer key ──► translator frontend /api/integration/mcp ──► backend
+        └─► Open WebUI ── MCP ──► translator frontend /api/integration/mcp ──► backend
               └─► result to the model (one JSON copy) + card (MCP App, ui://…) to the user
 ```
 
@@ -21,24 +21,24 @@ The assistant reaches the **frontend only**; the backends stay unreachable from 
 
 | File | Role |
 | --- | --- |
-| `seeder/content/tool-servers/bs-translator.json` | The connection: `type: mcp`, `url` and `key` from the Job's environment, public read grant |
+| `seeder/content/tool-servers/bs-translator.json` | The connection: `type: mcp`, `url` from the Job's environment, no key, public read grant |
 | `seeder/content/tool-servers/textmate.json` | Same, but `auth_type: system_oauth`: no key, the user's own login token goes along ([below](#textmate-acting-as-the-user)) |
 | `seeder/content/models/default.json`, `default_thinking.json` | `meta.toolIds` has `server:mcp:bs-translator` and `server:mcp:textmate`, so the model uses it without the user switching it on |
 | `seeder/kdkp_seeder/seed_pure.py` | `url` of a tool server takes `"${NAME}"` like `key` does (addresses of our apps differ per stage) |
 
 ## Switch it on for a stage
 
-The seeder skips the server on a stage that does not set both variables (`tool-servers skipped bs-translator (…)`), and a
+The seeder skips a server on a stage that does not set its URL (`tool-servers skipped bs-translator (…)`), and a
 model that names a missing server in `toolIds` just does not get it. So a stage without the apps is unaffected.
 
 | Seeder Job variable | Value |
 | --- | --- |
-| `BS_TRANSLATOR_MCP_URL` | `https://<translator frontend>/api/integration/mcp` |
-| `BS_TRANSLATOR_MCP_KEY` | the translator's `NUXT_INTEGRATION_API_KEY` (a Key Vault secret in the private deployment repository, like `DATENKATALOG_MCP_ACCESS_KEY`) |
+| `BS_TRANSLATOR_MCP_URL` | `https://<translator frontend>/api/integration/mcp` (internal address; the translator needs `NUXT_INTEGRATION_ENABLED=true`) |
 | `TEXTMATE_MCP_URL` | `https://<TextMate frontend>/api/integration/mcp` (no key; see the Entra steps below first) |
 
-The key ends up in Open WebUI's tool server config, where admins can read it, as for the other keyed servers. Without the
-key on the translator side the endpoint answers 404.
+The translator's endpoint has no key: the app is reachable only inside the internal network. Without
+`NUXT_INTEGRATION_ENABLED=true` on the translator side it answers 404. Should the translator ever be reachable from outside,
+set `NUXT_INTEGRATION_API_KEY` there and switch `bs-translator.json` back to `auth_type: bearer` with a `key`.
 
 ## What the user gets
 
@@ -58,7 +58,7 @@ key on the translator side the endpoint answers 404.
   with names raises its dialog before it goes to the translator. The translator is our own service, so the dialog may
   be unwanted: `DCC_PII_SKIP_TOOLS=bs-translator_` in the deployment values turns it off for this server. Decision for
   data protection, not made here.
-- **One key, no user (translator).** The translator sees one caller and cannot tell who asked. TextMate acts as the user, see below.
+- **No key, no user (translator).** The endpoint relies on the internal network, and the translator sees one caller and cannot tell who asked. TextMate acts as the user, see below.
 - **Text only.** Files are not passed to the apps yet.
 - **No citations.** The server is not in `DCC_MCP_CITATION_SERVERS`; the card is the result.
 
@@ -92,8 +92,8 @@ token that request fails and the user keeps the default picture. Not verified on
 1. The app extends the `app-integration` layer of DCC-BS/nuxt-layers, which holds the endpoint, the caller checks (API
    key or the user's Entra token with its signature), the on-behalf-of exchange and the result card; the app writes its
    tools. The layer's README has a complete example, and the translator and TextMate are two.
-2. Copy `bs-translator.json`: new `info.id` (it becomes the tool name prefix), the two environment variables, the
-   description in German.
+2. Copy `bs-translator.json`: new `info.id` (it becomes the tool name prefix), the environment variable for the URL (and a
+   key variable if the app needs one), the description in German.
 3. Add `server:mcp:<id>` to the models' `toolIds` if the model should use it without a switch. Each app adds to the
    per-message cost above, so look at the tool count first.
 
@@ -106,8 +106,8 @@ still works, the card is gone.
 
 ## Test on the local stack
 
-1. Run the translator with `NUXT_INTEGRATION_API_KEY=<key>` (and `DUMMY=true` for no backend).
-2. Seed with `BS_TRANSLATOR_MCP_URL` and `BS_TRANSLATOR_MCP_KEY` set: `docker run … -e BS_TRANSLATOR_MCP_URL=… -e BS_TRANSLATOR_MCP_KEY=…
+1. Run the translator with `NUXT_INTEGRATION_ENABLED=true` (and `DUMMY=true` for no backend).
+2. Seed with `BS_TRANSLATOR_MCP_URL` set: `docker run … -e BS_TRANSLATOR_MCP_URL=…
    open-webui-seeder:local` (`mise run docker:seed`). The Open WebUI container must reach the translator: from
    `compose.local.yml`'s network a host port is not always open, so run the translator in a container on that network.
 3. In a chat, switch on **BS Übersetzer** (or use a seeded model) and ask for a translation. A real model is needed to

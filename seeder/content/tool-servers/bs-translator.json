@@ -4,11 +4,10 @@
   "path": "openapi.json",
   "spec_type": "url",
   "spec": "",
-  "auth_type": "bearer",
-  "key": "${BS_TRANSLATOR_MCP_KEY}",
+  "auth_type": "none",
+  "key": "",
   "requires_env": [
-    "BS_TRANSLATOR_MCP_URL",
-    "BS_TRANSLATOR_MCP_KEY"
+    "BS_TRANSLATOR_MCP_URL"
   ],
   "info": {
     "id": "bs-translator",
