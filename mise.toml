@@ -1,4 +1,5 @@
 [tools]
+"github:dmno-dev/varlock" = "1.26.0"
 uv = "0.12.22"
 
 [hooks]
@@ -48,6 +49,14 @@ run = [
 description = "Run all CI checks (lock, format, lint, types, tests)"
 depends = ["ci-check", "test:unit"]
 
+# ── Entra test tenant (docs/app-integration.md) ──────────────────────────────
+
+# The Azure CLI is not in [tools]: it is installed for this task only, so nobody downloads it unless they run it.
+[tasks."entra:test-setup"]
+description = "Create the Entra test registrations and a test user in a TEST tenant (az login), write .env.entra-test"
+tools = { azure = "2.94.1" }
+run = "scripts/entra_test_tenant.sh"
+
 # ── Docker ──────────────────────────────────────────────────────────────────
 
 [tasks."docker:build"]
@@ -63,3 +72,25 @@ run = "docker build --build-context governance=image/site-packages/bebbi_bot_gov
 description = "Seed a running Open WebUI (OWUI_BASE_URL, OWUI_API_KEY) from a local seeder build"
 depends = ["docker:build-seeder"]
 run = "docker run --rm --network host -e OWUI_BASE_URL=${OWUI_BASE_URL:-http://localhost:8080} -e OWUI_API_KEY open-webui-seeder:local"
+
+# ── Local stack (compose.local.yml; settings in .env.schema, resolved by varlock) ───────────────────────────────
+
+[tasks.up]
+description = "Start the whole local stack (Open WebUI, Postgres, Redis), seed it, and print the URL"
+run = [
+    "varlock run -- docker compose -f compose.local.yml up -d --build --wait",
+    "varlock run -- scripts/local_seed.sh",
+    "varlock run -- sh -c 'echo \"Open WebUI: $WEBUI_URL  (login: $OWUI_EMAIL)\"'",
+]
+
+[tasks.seed]
+description = "Seed the running local stack again (plugins, models, prompts, config)"
+run = "varlock run -- scripts/local_seed.sh"
+
+[tasks.down]
+description = "Stop the local stack and delete its data"
+run = "varlock run -- docker compose -f compose.local.yml --profile \"*\" down -v"
+
+[tasks.logs]
+description = "Follow the logs of the local stack"
+run = "varlock run -- docker compose -f compose.local.yml logs -f"

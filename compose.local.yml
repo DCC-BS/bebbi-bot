@@ -1,0 +1,79 @@
+# Local Bebbi Bot: our patched Open WebUI image, Postgres+pgvector, Redis, optional seeder.
+#
+#   mise run up      # builds, starts, seeds; settings in .env.schema (varlock). mise run down wipes it.
+# Without mise: varlock run -- docker compose -f compose.local.yml up -d --build
+#
+# Model backend: any OpenAI-compatible endpoint. Defaults to Ollama on the host
+# (http://host.docker.internal:11434/v1). Override with a .env file or the shell:
+#   LLM_BASE_URL=https://api.example.com/v1  LLM_API_KEY=sk-...
+#   EMBED_BASE_URL / EMBED_API_KEY / EMBED_MODEL  for RAG embeddings (default: same endpoint, nomic-embed-text)
+name: bebbi-bot-local
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_USER: owui, POSTGRES_PASSWORD: owui, POSTGRES_DB: owui}
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD-SHELL", "pg_isready -U owui"], interval: 3s, retries: 20}
+
+  redis:
+    image: redis:7
+
+  owui:
+    build:
+      context: .
+      dockerfile: image/Dockerfile
+      args:
+        OPEN_WEBUI_VERSION: ${OPEN_WEBUI_VERSION:-v0.13.5}
+    image: open-webui:local
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_started}
+    ports: ["127.0.0.1:8080:8080"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["owui-data:/app/backend/data"]
+    environment:
+      WEBUI_SECRET_KEY: local-dev-secret
+      DATABASE_URL: postgresql://owui:owui@db:5432/owui
+      VECTOR_DB: pgvector
+      PGVECTOR_DB_URL: postgresql://owui:owui@db:5432/owui
+      REDIS_URL: redis://redis:6379/0
+      WEBSOCKET_MANAGER: redis
+      # Our hooks: a hook that fails to install stops the server instead of running without it.
+      DCC_HOOKS_STRICT: "True"
+      DCC_ENABLE_ENTRA_TRANSITIVE_GROUP_SYNC: "False"
+      DCC_DEEP_RESEARCH_DELIVERY_SECRET: local-delivery-secret-at-least-32-characters
+      BEBBI_BOT_GOVERNANCE_UI_DIR: /usr/local/lib/python3.12/site-packages/bebbi_bot_governance/ui
+      ENABLE_PIP_INSTALL_FRONTMATTER_REQUIREMENTS: "False"
+      ENABLE_SIGNUP: "True"
+      ENABLE_LOGIN_FORM: "True"
+      ENABLE_API_KEYS: "True"
+      ENABLE_VERSION_UPDATE_CHECK: "False"
+      ENABLE_SUBAGENTS: "True"
+      ENABLE_PERSISTENT_CONFIG: "False"   # env wins on every start
+      ENABLE_OLLAMA_API: "False"
+      OPENAI_API_BASE_URLS: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      OPENAI_API_KEYS: ${LLM_API_KEY:-dummy}
+      RAG_EMBEDDING_ENGINE: openai
+      RAG_OPENAI_API_BASE_URL: ${EMBED_BASE_URL:-http://host.docker.internal:11434/v1}
+      RAG_OPENAI_API_KEY: ${EMBED_API_KEY:-dummy}
+      RAG_EMBEDDING_MODEL: ${EMBED_MODEL:-nomic-embed-text}
+      ENABLE_WEB_SEARCH: "False"
+      WEBUI_URL: ${WEBUI_URL:-http://localhost:8080}
+
+  seeder:  # one-shot: pushes plugins, models, prompts and config into the running Open WebUI
+    profiles: ["seed"]
+    build:
+      context: seeder
+      additional_contexts:
+        governance: image/site-packages/bebbi_bot_governance
+        repo: .
+    image: open-webui-seeder:local
+    depends_on: {owui: {condition: service_started}}
+    environment:
+      OWUI_BASE_URL: http://owui:8080
+      OWUI_API_KEY: ${OWUI_API_KEY:-}
+    restart: "no"
+
+volumes:
+  db:
+  owui-data:

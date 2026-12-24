@@ -230,7 +230,7 @@ those.
   "url": "https://mcp.example.ch",
   "path": "openapi.json",
   "spec_type": "url",
-  "auth_type": "bearer",               // "none" | "bearer" | "session" | oauth_2.1
+  "auth_type": "bearer",               // "none" | "bearer" | "session" | "system_oauth" | oauth_2.1
   "key": "none",
   "info": { "id": "example", "name": "Example", "description": "..." },
   "config": {
@@ -249,6 +249,9 @@ those.
   the Job gets it from the Key Vault secret `openweb-ui-mcp-datenkatalog`
   (the private deployment repository). The value ends up in Open WebUI's tool server config,
   where admins can read it.
+- `url` takes the same `"${NAME}"` form, for a server whose address differs per stage (our own apps,
+  e.g. `bs-translator.json`). Give it `requires_env` too, or the seeder stops with an error when `NAME` is unset.
+- `auth_type: "system_oauth"` sends the signed-in user's own login token (Entra) to the server; the server then acts as that user (`textmate.json`). It needs no `key`, and works only for users who signed in through Entra.
 - `info.id` is required and must be stable. Models reference it as `server:<id>`
   in `meta.toolIds`.
 - `config.access_grants` controls visibility, and omitted or empty means

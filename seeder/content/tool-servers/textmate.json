@@ -1,0 +1,27 @@
+{
+  "type": "mcp",
+  "url": "${TEXTMATE_MCP_URL}",
+  "path": "openapi.json",
+  "spec_type": "url",
+  "spec": "",
+  "auth_type": "system_oauth",
+  "key": "",
+  "requires_env": [
+    "TEXTMATE_MCP_URL"
+  ],
+  "info": {
+    "id": "textmate",
+    "name": "TextMate",
+    "description": "Korrigiert, kürzt und fasst Texte mit TextMate der Verwaltung Basel-Stadt zusammen. Läuft mit Ihrem Konto; das Ergebnis erscheint als Karte mit Kopieren-Knopf und Link in die App."
+  },
+  "config": {
+    "enable": true,
+    "access_grants": [
+      {
+        "principal_type": "user",
+        "principal_id": "*",
+        "permission": "read"
+      }
+    ]
+  }
+}

@@ -45,9 +45,12 @@ def test_shipped_content_has_no_stray_files():
             assert path.name.endswith(res["ext"]), path.name
 
 
-def test_seeded_servers_are_on_and_public():
+def test_seeded_servers_are_on_and_public(monkeypatch):
     for path in sorted((CONTENT / "tool-servers").iterdir()):
-        conf = seed.tool_server_payload(json.loads(path.read_text()))["config"]
+        doc = json.loads(path.read_text())
+        for name in doc.get("requires_env", []):  # a stage that sets them gets the server, so check it as such
+            monkeypatch.setenv(name, "https://example.ch/mcp")
+        conf = seed.tool_server_payload(doc)["config"]
         assert conf["enable"], path.name
         assert seed.PUBLIC_READ_GRANT in (conf.get("access_grants") or []), path.name
 

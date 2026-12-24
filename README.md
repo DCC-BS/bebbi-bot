@@ -43,6 +43,7 @@ benchmarks/  docs/
 | [docs/governance.md](docs/governance.md)               | Governance manager: declarations, directory, role requests, janitor mails                          |
 | [docs/deep-research.md](docs/deep-research.md)         | Bebbi Deep Research integration and delivery endpoint                                              |
 | [docs/mcp.md](docs/mcp.md)                             | MCP citation badges, own instructions, retries                                                     |
+| [docs/app-integration.md](docs/app-integration.md)     | Our own apps in the chat: MCP tool servers per stage, result cards (BS Übersetzer)                 |
 | [docs/pii-tool-approval.md](docs/pii-tool-approval.md) | Confirmation dialog before tool calls with personal data (GLiNER)                                  |
 | [docs/rag-citations.md](docs/rag-citations.md)         | Citations for knowledge, files, web search and sub-agents; retrieval evals                         |
 | [seeder/README.md](seeder/README.md)                   | Seeder, reindex and janitor (seeder image)                                                         |
