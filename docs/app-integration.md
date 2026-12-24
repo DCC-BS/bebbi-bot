@@ -80,8 +80,9 @@ Nothing works until the Entra side is set up; the steps and the reason for each 
 3. Open WebUI (deployment values): `MICROSOFT_OAUTH_SCOPE="openid email profile api://<frontend>/access_as_user"`. The login
    token's audience is then TextMate, and only one audience is possible per token. A second app behind the same login needs
    one shared API registration first.
-4. Seeder Job: `TEXTMATE_MCP_URL`; TextMate frontend: `NUXT_INTEGRATION_CLIENT_ID`, `_CLIENT_SECRET`, `_TENANT_ID`,
-   `_API_CLIENT_ID`.
+4. Seeder Job: `TEXTMATE_MCP_URL`; TextMate frontend: `NUXT_INTEGRATION_ENABLED=true`. The app registration comes from the
+   sign-in's `NUXT_AZURE_AUTH_CLIENT_ID`, `_CLIENT_SECRET`, `_TENANT_ID` and `_API_CLIENT_ID`; `NUXT_INTEGRATION_*` values of
+   the same names only override them (`NUXT_AZURE_AUTH_SECRET` is the session key, not the client secret).
 
 Without a login token (a user who signed in with a password, an API key) the endpoint answers 401 and the tool is not
 available to that user. Open WebUI also fetches the profile picture from Microsoft Graph with the login token; with a TextMate
