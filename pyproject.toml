@@ -42,7 +42,7 @@ dev = [
     "ruff>=0.16.0,<1",
     "sqlalchemy==2.0.50",
     "starlette>=1.7.0",
-    "ty>=0.0.70,<1",
+    "ty>=1.4,<2",
     "weasyprint==70.0",
 ]
 e2e = ["playwright>=1.63.0"]
