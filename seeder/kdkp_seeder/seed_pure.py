@@ -199,6 +199,10 @@ def tool_server_payload(cfg):
         payload.setdefault(k, v)
     # Secrets stay out of git: "${NAME}" as `key` or as a header value comes from the seeder Job's environment
     # (an unset one leaves the key empty and drops the header; `requires_env` skips the whole server instead).
+    # The same goes for `url`, for servers whose address differs per stage (our own apps).
+    payload["url"] = _from_env(payload["url"])
+    if not payload["url"]:
+        raise ValueError(f"tool server {payload['info']['id']}: the environment variable of 'url' is not set")
     payload["key"] = _from_env(payload["key"]) or ""
     if isinstance(payload.get("headers"), dict):
         headers = {k: _from_env(v) for k, v in payload["headers"].items()}
