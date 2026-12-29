@@ -124,3 +124,7 @@ Do not try the login chain in the production tenant. `mise run entra:test-setup`
 4. Ids and secrets land in `.env.entra-test` (git-ignored, mode 600). Run it again at any time: existing apps, scopes and secrets are kept.
 
 The file's variables feed the Microsoft login of a local Open WebUI and the `NUXT_INTEGRATION_*` settings of TextMate.
+
+### Starting the local stack with the test tenant
+
+After `mise run entra:test-setup`, `mise run up:entra` starts the local stack with the Microsoft login of the test tenant (`compose.entra.yml` on top of `compose.local.yml`, values from `.env.entra-test`) and seeds it. Sign in as the test user it prints. The seeded tool servers point to the apps on the host (`host.docker.internal`, TextMate on port 3000, the translator on 3001; override with `TEXTMATE_PORT`, `TRANSLATOR_PORT`, `TEXTMATE_MCP_URL`, `BS_TRANSLATOR_MCP_URL`). The task prints the commands that start both apps with the matching settings. `mise run down` removes everything.

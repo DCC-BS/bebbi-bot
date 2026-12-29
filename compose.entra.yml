@@ -1,0 +1,14 @@
+# Local only, on top of compose.local.yml: Open WebUI signs in through the Entra test tenant (values from .env.entra-test,
+# written by `mise run entra:test-setup`). Started by `mise run up:entra`.
+services:
+  owui:
+    environment:
+      ENABLE_OAUTH_SIGNUP: "True"
+      MICROSOFT_CLIENT_ID: ${OPENWEBUI_CLIENT_ID}
+      MICROSOFT_CLIENT_SECRET: ${OPENWEBUI_CLIENT_SECRET}
+      MICROSOFT_CLIENT_TENANT_ID: ${TENANT_ID}
+      MICROSOFT_OAUTH_SCOPE: ${OPENWEBUI_SCOPE}
+      MICROSOFT_REDIRECT_URI: http://localhost:8080/oauth/microsoft/callback
+      # The test user has no mailbox, so the sign-in name stands in for the e-mail address.
+      OAUTH_EMAIL_CLAIM: preferred_username
+      DEFAULT_USER_ROLE: user

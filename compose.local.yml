@@ -72,6 +72,8 @@ services:
     environment:
       OWUI_BASE_URL: http://owui:8080
       OWUI_API_KEY: ${OWUI_API_KEY:-}
+      BS_TRANSLATOR_MCP_URL: ${BS_TRANSLATOR_MCP_URL:-}
+      TEXTMATE_MCP_URL: ${TEXTMATE_MCP_URL:-}
     restart: "no"
 
 volumes:

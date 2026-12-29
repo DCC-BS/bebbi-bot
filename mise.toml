@@ -57,6 +57,10 @@ description = "Create the Entra test registrations and a test user in a TEST ten
 tools = { azure = "2.94.1" }
 run = "scripts/entra_test_tenant.sh"
 
+[tasks."up:entra"]
+description = "Start the local stack with the Microsoft login of the Entra test tenant (after entra:test-setup) and seed it"
+run = "varlock run -- scripts/local_entra.sh"
+
 # ── Docker ──────────────────────────────────────────────────────────────────
 
 [tasks."docker:build"]
